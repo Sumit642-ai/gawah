@@ -8,7 +8,7 @@
 
 Open this link on the Android phone and install the APK:
 
-`https://github.com/<owner>/gawah/releases/download/dev-latest/gawah.apk`
+`https://github.com/Sumit642-ai/gawah/releases/download/dev-latest/gawah.apk`
 
 Every push to `main` builds a new APK with GitHub Actions and replaces the `dev-latest` pre-release.
 
