@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Result</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap">
+<style>
+body{margin:0;background:#061317}
+a{color:#F4EEE1}a:hover{color:#F2C873}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #F2C873;outline-offset:2px}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-9px) rotate(1.6deg)}}
+@keyframes sweep{0%{top:4%}100%{top:94%}}
+@keyframes wave{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+@keyframes rise{from{transform:translateY(26px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: #1A0A0E; color: #F4EEE1; font-family: Hind, Arial, sans-serif">
+<img src="../images/macro.webp" alt="Close view of the 22K916 stamp inside the bangle" style="position: absolute; left: -60px; top: -20px; width: 510px; height: 383px; object-fit: cover">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 130px; height: 234px; background: linear-gradient(180deg, rgba(26,10,14,0), #1A0A0E 78%)"></div><div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 363px; bottom: 0; background: linear-gradient(180deg, #1A0A0E, #2C1016 60%, #1A0A0E)"></div>
+<div style="position: absolute; left: 16px; right: 16px; top: 18px; display: flex; justify-content: space-between"><a href="Confirm.dc.html" aria-label="Back" style="width: 48px; height: 48px; flex: none; box-sizing: border-box; border-radius: 24px; padding: 0; color: #F4EEE1; display: flex; align-items: center; justify-content: center; background: rgba(240,236,224,.11); border: 1px solid rgba(240,236,224,.2); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F4EEE1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a><button onClick="{{ lang }}" style="height: 48px; box-sizing: border-box; border-radius: 24px; padding: 0 20px; color: #F4EEE1; font-size: 17px; font-weight: 500; background: rgba(240,236,224,.11); border: 1px solid rgba(240,236,224,.2); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3)">{{ t.lang }}</button></div>
+<h1 style="position: absolute; left: 20px; right: 16px; top: 216px; margin: 0; font-family: 'Tiro Devanagari Hindi', Georgia, serif; font-weight: 400; font-size: 39px; line-height: 1.2; letter-spacing: -.015em">{{ t.a }} <i style="color: #FFB59A">{{ t.b }}</i></h1>
+<div style="position: absolute; left: 20px; right: 20px; top: 280px; display: flex">
+<div style="flex: 1"><div style="font-family: 'Tiro Devanagari Hindi', Georgia, serif; font-weight: 400; font-size: 100px; line-height: 104px; letter-spacing: -.04em; color: #F2C873">22</div><div style="font-size: 17px; line-height: 1.35">{{ t.you }}</div></div>
+<div style="flex: 1; padding-left: 20px; border-left: 1px solid rgba(240,236,224,.22)"><div style="font-family: 'Tiro Devanagari Hindi', Georgia, serif; font-weight: 400; font-size: 100px; line-height: 104px; letter-spacing: -.04em; color: #FFB59A">20</div><div style="font-size: 17px; line-height: 1.35">{{ t.they }}</div></div>
+</div>
+<div style="position: absolute; left: 20px; right: 20px; top: 428px; font-size: 17px; line-height: 1.45; color: #D8C9C2">{{ t.m1 }} <b style="color: #F4EEE1; font-weight: 600; white-space: nowrap">₹15,455</b> {{ t.m2 }}</div>
+<div style="position: absolute; left: 10px; right: 10px; bottom: 10px; height: 342px; box-sizing: border-box; border-radius: 36px; padding: 10px; display: flex; flex-direction: column; gap: 10px; background: rgba(240,236,224,.11); border: 1px solid rgba(240,236,224,.2); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3)">
+<div style="position: relative; width: 348px; height: 52px; flex: none; box-sizing: border-box; border-radius: 26px; display: flex; background: rgba(240,236,224,.11); border: 1px solid rgba(240,236,224,.2); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3)">
+<span aria-hidden="true" style="position: absolute; top: 3px; bottom: 3px; left: {{ thumb }}; width: 169px; border-radius: 22px; background: #F4EEE1; transition: left .42s cubic-bezier(.34,1.4,.5,1)"></span>
+<button onClick="{{ tabA }}" style="position: relative; flex: 1; height: 50px; padding: 0; border: 0; background: none; color: {{ f1 }}; font-size: 16px; font-weight: 600; transition: color .25s">{{ t.tab1 }}</button>
+<button onClick="{{ tabB }}" style="position: relative; flex: 1; height: 50px; padding: 0; border: 0; background: none; color: {{ f2 }}; font-size: 16px; font-weight: 600; transition: color .25s">{{ t.tab2 }}</button>
+</div>
+<sc-if value="{{ ask }}" hint-placeholder-val="{{ true }}"><div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 6px 10px 4px"><div style="font-family: 'Tiro Devanagari Hindi', Georgia, serif; font-weight: 400; font-size: 27px; line-height: 1.32">{{ t.q }}</div>
+<button onClick="{{ play }}" style="height: 60px; padding: 0; border: 0; background: none; color: #F4EEE1; display: flex; align-items: center; gap: 14px; font-size: 18px; font-weight: 500; text-align: left"><span style="width: 60px; height: 60px; box-sizing: border-box; border-radius: 30px; background: #F2C873; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="#0B1A1D" style="transform: translateX({{ nudge }})"><path d="{{ icon }}"></path></svg></span><span style="flex: 1">{{ t.play }}</span><span aria-hidden="true" style="display: flex; align-items: center; gap: 4px; height: 36px"><sc-for list="{{ bars }}" as="b" hint-placeholder-count="9"><span style="width: 3px; height: {{ b.h }}; border-radius: 2px; background: #F2C873; animation: {{ b.a }}"></span></sc-for></span></button></div></sc-if>
+<sc-if value="{{ all }}" hint-placeholder-val="{{ false }}"><div style="flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; padding: 0 10px"><sc-for list="{{ t.checks }}" as="c" hint-placeholder-count="5"><div style="display: flex; justify-content: space-between; gap: 10px; font-size: 17px; line-height: 1.5"><span>{{ c.n }}</span><b style="font-weight: 600; color: {{ c.c }}; white-space: nowrap">{{ c.s }}</b></div></sc-for></div></sc-if>
+<a href="Next.dc.html" style="height: 62px; flex: none; box-sizing: border-box; border: 0; border-radius: 31px; padding: 0 24px; background: #F4EEE1; color: #0B1A1D; text-decoration: none; font-size: 19px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 12px; border-radius: 26px">{{ t.next }}</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { hi: false, p: false, tab: 0 }; }
+renderVals() {
+const s = this.state, G = '#A9DDBD', R = '#FFB59A';
+const list = (n, ok, no) => n.map((x, i) => ({ n: x, s: i === 2 ? no : ok, c: i === 2 ? R : G }));
+const en = { lang: 'हिन्दी', a: 'One entry', b: 'differs.', you: 'carat, your record', they: 'carat, their paper', m1: 'This can lower the most you can borrow by', m2: '(at ₹10,000 a gram, 22 carat).', tab1: 'Ask this', tab2: 'All 5 checks', q: 'The hallmark says 22 carat. Why does this say 20 carat?', play: 'Say it aloud', next: 'What if they don’t answer?', checks: list(['Every entry is there', 'Weights add up', 'Purity against your record', 'Loan is within RBI’s limit', 'Every entry could be read'], 'Match', 'Different') };
+const hi = { lang: 'English', a: 'एक बात', b: 'अलग लिखी है।', you: 'कैरेट, आपका रिकॉर्ड', they: 'कैरेट, उनका काग़ज़', m1: 'इससे लोन की सीमा', m2: 'तक घट सकती है (22 कैरेट, ₹10,000 प्रति ग्राम पर)।', tab1: 'यह पूछिए', tab2: 'पाँचों जाँच', q: 'हॉलमार्क पर 22 कैरेट है। यहाँ 20 कैरेट क्यों लिखा है?', play: 'बोलकर सुनाइए', next: 'जवाब न मिले तो?', checks: list(['सारी बातें लिखी हैं', 'वज़न का जोड़ सही है', 'शुद्धता आपके रिकॉर्ड से', 'लोन RBI की सीमा में है', 'सब कुछ पढ़ा गया'], 'एक जैसा', 'अलग') };
+return { t: s.hi ? hi : en, lang: () => this.setState({ hi: !s.hi }), play: () => this.setState({ p: !s.p }), tabA: () => this.setState({ tab: 0 }), tabB: () => this.setState({ tab: 1 }), ask: s.tab === 0, all: s.tab === 1, thumb: s.tab ? '174px' : '3px', f1: s.tab ? '#F4EEE1' : '#0B1A1D', f2: s.tab ? '#0B1A1D' : '#F4EEE1',
+icon: s.p ? 'M6 5h4v14H6zM14 5h4v14h-4z' : 'M7 4v16l13-8z', nudge: s.p ? '0px' : '1.5px',
+bars: [10, 18, 30, 22, 34, 16, 26, 12, 20].map((h, i) => ({ h: h + 'px', a: s.p ? 'wave .9s ' + i * 0.09 + 's infinite ease-in-out' : 'none' })) };
+}
+}
+</script>
+</body>
+</html>

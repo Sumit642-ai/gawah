@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Record my gold</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap">
+<style>
+body{margin:0;background:#061317}
+a{color:#F4EEE1}a:hover{color:#F2C873}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #F2C873;outline-offset:2px}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-9px) rotate(1.6deg)}}
+@keyframes sweep{0%{top:4%}100%{top:94%}}
+@keyframes wave{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+@keyframes rise{from{transform:translateY(26px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: #061317; color: #F4EEE1; font-family: Hind, Arial, sans-serif">
+<img src="../images/stone.webp" alt="Your photo of the bangle" style="position: absolute; left: 0; top: -70px; width: 390px; height: 520px; object-fit: cover">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 230px; height: 220px; background: linear-gradient(180deg, rgba(6,19,23,0), #061317 92%)"></div><div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 449px; bottom: 0; background: #061317"></div>
+<div style="position: absolute; left: 16px; right: 16px; top: 18px; display: flex; justify-content: space-between"><a href="Home.dc.html" aria-label="Back" style="width: 48px; height: 48px; flex: none; box-sizing: border-box; border-radius: 24px; padding: 0; color: #F4EEE1; display: flex; align-items: center; justify-content: center; background: rgba(240,236,224,.11); border: 1px solid rgba(240,236,224,.2); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F4EEE1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a><button style="height: 48px; box-sizing: border-box; border-radius: 24px; padding: 0 20px; color: #F4EEE1; font-size: 17px; font-weight: 500; background: rgba(240,236,224,.11); border: 1px solid rgba(240,236,224,.2); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3)">Retake</button></div>
+<h1 style="position: absolute; left: 20px; right: 16px; top: 318px; margin: 0; font-family: 'Tiro Devanagari Hindi', Georgia, serif; font-weight: 400; font-size: 38px; line-height: 1.15; letter-spacing: -.015em">Set what <i style="color: #F2C873">you know.</i></h1>
+<div style="position: absolute; left: 16px; right: 16px; top: 378px; height: 262px">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 126px; height: 48px; box-sizing: border-box; border-radius: 16px; background: rgba(240,236,224,.11); border: 1px solid rgba(240,236,224,.2); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3)"></div>
+<div style="position: relative; display: flex"><sc-for list="{{ wheels }}" as="w" hint-placeholder-count="3"><div role="group" aria-label="{{ w.label }}" style="flex: 1; display: flex; flex-direction: column; align-items: center"><div style="height: 30px; font-size: 16px; line-height: 30px; color: #B4BDB7">{{ w.label }}</div><sc-for list="{{ w.rows }}" as="r" hint-placeholder-count="5"><button onClick="{{ r.pick }}" aria-label="{{ r.aria }}" style="width: 100%; height: 48px; padding: 0; border: 0; background: none; color: #F4EEE1; font-family: 'Tiro Devanagari Hindi', Georgia, serif; font-weight: 400; font-size: {{ r.size }}; line-height: 48px; opacity: {{ r.op }}; transform: rotateX({{ r.rot }}); font-variant-numeric: tabular-nums">{{ r.text }}</button></sc-for></div></sc-for></div>
+</div>
+<div style="position: absolute; left: 20px; right: 20px; top: 664px; display: flex; align-items: baseline; justify-content: space-between; border-top: 1px solid rgba(240,236,224,.18); padding-top: 12px"><span style="font-size: 18px; color: #B4BDB7">Gold without stones</span><span style="font-family: 'Tiro Devanagari Hindi', Georgia, serif; font-weight: 400; font-size: 36px; line-height: 1.1; color: #F2C873">{{ net }}</span></div>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 18px; display: flex; gap: 10px"><button  style="height: 56px; flex: 1; box-sizing: border-box; border-radius: 28px; padding: 0 14px; color: #F4EEE1; text-decoration: none; font-size: 17px; font-weight: 500; display: flex; align-items: center; justify-content: center; white-space: nowrap; background: rgba(240,236,224,.11); border: 1px solid rgba(240,236,224,.2); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3); height: 62px; border-radius: 31px; flex: none; width: 160px">Hallmark photo</button><a href="Home.dc.html" style="height: 62px; flex: none; box-sizing: border-box; border: 0; border-radius: 31px; padding: 0 24px; background: #F4EEE1; color: #0B1A1D; text-decoration: none; font-size: 19px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 12px; flex: 1; padding: 0">Save on phone</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { k: 3, g: 212, s: 12 }; }
+renderVals() {
+const s = this.state, K = ['14', '18', '20', '22', '24', 'Not sure'], f = (n) => (n / 10).toFixed(1);
+const wheel = (label, key, text, ok) => ({ label, rows: [-2, -1, 0, 1, 2].map((d) => { const v = s[key] + d, y = ok(v); return { text: y ? text(v) : '', aria: y ? label + ' ' + text(v) : 'End of list', size: d ? (Math.abs(d) === 1 ? '24px' : '20px') : (key === 'k' && v === 5 ? '24px' : '32px'), op: d ? (Math.abs(d) === 1 ? '.62' : '.28') : '1', rot: d * -22 + 'deg', pick: () => { if (y) this.setState({ [key]: v }); } }; }) });
+return { net: f(s.g - s.s) + ' g', wheels: [wheel('Carat', 'k', (v) => K[v], (v) => v >= 0 && v < K.length), wheel('Weight, g', 'g', f, (v) => v > s.s), wheel('Stones, g', 's', f, (v) => v >= 0 && v < s.g)] };
+}
+}
+</script>
+</body>
+</html>

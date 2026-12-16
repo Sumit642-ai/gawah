@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Next step</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap">
+<style>
+body{margin:0;background:#061317}
+a{color:#F4EEE1}a:hover{color:#F2C873}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #F2C873;outline-offset:2px}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-9px) rotate(1.6deg)}}
+@keyframes sweep{0%{top:4%}100%{top:94%}}
+@keyframes wave{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+@keyframes rise{from{transform:translateY(26px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: #061317; color: #F4EEE1; font-family: Hind, Arial, sans-serif">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: {{ amb }}; transition: background .6s"></div>
+<div style="position: absolute; left: 16px; right: 16px; top: 18px; display: flex; align-items: center; justify-content: space-between"><a href="Result.dc.html" aria-label="Back" style="width: 48px; height: 48px; flex: none; box-sizing: border-box; border-radius: 24px; padding: 0; color: #F4EEE1; display: flex; align-items: center; justify-content: center; background: rgba(240,236,224,.11); border: 1px solid rgba(240,236,224,.2); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F4EEE1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a><span style="font-size: 17px; padding-right: 6px">{{ count }}</span></div>
+<h1 style="position: absolute; left: 20px; right: 16px; top: 84px; margin: 0; font-family: 'Tiro Devanagari Hindi', Georgia, serif; font-weight: 400; font-size: 39px; line-height: 1.14; letter-spacing: -.015em">You don’t have to<br><i style="color: #F2C873">say yes yet.</i></h1>
+<sc-for list="{{ cards }}" as="c" hint-placeholder-count="3"><div aria-hidden="{{ c.hide }}" style="position: absolute; left: 16px; right: 16px; top: 232px; height: 506px; box-sizing: border-box; border-radius: 36px; padding: 10px; background: {{ c.bg }}; border: 1px solid rgba(240,236,224,.16); box-shadow: 0 -18px 40px rgba(0,0,0,.28); transform-origin: 50% 0; z-index: {{ c.z }}; opacity: {{ c.op }}; transform: {{ c.tf }}; transition: transform .55s cubic-bezier(.34,1.4,.5,1), opacity .4s">
+<div style="position: relative; height: 244px; border-radius: 26px; overflow: hidden; background: radial-gradient(80% 90% at 50% 40%, #2A4A48, #0A1517)"><img src="{{ c.img }}" alt="" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: {{ c.fit }}; object-position: {{ c.pos }}; opacity: {{ c.io }}; transition: opacity .35s"></div>
+<div style="padding: 20px 12px 0"><h2 style="margin: 0; font-family: 'Tiro Devanagari Hindi', Georgia, serif; font-weight: 400; font-size: 31px; line-height: 1.2">{{ c.h }}</h2><p style="margin: 10px 0 0; font-size: 18px; line-height: 1.5; color: #D3D8D2">{{ c.p }}</p><p style="margin: 10px 0 0; font-family: 'Tiro Devanagari Hindi', Georgia, serif; font-weight: 400; font-size: 21px; line-height: 1.42; color: #F2C873">{{ c.q }}</p></div>
+</div></sc-for>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 18px; display: flex; z-index: 9; gap: 10px"><a href="Home.dc.html" style="height: 56px; flex: 1; box-sizing: border-box; border-radius: 28px; padding: 0 14px; color: #F4EEE1; text-decoration: none; font-size: 17px; font-weight: 500; display: flex; align-items: center; justify-content: center; white-space: nowrap; background: rgba(240,236,224,.11); border: 1px solid rgba(240,236,224,.2); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3); height: 62px; border-radius: 31px; flex: none; width: 128px">Start over</a><button onClick="{{ next }}" style="height: 62px; flex: none; box-sizing: border-box; border: 0; border-radius: 31px; padding: 0 24px; background: #F4EEE1; color: #0B1A1D; text-decoration: none; font-size: 19px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 12px; flex: 1; padding: 0">{{ cta }}</button></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { i: 0 }; }
+renderVals() {
+const i = this.state.i, A = ['#5A4A22', '#1F5552', '#54323A'];
+const D = [{ h: 'Ask for a retest', p: 'Ask them to test it again while you watch, or to write down the reason.', q: '“Please test it again in front of me.”', img: '../images/macro.webp', fit: 'cover', pos: '50% 40%' },
+{ h: 'Ask another lender', p: 'Take your gold and your record with you. Compare the carat they write and the loan they offer.', q: 'You can leave with your gold.', img: '../images/ring.webp', fit: 'contain', pos: '50% 50%' },
+{ h: 'Complain in writing', p: 'Write to the bank or NBFC first. No reply in 30 days, or not satisfied? Go to the RBI Ombudsman.', q: 'cms.rbi.org.in', img: '../images/stone.webp', fit: 'cover', pos: '50% 42%' }];
+return { amb: 'linear-gradient(180deg, ' + A[i] + ' 0%, #061317 78%)', count: 'Step ' + (i + 1) + ' of 3', cta: i < 2 ? 'Still not settled' : 'Back to step 1', next: () => this.setState({ i: (i + 1) % 3 }),
+cards: D.map((c, k) => { const d = k - i; return { ...c, hide: d === 0 ? 'false' : 'true', z: 5 - d, io: d === 0 ? '1' : '0', bg: ['#0A1517', '#1C2B2B', '#2C3A38'][Math.max(0, d)], op: d < 0 ? '0' : '1', tf: d < 0 ? 'translateY(560px) rotate(4deg)' : 'translateY(' + d * -20 + 'px) scale(' + (1 - d * 0.08) + ')' }; }) };
+}
+}
+</script>
+</body>
+</html>

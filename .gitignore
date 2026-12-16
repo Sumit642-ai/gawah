@@ -1,0 +1,10 @@
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+.qodo/
+captures/
+.DS_Store
+# The private brief names a phone brand (rule 9), so it stays out of the repo.
+GAWAH-PROMPT.md

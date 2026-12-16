@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gawah home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap">
+<style>
+body{margin:0;background:#061317}
+a{color:#F4EEE1}a:hover{color:#F2C873}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #F2C873;outline-offset:2px}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-9px) rotate(1.6deg)}}
+@keyframes sweep{0%{top:4%}100%{top:94%}}
+@keyframes wave{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+@keyframes rise{from{transform:translateY(26px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: radial-gradient(120% 62% at 50% 24%, #1B4A4B 0%, #0D2A2F 48%, #061317 100%); color: #F4EEE1; font-family: Hind, Arial, sans-serif">
+<div aria-hidden="true" lang="hi" style="position: absolute; left: 0; right: 0; top: 138px; text-align: center; font-family: 'Tiro Devanagari Hindi', Georgia, serif; font-weight: 400; font-size: 168px; line-height: 1.25; letter-spacing: -.02em; white-space: nowrap; color: transparent; background: linear-gradient(180deg, rgba(244,238,225,.34), rgba(244,238,225,.03) 88%); -webkit-background-clip: text; background-clip: text">गवाह</div>
+<div style="position: absolute; left: 47px; top: 92px; width: 296px; height: 328px; animation: drift 8s ease-in-out infinite"><img src="../images/ring.webp" alt="A carved gold bangle stamped 22K916" style="position: absolute; left: 0; top: 0; width: 296px; filter: drop-shadow(0 34px 30px rgba(0,0,0,.55))"></div>
+<div style="position: absolute; left: 20px; right: 16px; top: 18px; display: flex; align-items: center; justify-content: space-between"><span style="font-family: 'Tiro Devanagari Hindi', Georgia, serif; font-weight: 400; font-size: 27px">Gawah</span><div style="position: relative; width: 184px; height: 48px; flex: none; box-sizing: border-box; border-radius: 24px; display: flex; background: rgba(240,236,224,.11); border: 1px solid rgba(240,236,224,.2); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3)">
+<span aria-hidden="true" style="position: absolute; top: 3px; bottom: 3px; left: {{ thumb }}; width: 87px; border-radius: 20px; background: #F4EEE1; transition: left .42s cubic-bezier(.34,1.4,.5,1)"></span>
+<button onClick="{{ en }}" style="position: relative; flex: 1; height: 46px; padding: 0; border: 0; background: none; color: {{ fgEn }}; font-size: 16px; font-weight: 600; transition: color .25s">English</button>
+<button onClick="{{ hi }}" style="position: relative; flex: 1; height: 46px; padding: 0; border: 0; background: none; color: {{ fgHi }}; font-size: 16px; font-weight: 600; transition: color .25s">हिन्दी</button>
+</div></div>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 18px; display: flex; flex-direction: column; gap: 10px">
+<h1 style="margin: 0 4px; font-family: 'Tiro Devanagari Hindi', Georgia, serif; font-weight: 400; font-size: 43px; line-height: 1.12; letter-spacing: -.015em">{{ t.a }}<br><i style="color: #F2C873">{{ t.b }}</i></h1>
+<p style="margin: 0 4px 12px; font-size: 18px; line-height: 1.45; color: #B4BDB7">{{ t.p }}</p>
+<a href="Scan.dc.html" style="height: 62px; flex: none; box-sizing: border-box; border: 0; border-radius: 31px; padding: 0 24px; background: #F4EEE1; color: #0B1A1D; text-decoration: none; font-size: 19px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 12px">{{ t.c }}<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1A1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<div style="display: flex; gap: 10px"><a href="Record.dc.html" style="height: 56px; flex: 1; box-sizing: border-box; border-radius: 28px; padding: 0 14px; color: #F4EEE1; text-decoration: none; font-size: 17px; font-weight: 500; display: flex; align-items: center; justify-content: center; white-space: nowrap; background: rgba(240,236,224,.11); border: 1px solid rgba(240,236,224,.2); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3)">{{ t.r }}</a><a href="Confirm.dc.html" style="height: 56px; flex: 1; box-sizing: border-box; border-radius: 28px; padding: 0 14px; color: #F4EEE1; text-decoration: none; font-size: 17px; font-weight: 500; display: flex; align-items: center; justify-content: center; white-space: nowrap; background: rgba(240,236,224,.11); border: 1px solid rgba(240,236,224,.2); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3)">{{ t.s }}</a></div>
+<div style="text-align: center; font-size: 16px; line-height: 1.4; color: #B4BDB7; padding-top: 4px">{{ t.f }}</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { hi: false }; }
+renderVals() {
+const h = this.state.hi;
+const en = { a: 'Keep a witness', b: 'for your gold.', p: 'Check the lender’s paper before you sign it.', c: 'Check a loan paper', r: 'Record my gold', s: 'Try a sample', f: 'Works offline. Nothing leaves this phone.' };
+const hi = { a: 'अपने सोने का', b: 'गवाह रखिए।', p: 'दस्तख़त से पहले लेंडर का काग़ज़ जाँचिए।', c: 'लोन का काग़ज़ जाँचें', r: 'सोना दर्ज करें', s: 'नमूना देखें', f: 'बिना इंटरनेट। सब कुछ इसी फ़ोन में।' };
+return { t: h ? hi : en, en: () => this.setState({ hi: false }), hi: () => this.setState({ hi: true }), thumb: h ? '92px' : '3px', fgEn: h ? '#F4EEE1' : '#0B1A1D', fgHi: h ? '#0B1A1D' : '#F4EEE1' };
+}
+}
+</script>
+</body>
+</html>

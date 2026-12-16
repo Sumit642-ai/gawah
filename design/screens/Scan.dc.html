@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scan the paper</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap">
+<style>
+body{margin:0;background:#061317}
+a{color:#F4EEE1}a:hover{color:#F2C873}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #F2C873;outline-offset:2px}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-9px) rotate(1.6deg)}}
+@keyframes sweep{0%{top:4%}100%{top:94%}}
+@keyframes wave{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+@keyframes rise{from{transform:translateY(26px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: radial-gradient(90% 50% at 50% 32%, #3A3323 0%, #15201D 58%, #061317 100%); color: #F4EEE1; font-family: Hind, Arial, sans-serif">
+<div style="position: absolute; left: 16px; right: 16px; top: 18px; display: flex; justify-content: space-between"><a href="Home.dc.html" aria-label="Back" style="width: 48px; height: 48px; flex: none; box-sizing: border-box; border-radius: 24px; padding: 0; color: #F4EEE1; display: flex; align-items: center; justify-content: center; background: rgba(240,236,224,.11); border: 1px solid rgba(240,236,224,.2); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F4EEE1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a><button  aria-label="Torch" style="width: 48px; height: 48px; flex: none; box-sizing: border-box; border-radius: 24px; padding: 0; color: #F4EEE1; display: flex; align-items: center; justify-content: center; background: rgba(240,236,224,.11); border: 1px solid rgba(240,236,224,.2); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F4EEE1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 14h6l-1 7 8-11h-6z"></path></svg></button></div>
+<div style="position: absolute; left: 0; right: 0; top: 84px; height: 430px; perspective: 900px">
+<div style="position: absolute; left: 46px; top: 18px; width: 298px; height: 388px; box-sizing: border-box; padding: 24px 20px; background: linear-gradient(160deg, #F3EBD9, #D9CBB0); color: #1D241F; border-radius: 4px; transform: rotateX(16deg) rotateZ(-3.5deg); box-shadow: 0 50px 60px rgba(0,0,0,.6)">
+<div style="font-family: 'Tiro Devanagari Hindi', Georgia, serif; font-weight: 400; font-size: 23px; line-height: 1.2">Gold loan certificate</div>
+<div style="font-size: 16px; line-height: 1.4; color: #5A5A4B; margin: 2px 0 12px">Sample, not a real document</div>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="5"><div style="position: relative; display: flex; justify-content: space-between; align-items: center; height: 47px; padding: 0 10px; margin: 0 -10px; font-size: 18px; border-top: 1px solid rgba(29,36,31,.2)"><span aria-hidden="true" style="position: absolute; left: 2px; right: 2px; top: 4px; bottom: 4px; border-radius: 10px; border: 2px solid #A06A0C; background: rgba(242,200,115,.42); opacity: {{ r.on }}; transform: {{ r.sc }}; transition: opacity .25s, transform .4s cubic-bezier(.34,1.4,.5,1)"></span><span style="position: relative">{{ r.label }}</span><b style="position: relative; font-weight: 600">{{ r.value }}</b></div></sc-for>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 20px; right: 20px; top: 6px; bottom: 6px; opacity: {{ sweep }}; transition: opacity .4s"><div style="position: absolute; left: 0; right: 0; height: 2px; background: #F2C873; box-shadow: 0 0 34px 10px rgba(242,200,115,.5); animation: sweep 2.2s ease-in-out infinite alternate"></div></div>
+</div>
+<div aria-live="polite" style="position: absolute; left: 20px; right: 20px; top: 540px; display: flex; align-items: flex-end; gap: 18px">
+<div style="height: 132px; overflow: hidden; flex: none; font-family: 'Tiro Devanagari Hindi', Georgia, serif; font-weight: 400; font-size: 148px; line-height: 132px; color: #F2C873; letter-spacing: -.04em"><div style="transform: translateY({{ roll }}); transition: transform .55s cubic-bezier(.34,1.4,.5,1)"><sc-for list="{{ digits }}" as="d" hint-placeholder-count="6"><div style="height: 132px">{{ d }}</div></sc-for></div></div>
+<div style="padding-bottom: 14px"><div style="font-family: 'Tiro Devanagari Hindi', Georgia, serif; font-weight: 400; font-size: 29px; line-height: 1.2">{{ head }}</div><div style="font-size: 18px; line-height: 1.4; color: #B4BDB7">{{ sub }}</div></div>
+</div>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 18px; display: flex; gap: 10px"><a href="Confirm.dc.html" style="height: 56px; flex: 1; box-sizing: border-box; border-radius: 28px; padding: 0 14px; color: #F4EEE1; text-decoration: none; font-size: 17px; font-weight: 500; display: flex; align-items: center; justify-content: center; white-space: nowrap; background: rgba(240,236,224,.11); border: 1px solid rgba(240,236,224,.2); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3); height: 62px; border-radius: 31px; flex: none; width: 112px">Type it</a><a href="Confirm.dc.html" style="height: 62px; flex: none; box-sizing: border-box; border: 0; border-radius: 31px; padding: 0 24px; background: #F4EEE1; color: #0B1A1D; text-decoration: none; font-size: 19px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 12px; flex: 1; opacity: {{ ready }}; transition: opacity .3s">{{ cta }}</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { n: 0 }; }
+componentDidMount() { this.timer = setInterval(() => { if (this.state.n >= 5) { clearInterval(this.timer); return; } this.setState({ n: this.state.n + 1 }); }, 650); }
+componentWillUnmount() { clearInterval(this.timer); }
+renderVals() {
+const n = this.state.n, done = n >= 5;
+return { digits: [0, 1, 2, 3, 4, 5], roll: -132 * n + 'px', sweep: done ? '0' : '1', ready: done ? '1' : '.55', head: done ? 'All five read.' : 'Hold it flat.', sub: done ? 'Now check them with me' : 'of 5 entries read', cta: done ? 'Check what I read' : 'Reading the paper',
+rows: [['Purity', '20K'], ['Gross weight', '21.2 g'], ['Stones', '1.2 g'], ['Net weight', '20.0 g'], ['Loan', '₹1,50,000']].map((r, i) => ({ label: r[0], value: r[1], on: i < n ? '1' : '0', sc: i < n ? 'scale(1)' : 'scale(1.06)' })) };
+}
+}
+</script>
+</body>
+</html>
