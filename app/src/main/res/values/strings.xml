@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gawah</string>
+    <string name="p0_title">Gawah test build</string>
+    <string name="p0_commit">Build %1$s</string>
+    <string name="p0_speak">Speak Hindi</string>
+    <string name="p0_read">Read the sample paper</string>
+    <string name="p0_voice_starting">Starting the voice…</string>
+    <string name="p0_voice_ready">Hindi voice ready.</string>
+    <string name="p0_voice_speaking">Speaking…</string>
+    <string name="p0_voice_missing">No Hindi voice on this phone. Tap to open voice settings.</string>
+    <string name="p0_voice_failed">The phone\'s voice engine did not start.</string>
+    <string name="p0_reading">Reading…</string>
+    <string name="p0_read_result">Read %1$d lines in %2$d ms:</string>
+    <string name="p0_read_failed">Could not read the image: %1$s</string>
+    <string name="p0_sample_label">Sample, not a real document</string>
+    <string name="p0_offline">Works offline. Nothing leaves this phone.</string>
+    <!-- Always spoken in Hindi, whatever the phone language. -->
+    <string name="p0_hindi_sentence" translatable="false">नमस्ते। मैं गवाह हूँ। आपके सोने का रिकॉर्ड इसी फ़ोन में रहता है।</string>
+</resources>

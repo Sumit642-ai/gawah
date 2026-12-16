@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="p0_title">गवाह टेस्ट बिल्ड</string>
+    <string name="p0_commit">बिल्ड %1$s</string>
+    <string name="p0_speak">हिंदी में बोलें</string>
+    <string name="p0_read">नमूना काग़ज़ पढ़ें</string>
+    <string name="p0_voice_starting">आवाज़ शुरू हो रही है…</string>
+    <string name="p0_voice_ready">हिंदी आवाज़ तैयार है।</string>
+    <string name="p0_voice_speaking">बोल रहा है…</string>
+    <string name="p0_voice_missing">इस फ़ोन में हिंदी आवाज़ नहीं है। आवाज़ की सेटिंग खोलने के लिए छुइए।</string>
+    <string name="p0_voice_failed">फ़ोन की आवाज़ शुरू नहीं हुई।</string>
+    <string name="p0_reading">पढ़ रहा है…</string>
+    <string name="p0_read_result">%1$d लाइनें, %2$d ms में पढ़ीं:</string>
+    <string name="p0_read_failed">तस्वीर नहीं पढ़ी जा सकी: %1$s</string>
+    <string name="p0_sample_label">नमूना, असली काग़ज़ नहीं</string>
+    <string name="p0_offline">बिना इंटरनेट। सब कुछ इसी फ़ोन में।</string>
+</resources>
