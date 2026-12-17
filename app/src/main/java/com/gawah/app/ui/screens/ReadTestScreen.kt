@@ -96,8 +96,22 @@ fun ReadTestScreen(onBack: () -> Unit, onParts: () -> Unit, autoRun: Boolean = f
         failed = false
         results = emptyList()
         done = 0
-        val expected = runCatching { loadExpected(context, set) }.getOrNull()
-        if (expected == null) { failed = true; return@LaunchedEffect }
+        // Each result also goes to a file in the app's private folder, so CI can read it with
+        // "run-as" even when the system log drops lines.
+        val file = java.io.File(context.filesDir, "$tag.txt")
+        fun record(line: String) {
+            android.util.Log.i(TAG, line)
+            runCatching { file.appendText(line + "\n") }
+        }
+        runCatching { file.delete() }
+        val loaded = runCatching { loadExpected(context, set) }
+        val expected = loaded.getOrNull()
+        if (expected == null) {
+            record("$tag FAILED could not load $set/expected.json: ${loaded.exceptionOrNull()}")
+            failed = true
+            return@LaunchedEffect
+        }
+        record("$tag START ${expected.size} papers")
         notes = expected.associate { it.file to it.note }
         total = expected.size
         val out = mutableListOf<PaperScore>()
@@ -109,7 +123,7 @@ fun ReadTestScreen(onBack: () -> Unit, onParts: () -> Unit, autoRun: Boolean = f
             val s = if (parsed == null) {
                 PaperScore(e.file, TestItem.entries.associateWith { Score.NotRead }, emptyMap(), ms)
             } else ReadTest.score(e, parsed, ms)
-            android.util.Log.i(TAG, "$tag ${e.file} ${ms}ms " + TestItem.entries.joinToString(" ") {
+            record("$tag ${e.file} ${ms}ms " + TestItem.entries.joinToString(" ") {
                 "${it.name.lowercase()}=${s.scores[it]}(${s.read[it]})"
             })
             out += s
@@ -117,7 +131,7 @@ fun ReadTestScreen(onBack: () -> Unit, onParts: () -> Unit, autoRun: Boolean = f
             done = out.size
         }
         val t = ReadTest.tally(out)
-        android.util.Log.i(TAG, "$tag DONE " + TestItem.entries.joinToString(" ") {
+        record("$tag DONE " + TestItem.entries.joinToString(" ") {
             val x = t.getValue(it); "${it.name.lowercase()}=${x.correct}/${x.wrong}/${x.notRead}"
         } + " (correct/wrong/not read)")
     }
