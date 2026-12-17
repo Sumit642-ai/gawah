@@ -1,0 +1,238 @@
+package com.gawah.app.ui
+
+import android.app.Application
+import android.graphics.Bitmap
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.gawah.app.core.Box
+import com.gawah.app.core.Checks
+import com.gawah.app.core.Entry
+import com.gawah.app.core.Field
+import com.gawah.app.core.HomeRecord
+import com.gawah.app.core.Outcome
+import com.gawah.app.core.Paper
+import com.gawah.app.core.PaperParser
+import com.gawah.app.core.ParsedPaper
+import com.gawah.app.core.Sample
+import com.gawah.app.core.WheelValues
+import com.gawah.app.data.Files
+import com.gawah.app.data.GawahDb
+import com.gawah.app.data.RecordEntity
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+
+/** The seven values on the Confirm screen, in sentence order. */
+enum class Slot { Carat, Gross, Stones, Net, Loan, Photo, Price }
+
+/** One value being confirmed: what is there now, what was read, and where on the photo it came from. */
+data class SlotState(val entry: Entry<Long>, val original: Entry<Long>, val box: Box?)
+
+/** Record screen draft. Weight and stones are in tenths of a gram (the wheel step). */
+data class RecordDraft(
+    val caratIndex: Int = 3, // 22
+    val weightTenths: Int = 212,
+    val stonesTenths: Int = 12,
+    val photoPath: String? = null,
+    val hallmarkPath: String? = null,
+    val hallmarkCarat: Int? = null,
+)
+
+class GawahModel(app: Application) : AndroidViewModel(app) {
+    private val dao = GawahDb.get(app).records()
+
+    val record: StateFlow<RecordEntity?> = dao.observe().stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    // ---------------- Record ----------------
+
+    var draft by mutableStateOf(RecordDraft())
+        private set
+
+    /** Load the saved record (if any) into the draft when opening the Record screen. */
+    fun openRecord() {
+        val r = record.value
+        draft = if (r == null) RecordDraft() else RecordDraft(
+            caratIndex = WheelValues.CARATS.indexOf(r.carat).coerceAtLeast(0),
+            weightTenths = r.grossMg / 100,
+            stonesTenths = r.stonesMg / 100,
+            photoPath = r.photoPath,
+            hallmarkPath = r.hallmarkPath,
+            hallmarkCarat = r.hallmarkCarat,
+        )
+    }
+
+    fun updateDraft(d: RecordDraft) {
+        draft = d.copy(stonesTenths = d.stonesTenths.coerceIn(0, WheelValues.maxStones(d.weightTenths)))
+    }
+
+    fun saveRecord() {
+        val d = draft
+        val app = getApplication<Application>()
+        val old = record.value
+        viewModelScope.launch {
+            val photo = Files.keep(app, d.photoPath)
+            val hallmark = Files.keep(app, d.hallmarkPath)
+            dao.put(
+                RecordEntity(
+                    carat = WheelValues.CARATS[d.caratIndex],
+                    grossMg = d.weightTenths * 100,
+                    stonesMg = d.stonesTenths.coerceAtMost(WheelValues.maxStones(d.weightTenths)) * 100,
+                    hallmarkCarat = d.hallmarkCarat,
+                    photoPath = photo,
+                    hallmarkPath = hallmark,
+                    savedAt = System.currentTimeMillis(),
+                ),
+            )
+            // Replaced photos are removed so old pictures do not pile up.
+            if (old != null) {
+                if (old.photoPath != photo) Files.delete(old.photoPath)
+                if (old.hallmarkPath != hallmark) Files.delete(old.hallmarkPath)
+            }
+        }
+    }
+
+    /** The record just deleted, kept for 5 seconds so Undo can bring it back. */
+    var recentlyDeleted by mutableStateOf<RecordEntity?>(null)
+        private set
+    private var deleteJob: Job? = null
+
+    fun deleteRecord() {
+        val r = record.value ?: return
+        recentlyDeleted = r
+        deleteJob?.cancel()
+        viewModelScope.launch { dao.clear() }
+        draft = RecordDraft()
+        deleteJob = viewModelScope.launch {
+            delay(5_000)
+            Files.delete(r.photoPath)
+            Files.delete(r.hallmarkPath)
+            recentlyDeleted = null
+        }
+    }
+
+    fun undoDelete() {
+        val r = recentlyDeleted ?: return
+        deleteJob?.cancel()
+        recentlyDeleted = null
+        viewModelScope.launch { dao.put(r) }
+        draft = RecordDraft(
+            caratIndex = WheelValues.CARATS.indexOf(r.carat).coerceAtLeast(0),
+            weightTenths = r.grossMg / 100, stonesTenths = r.stonesMg / 100,
+            photoPath = r.photoPath, hallmarkPath = r.hallmarkPath, hallmarkCarat = r.hallmarkCarat,
+        )
+    }
+
+    // ---------------- Scan ----------------
+
+    var isSample by mutableStateOf(false)
+        private set
+    var scanBitmap by mutableStateOf<Bitmap?>(null)
+        private set
+    var parsed by mutableStateOf<ParsedPaper?>(null)
+        private set
+
+    fun startCheck(sample: Boolean) {
+        isSample = sample
+        scanBitmap = null
+        parsed = null
+        resetSlots(null)
+    }
+
+    fun setScan(bitmap: Bitmap?, result: ParsedPaper?) {
+        scanBitmap = bitmap
+        parsed = result
+        resetSlots(result)
+    }
+
+    /** "Type it": nothing read, every entry waits for the user. */
+    fun typeIt() {
+        scanBitmap = null
+        parsed = null
+        resetSlots(null)
+    }
+
+    // ---------------- Confirm ----------------
+
+    val slots = mutableStateListOf<SlotState>()
+    private val history = ArrayList<List<SlotState>>()
+    var canUndo by mutableStateOf(false)
+        private set
+    var selected by mutableStateOf(Slot.Carat)
+
+    private fun resetSlots(p: ParsedPaper?) {
+        fun read(f: Field): SlotState {
+            val found = p?.found?.get(f)
+            val e: Entry<Long> = if (found != null) Entry.Value(found.value) else Entry.NotRead
+            return SlotState(e, e, found?.box)
+        }
+        val photo: Entry<Long> = when (p?.photo) { true -> Entry.Value(1L); false -> Entry.Value(0L); null -> Entry.NotRead }
+        // Gold price: typed by the user. Empty for a real paper; only the sample starts at 10,000.
+        val price: Entry<Long> = if (isSample && p != null) Entry.Value(Sample.paper.pricePerGram!!.toLong()) else Entry.NotRead
+        slots.clear()
+        slots.addAll(
+            listOf(
+                read(Field.Carat), read(Field.Gross), read(Field.Stones), read(Field.Net), read(Field.Loan),
+                SlotState(photo, photo, null), SlotState(price, Entry.NotRead, null),
+            ),
+        )
+        history.clear()
+        canUndo = false
+        selected = Slot.entries.firstOrNull { slots[it.ordinal].entry == Entry.NotRead && it != Slot.Price } ?: Slot.Carat
+    }
+
+    fun setSlot(s: Slot, e: Entry<Long>) {
+        if (slots.size <= s.ordinal || slots[s.ordinal].entry == e) return
+        history.add(slots.toList())
+        slots[s.ordinal] = slots[s.ordinal].copy(entry = e)
+        canUndo = true
+    }
+
+    fun undo() {
+        val last = history.removeLastOrNull() ?: return
+        slots.clear()
+        slots.addAll(last)
+        canUndo = history.isNotEmpty()
+    }
+
+    fun firstPending(): Slot? = Slot.entries.firstOrNull { it != Slot.Price && slots.getOrNull(it.ordinal)?.entry == Entry.NotRead }
+
+    fun paper(): Paper {
+        fun e(s: Slot) = slots[s.ordinal].entry
+        fun int(s: Slot): Entry<Int> = when (val x = e(s)) { is Entry.Value -> Entry.Value(x.value.toInt()); Entry.CantRead -> Entry.CantRead; Entry.NotOnPaper -> Entry.NotOnPaper; Entry.NotRead -> Entry.NotRead }
+        val photo: Entry<Boolean> = when (val x = e(Slot.Photo)) { is Entry.Value -> Entry.Value(x.value == 1L); Entry.CantRead -> Entry.CantRead; Entry.NotOnPaper -> Entry.NotOnPaper; Entry.NotRead -> Entry.NotRead }
+        return Paper(
+            carat = int(Slot.Carat), grossMg = int(Slot.Gross), stonesMg = int(Slot.Stones), netMg = int(Slot.Net),
+            loanRupees = e(Slot.Loan), photo = photo,
+            pricePerGram = (e(Slot.Price) as? Entry.Value)?.value?.toInt(),
+        )
+    }
+
+    // ---------------- Result ----------------
+
+    var outcome by mutableStateOf<Outcome?>(null)
+        private set
+    var outcomeRecord by mutableStateOf<HomeRecord?>(null)
+        private set
+    var outcomePaper by mutableStateOf<Paper?>(null)
+        private set
+
+    /** Nothing is checked until the user confirms what was read. */
+    fun confirm() {
+        val p = paper()
+        val r = if (isSample) Sample.record else record.value?.toHomeRecord()
+        outcomeRecord = r
+        outcomePaper = p
+        outcome = Checks.run(r, p)
+    }
+
+    // ---------------- Scanning helpers ----------------
+
+    fun parseLines(lines: List<com.gawah.app.core.OcrLine>): ParsedPaper = PaperParser.parse(lines)
+}
