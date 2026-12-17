@@ -23,5 +23,16 @@ for screen in home result; do
   adb exec-out screencap -p > "shots/en-$screen-font130.png"
 done
 adb shell settings put system font_scale 1.0
+# Hidden reading test: all 20 made-up certificates. Wait for the DONE line (up to 25 minutes).
+adb shell am start -S -W -n com.gawah.app/.MainActivity --es gawah.screen readtest --es gawah.lang en >/dev/null
+for i in $(seq 1 150); do
+  adb logcat -d -s Gawah:I | grep -q "readtest DONE" && break
+  sleep 10
+done
+adb exec-out screencap -p > shots/en-readtest.png
+adb shell input swipe 500 1800 500 600 300
+sleep 2
+adb exec-out screencap -p > shots/en-readtest-2.png
+adb logcat -d -s Gawah:I | grep readtest > shots/readtest.txt || true
 adb logcat -d -s AndroidRuntime:E Gawah:* > shots/log.txt || true
 ls -la shots

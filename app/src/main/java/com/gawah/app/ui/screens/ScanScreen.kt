@@ -72,7 +72,6 @@ import com.gawah.app.core.ParsedPaper
 import com.gawah.app.data.Files
 import com.gawah.app.ui.Images
 import com.gawah.app.ui.Ocr
-import com.gawah.app.core.PaperParser
 import com.gawah.app.ui.parts.FitColumn
 import com.gawah.app.ui.parts.GIcons
 import com.gawah.app.ui.parts.GlassButton
@@ -96,13 +95,7 @@ private enum class ScanPhase { Live, Reading, Done, Failed }
 /** Reads a bitmap with the on-phone recogniser and parses the five entries. */
 suspend fun readPaper(bitmap: Bitmap): ParsedPaper? {
     val t0 = android.os.SystemClock.elapsedRealtime()
-    return runCatching {
-        val lines = Ocr.read(bitmap)
-        if (com.gawah.app.BuildConfig.DEBUG) lines.forEach {
-            android.util.Log.d("Gawah", "line '${it.text}' [${it.left},${it.top},${it.right},${it.bottom}]")
-        }
-        PaperParser.parse(lines)
-    }
+    return runCatching { Ocr.readPaper(bitmap) }
         .onSuccess { android.util.Log.i("Gawah", "read ${it.count} of 5 in ${android.os.SystemClock.elapsedRealtime() - t0} ms") }
         .onFailure { android.util.Log.w("Gawah", "reading failed", it) }
         .getOrNull()

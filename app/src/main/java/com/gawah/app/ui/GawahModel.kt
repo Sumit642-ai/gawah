@@ -15,7 +15,6 @@ import com.gawah.app.core.Field
 import com.gawah.app.core.HomeRecord
 import com.gawah.app.core.Outcome
 import com.gawah.app.core.Paper
-import com.gawah.app.core.PaperParser
 import com.gawah.app.core.ParsedPaper
 import com.gawah.app.core.Sample
 import com.gawah.app.core.WheelValues
@@ -234,5 +233,5 @@ class GawahModel(app: Application) : AndroidViewModel(app) {
 
     // ---------------- Scanning helpers ----------------
 
-    fun parseLines(lines: List<com.gawah.app.core.OcrLine>): ParsedPaper = PaperParser.parse(lines)
+
 }

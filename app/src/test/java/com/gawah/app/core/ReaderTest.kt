@@ -1,0 +1,192 @@
+package com.gawah.app.core
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import kotlin.math.cos
+import kotlin.math.sin
+
+/** Phase 4: label and value variants, columns, tilt, and the reading-test scoring. */
+class ReaderTest {
+
+    private fun line(text: String, l: Int, t: Int, r: Int, b: Int) = OcrLine(text, l, t, r, b)
+
+    /** Words laid out left to right on one row, [gaps] in pixels before each word after the first. */
+    private fun row(top: Int, h: Int, vararg words: Pair<String, Int>): OcrLine {
+        var x = 80
+        val ws = words.mapIndexed { i, (w, gap) ->
+            if (i > 0) x += gap
+            val width = w.length * h / 2
+            OcrLine(w, x, top, x + width, top + h).also { x += width }
+        }
+        return OcrLine(ws.joinToString(" ") { it.text }, ws.first().left, top, ws.last().right, top + h, ws)
+    }
+
+    // ---------- values ----------
+
+    @Test fun moneyFormats() {
+        assertEquals(150_000L, PaperParser.valueFor(Field.Loan, "Rs. 1,50,000/-"))
+        assertEquals(150_000L, PaperParser.valueFor(Field.Loan, "Rs.1,50,000"))
+        assertEquals(150_000L, PaperParser.valueFor(Field.Loan, "₹1,50,000"))
+        assertEquals(150_000L, PaperParser.valueFor(Field.Loan, "₹ 1,50,000.00"))
+        assertEquals(150_000L, PaperParser.valueFor(Field.Loan, "INR 150000"))
+    }
+
+    @Test fun weightUnits() {
+        listOf("21.2 g", "21.20 gm", "21.200 gms", "21.2 grams", "21.2g", "21.2 9rams").forEach {
+            assertEquals(it, 21_200L, PaperParser.valueFor(Field.Gross, it))
+        }
+    }
+
+    @Test fun purityWritings() {
+        assertEquals(22L, PaperParser.valueFor(Field.Carat, "91.6%"))
+        assertEquals(18L, PaperParser.valueFor(Field.Carat, "75.0%"))
+        assertEquals(22L, PaperParser.valueFor(Field.Carat, "22 Carat (916)"))
+        assertEquals(20L, PaperParser.valueFor(Field.Carat, "22 KT".replace("22", "20")))
+        assertNull(PaperParser.valueFor(Field.Carat, "21.6")) // not a purity
+    }
+
+    @Test fun stonesNil() {
+        assertEquals(0L, PaperParser.valueFor(Field.Stones, "Nil"))
+        assertNull(PaperParser.valueFor(Field.Gross, "Nil")) // only stones can be nil
+    }
+
+    @Test fun numbersThatAreNotEntries() {
+        assertNull(PaperParser.valueFor(Field.Loan, "slip No. 4521"))
+        assertNull(PaperParser.valueFor(Field.Loan, "Account 123456"))
+        assertNull(PaperParser.valueFor(Field.Gross, "Date: 14/11/2025"))
+    }
+
+    @Test fun titleWithANumberIsNotTheLoan() {
+        val p = PaperParser.parse(listOf(
+            line("Gold loan slip No. 4521", 80, 60, 700, 120),
+            line("Sample, not a real document", 80, 150, 600, 190),
+            line("Loan amount: Rs 1,91,000", 80, 400, 700, 450),
+        ))
+        assertEquals(191_000L, p.found.getValue(Field.Loan).value)
+    }
+
+    // ---------- columns ----------
+
+    @Test fun splitsAtWideGapsOnly() {
+        val r = row(100, 40, "Gross" to 0, "weight" to 12, "21.2" to 400, "g" to 10)
+        val parts = PaperParser.splitColumns(r)
+        assertEquals(listOf("Gross weight", "21.2 g"), parts.map { it.text })
+    }
+
+    @Test fun tableReadAsOneLine() {
+        // Header and value rows each came back as a single line, with words far apart.
+        val header = row(300, 36, "Purity" to 0, "Gross" to 140, "wt" to 10, "Stone" to 140, "wt" to 10, "Net" to 140, "wt" to 10)
+        val cols = PaperParser.splitColumns(header)
+        val values = cols.mapIndexed { i, c ->
+            val text = listOf("22K", "25.40 g", "0.80 g", "24.60 g")[i]
+            line(text, c.left, 390, c.left + 160, 432)
+        }
+        val merged = OcrLine(values.joinToString(" ") { it.text }, values.first().left, 390, values.last().right, 432,
+            values.flatMap { v -> v.text.split(" ").mapIndexed { j, w -> OcrLine(w, v.left + j * 110, 390, v.left + j * 110 + 90, 432) } })
+        val p = PaperParser.parse(listOf(header, merged))
+        assertEquals(22L, p.found[Field.Carat]?.value)
+        assertEquals(25_400L, p.found[Field.Gross]?.value)
+        assertEquals(800L, p.found[Field.Stones]?.value)
+        assertEquals(24_600L, p.found[Field.Net]?.value)
+    }
+
+    @Test fun formBoxValueUnderLabel() {
+        val p = PaperParser.parse(listOf(
+            line("Gross Wt.", 100, 500, 260, 535), line("Net Wt.", 620, 500, 760, 535),
+            line("26.44 gm", 100, 560, 330, 620), line("24.97 gm", 620, 560, 850, 620),
+        ))
+        assertEquals(26_440L, p.found[Field.Gross]?.value)
+        assertEquals(24_970L, p.found[Field.Net]?.value)
+    }
+
+    @Test fun labelUnderLabelIsNotAValue() {
+        val p = PaperParser.parse(listOf(
+            line("Stones", 90, 570, 250, 620),
+            line("Net weight 20.0 g", 90, 640, 600, 690),
+        ))
+        assertNull(p.found[Field.Stones])
+        assertEquals(20_000L, p.found[Field.Net]?.value)
+    }
+
+    // ---------- tilt ----------
+
+    private fun tilted(text: String, l: Double, t: Double, r: Double, b: Double, deg: Double, cx: Double, cy: Double): RawText {
+        val a = Math.toRadians(deg)
+        val pts = listOf(Pt(l, t), Pt(r, t), Pt(r, b), Pt(l, b)).map { Deskew.rotate(it, a, cx, cy) }
+        return RawText(text, pts)
+    }
+
+    @Test fun angleIsMeasured() {
+        val lines = listOf(
+            tilted("Gross weight", 80.0, 400.0, 400.0, 450.0, 5.0, 600.0, 800.0),
+            tilted("Loan amount", 80.0, 700.0, 380.0, 750.0, 5.0, 600.0, 800.0),
+            tilted("21.2 g", 900.0, 400.0, 1080.0, 450.0, 5.0, 600.0, 800.0),
+        )
+        assertEquals(5.0, Math.toDegrees(Deskew.angle(lines)), 0.01)
+    }
+
+    @Test fun tiltedRowsPairAfterLevelling() {
+        val deg = 6.0
+        val lines = listOf(
+            tilted("Gross weight", 80.0, 400.0, 400.0, 450.0, deg, 600.0, 800.0),
+            tilted("21.2 g", 920.0, 400.0, 1100.0, 450.0, deg, 600.0, 800.0),
+            tilted("Stones", 80.0, 520.0, 250.0, 570.0, deg, 600.0, 800.0),
+            tilted("1.2 g", 950.0, 520.0, 1100.0, 570.0, deg, 600.0, 800.0),
+        )
+        // Without levelling, the Stones label lines up with the gross value 21.2 g: a wrong value.
+        val flat = PaperParser.parse(lines.map { r ->
+            OcrLine(r.text, r.corners.minOf { it.x }.toInt(), r.corners.minOf { it.y }.toInt(), r.corners.maxOf { it.x }.toInt(), r.corners.maxOf { it.y }.toInt())
+        })
+        assertEquals(21_200L, flat.found[Field.Stones]?.value)
+        val p = Deskew.parse(lines, 1200, 1600)
+        assertEquals(21_200L, p.found[Field.Gross]?.value)
+        assertEquals(1_200L, p.found[Field.Stones]?.value)
+    }
+
+    @Test fun boxGoesBackOntoThePhoto() {
+        val a = Math.toRadians(4.0)
+        val b = Box(100, 100, 300, 140)
+        val back = Deskew.back(b, a, 600.0, 800.0)
+        // The corner (100,100) turned by +4 degrees around the centre must sit inside the returned box.
+        val x = 600 + (100 - 600) * cos(a) - (100 - 800) * sin(a)
+        val y = 800 + (100 - 600) * sin(a) + (100 - 800) * cos(a)
+        assertTrue(x >= back.left - 1 && x <= back.right + 1 && y >= back.top - 1 && y <= back.bottom + 1)
+    }
+
+    @Test fun sidewaysPhotoIsLeftAlone() {
+        val lines = listOf(tilted("Gross weight", 80.0, 400.0, 400.0, 450.0, 80.0, 600.0, 800.0))
+        assertEquals(0.0, Deskew.angle(lines), 0.0)
+    }
+
+    // ---------- scoring ----------
+
+    @Test fun scoring() {
+        assertEquals(Score.Correct, ReadTest.scoreValue(22L, 22L))
+        assertEquals(Score.Wrong, ReadTest.scoreValue(22L, 20L))
+        assertEquals(Score.NotRead, ReadTest.scoreValue(22L, null))
+        assertEquals(Score.Correct, ReadTest.scoreValue<Long>(null, null)) // nothing there, nothing read
+        assertEquals(Score.Wrong, ReadTest.scoreValue(null, 1200L)) // invented a value
+    }
+
+    @Test fun paperScoreAndTally() {
+        val e = Expected("x.jpg", 22, 21_200, null, 20_000, 150_000, true)
+        val p = ParsedPaper(
+            mapOf(
+                Field.Carat to Found(Field.Carat, 22, Box(0, 0, 1, 1)),
+                Field.Gross to Found(Field.Gross, 21_300, Box(0, 0, 1, 1)),
+                Field.Loan to Found(Field.Loan, 150_000, Box(0, 0, 1, 1)),
+            ),
+            photo = true,
+        )
+        val s = ReadTest.score(e, p)
+        assertEquals(Score.Correct, s.scores[TestItem.Carat])
+        assertEquals(Score.Wrong, s.scores[TestItem.Gross])
+        assertEquals(Score.Correct, s.scores[TestItem.Stones])
+        assertEquals(Score.NotRead, s.scores[TestItem.Net])
+        val t = ReadTest.tally(listOf(s, s))
+        assertEquals(Tally(correct = 0, wrong = 2, notRead = 0), t[TestItem.Gross])
+        assertEquals(12, t.values.sumOf { it.total })
+    }
+}

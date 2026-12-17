@@ -1,7 +1,11 @@
 package com.gawah.app.core
 
 /** A line of text the recogniser found, with its box in image pixels. Plain Kotlin. */
-data class OcrLine(val text: String, val left: Int, val top: Int, val right: Int, val bottom: Int) {
+data class OcrLine(
+    val text: String, val left: Int, val top: Int, val right: Int, val bottom: Int,
+    /** The words of the line with their own boxes, when the recogniser gives them. */
+    val words: List<OcrLine> = emptyList(),
+) {
     val height: Int get() = (bottom - top).coerceAtLeast(1)
     val centerY: Int get() = (top + bottom) / 2
 }
@@ -35,9 +39,37 @@ object PaperParser {
 
     /** Fineness stamps to carat. */
     val FINENESS = mapOf(999 to 24, 995 to 24, 916 to 22, 833 to 20, 750 to 18, 585 to 14)
+
+    /** Purity written as a percentage. */
+    val PERCENT = mapOf("99.9" to 24, "99.5" to 24, "91.6" to 22, "83.3" to 20, "75.0" to 18, "58.5" to 14)
     val CARATS = setOf(14, 18, 20, 22, 24)
 
-    fun parse(lines: List<OcrLine>): ParsedPaper {
+    /** A gap between two words wider than this many line heights splits the line into columns. */
+    const val COLUMN_GAP = 1.5
+
+    /**
+     * Splits a line at wide gaps between words: a table row read as one line becomes its columns,
+     * and "Gross weight ........ 21.2 g" becomes a label and a value.
+     */
+    fun splitColumns(line: OcrLine): List<OcrLine> {
+        val words = line.words.sortedBy { it.left }
+        if (words.size < 2) return listOf(line)
+        val groups = mutableListOf(mutableListOf(words.first()))
+        for (w in words.drop(1)) {
+            val prev = groups.last().last()
+            val h = maxOf(prev.height, w.height, 1)
+            if (w.left - prev.right > COLUMN_GAP * h) groups += mutableListOf(w) else groups.last() += w
+        }
+        if (groups.size == 1) return listOf(line)
+        return groups.map { g ->
+            OcrLine(g.joinToString(" ") { it.text }, g.minOf { it.left }, g.minOf { it.top }, g.maxOf { it.right }, g.maxOf { it.bottom }, g)
+        }
+    }
+
+    private fun isLabel(text: String) = labels.any { (_, re) -> re.containsMatchIn(text) }
+
+    fun parse(input: List<OcrLine>): ParsedPaper {
+        val lines = input.flatMap { splitColumns(it) }
         val found = LinkedHashMap<Field, Found>()
         for (line in lines) {
             val hit = labels.firstNotNullOfOrNull { (f, re) -> re.find(line.text)?.let { f to it } } ?: continue
@@ -51,17 +83,17 @@ object PaperParser {
                     .filter { it !== line && it.left >= line.right - line.height && kotlin.math.abs(it.centerY - line.centerY) <= line.height * 0.6 }
                     .sortedBy { it.left }
                 for (cand in right) {
-                    if (labels.any { (_, re) -> re.containsMatchIn(cand.text) }) break
+                    if (isLabel(cand.text)) break
                     value = valueFor(field, cand.text)
                     if (value != null) { box = box.union(Box.of(cand)); break }
                 }
             }
             if (value == null) {
-                val below = lines.firstOrNull {
-                    it !== line && it.top >= line.bottom - line.height / 4 && it.top <= line.bottom + line.height &&
-                        it.left < line.right && it.right > line.left &&
-                        labels.none { (_, re) -> re.containsMatchIn(it.text) }
-                }
+                // The closest line under the label that shares its column (a form box or a table).
+                val below = lines.filter {
+                    it !== line && it.top >= line.bottom - line.height / 4 && it.top <= line.bottom + 2 * line.height &&
+                        it.left < line.right + line.height && it.right > line.left - line.height
+                }.minByOrNull { it.top }?.takeIf { !isLabel(it.text) }
                 if (below != null) {
                     value = valueFor(field, below.text)
                     if (value != null) box = box.union(Box.of(below))
@@ -82,10 +114,20 @@ object PaperParser {
         }
     }
 
-    fun valueFor(field: Field, text: String): Long? = when (field) {
-        Field.Carat -> carat(text)?.toLong()
-        Field.Gross, Field.Stones, Field.Net -> milligrams(text)?.toLong()
-        Field.Loan -> rupees(text)
+    /** Words that mean the number next to them is not the entry (a receipt number, a date ...). */
+    private val notAValue = Regex("""\b(no|number|date|dated|a/c|acc|account|receipt|ref|id|phone|mobile|tel|pin|code|branch|page)\b\.?""", RegexOption.IGNORE_CASE)
+    private val currency = Regex("""₹|\brs\b\.?|\binr\b""", RegexOption.IGNORE_CASE)
+    private val nil = Regex("""\b(nil|none)\b""", RegexOption.IGNORE_CASE)
+
+    fun valueFor(field: Field, text: String): Long? {
+        if (notAValue.containsMatchIn(text)) return null
+        val t = currency.replace(text, " ")
+        return when (field) {
+            Field.Carat -> carat(t)?.toLong()
+            Field.Gross, Field.Net -> milligrams(t)?.toLong()
+            Field.Stones -> milligrams(t)?.toLong() ?: if (nil.containsMatchIn(t) && numbers(t).isEmpty()) 0L else null
+            Field.Loan -> rupees(t)
+        }
     }
 
     // ---- value readers ----
@@ -110,6 +152,8 @@ object PaperParser {
     fun carat(text: String): Int? {
         val results = mutableSetOf<Int>()
         for (n in numbers(text)) {
+            PERCENT[n]?.let { results += it; continue }
+            if (n.contains('.') && n.substringAfter('.').any { it != '0' }) continue // 21.6 is not a carat
             val v = n.replace(",", "").substringBefore('.').toIntOrNull() ?: continue
             when {
                 v in CARATS -> results += v
@@ -120,7 +164,7 @@ object PaperParser {
     }
 
     /** The unit "g" / "gm" is often read as "9" / "9m": only after a decimal weight and a space, at the end. */
-    private val gramUnitMisread = Regex("""(\d[.]\d{1,3})\s+9(m|ms|rn|rns)?\s*$""")
+    private val gramUnitMisread = Regex("""(\d[.]\d{1,3})\s+9[a-z]{0,4}\s*$""")
 
     fun milligrams(text: String): Int? {
         val clean = gramUnitMisread.replace(text.trim()) { it.groupValues[1] + " g" }

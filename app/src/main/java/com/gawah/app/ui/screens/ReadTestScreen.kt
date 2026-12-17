@@ -1,0 +1,220 @@
+package com.gawah.app.ui.screens
+
+import android.content.Context
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.gawah.app.R
+import com.gawah.app.core.Expected
+import com.gawah.app.core.PaperScore
+import com.gawah.app.core.ReadTest
+import com.gawah.app.core.Score
+import com.gawah.app.core.Tally
+import com.gawah.app.core.TestItem
+import com.gawah.app.ui.Images
+import com.gawah.app.ui.Ocr
+import com.gawah.app.ui.parts.GlassPill
+import com.gawah.app.ui.parts.MainButton
+import com.gawah.app.ui.parts.Room
+import com.gawah.app.ui.parts.glass
+import com.gawah.app.ui.theme.Dimens
+import com.gawah.app.ui.theme.Palette
+import com.gawah.app.ui.theme.Type
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.json.JSONArray
+
+private const val TAG = "Gawah"
+
+/** Reads the answers for the 20 made-up certificates in assets/testset. */
+private suspend fun loadExpected(context: Context): List<Expected> = withContext(Dispatchers.IO) {
+    val json = context.assets.open("testset/expected.json").bufferedReader().use { it.readText() }
+    val arr = JSONArray(json)
+    (0 until arr.length()).map { i ->
+        val o = arr.getJSONObject(i)
+        fun int(k: String) = if (o.isNull(k)) null else o.getInt(k)
+        Expected(
+            file = o.getString("file"),
+            carat = int("carat"),
+            grossMg = int("grossMg"),
+            stonesMg = int("stonesMg"),
+            netMg = int("netMg"),
+            loanRupees = if (o.isNull("loanRupees")) null else o.getLong("loanRupees"),
+            photo = if (o.isNull("photo")) null else o.getBoolean("photo"),
+            note = o.optString("note"),
+        )
+    }
+}
+
+/**
+ * Hidden page (tap the Home title 7 times): reads every test certificate with the same
+ * code the camera path uses and counts correct, wrong and not read for each entry.
+ */
+@Composable
+fun ReadTestScreen(onBack: () -> Unit, onParts: () -> Unit, autoRun: Boolean = false) {
+    val context = LocalContext.current
+    var runId by remember { mutableIntStateOf(if (autoRun) 1 else 0) }
+    var total by remember { mutableIntStateOf(0) }
+    var done by remember { mutableIntStateOf(0) }
+    var results by remember { mutableStateOf<List<PaperScore>>(emptyList()) }
+    var notes by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
+    var failed by remember { mutableStateOf(false) }
+    val running = runId > 0 && total > 0 && done < total
+
+    LaunchedEffect(runId) {
+        if (runId == 0) return@LaunchedEffect
+        failed = false
+        results = emptyList()
+        done = 0
+        val expected = runCatching { loadExpected(context) }.getOrNull()
+        if (expected == null) { failed = true; return@LaunchedEffect }
+        notes = expected.associate { it.file to it.note }
+        total = expected.size
+        val out = mutableListOf<PaperScore>()
+        for (e in expected) {
+            val t0 = android.os.SystemClock.elapsedRealtime()
+            val bmp = Images.fromAsset(context, "testset/${e.file}")
+            val parsed = bmp?.let { runCatching { Ocr.readPaper(it) }.getOrNull() }
+            val ms = android.os.SystemClock.elapsedRealtime() - t0
+            val s = if (parsed == null) {
+                PaperScore(e.file, TestItem.entries.associateWith { Score.NotRead }, emptyMap(), ms)
+            } else ReadTest.score(e, parsed, ms)
+            android.util.Log.i(TAG, "readtest ${e.file} ${ms}ms " + TestItem.entries.joinToString(" ") {
+                "${it.name.lowercase()}=${s.scores[it]}(${s.read[it]})"
+            })
+            out += s
+            results = out.toList()
+            done = out.size
+        }
+        val t = ReadTest.tally(out)
+        android.util.Log.i(TAG, "readtest DONE " + TestItem.entries.joinToString(" ") {
+            val x = t.getValue(it); "${it.name.lowercase()}=${x.correct}/${x.wrong}/${x.notRead}"
+        } + " (correct/wrong/not read)")
+    }
+
+    Room(background = {}) {
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = Dimens.Edge, vertical = 12.dp),
+        ) {
+            TopBar(onBack = onBack) { GlassPill(stringResource(R.string.rt_parts), onParts) }
+            Spacer(Modifier.height(18.dp))
+            Text(stringResource(R.string.rt_title), style = Type.Title, modifier = Modifier.padding(horizontal = 4.dp))
+            Spacer(Modifier.height(8.dp))
+            Text(stringResource(R.string.rt_sub), style = Type.Body, modifier = Modifier.padding(horizontal = 4.dp))
+            Spacer(Modifier.height(20.dp))
+
+            when {
+                failed -> Hint(stringResource(R.string.rt_failed))
+                running -> Hint(stringResource(R.string.rt_running, done + 1, total))
+            }
+
+            if (results.isNotEmpty()) {
+                val tally = ReadTest.tally(results)
+                ScoreCard(tally)
+                Spacer(Modifier.height(10.dp))
+                val avg = results.map { it.ms }.average() / 1000.0
+                Text(
+                    stringResource(R.string.rt_time, String.format(java.util.Locale.US, "%.1f", avg)),
+                    style = Type.Body, modifier = Modifier.padding(horizontal = 4.dp),
+                )
+                val wrong = results.flatMap { r ->
+                    r.scores.filter { it.value == Score.Wrong }.map { (item, _) -> Triple(r.file, item, r.read[item]) }
+                }
+                if (wrong.isNotEmpty()) {
+                    Spacer(Modifier.height(18.dp))
+                    Text(stringResource(R.string.rt_wrong_list), style = Type.Label, modifier = Modifier.padding(horizontal = 4.dp))
+                    wrong.forEach { (file, item, read) ->
+                        Text(
+                            "$file · ${itemLabel(item)}: $read  (${notes[file].orEmpty()})",
+                            style = Type.Small, modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
+                        )
+                    }
+                }
+            }
+            Spacer(Modifier.height(24.dp))
+            MainButton(
+                text = stringResource(R.string.rt_run),
+                onClick = { runId += 1 },
+                enabled = !running,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Spacer(Modifier.height(12.dp))
+        }
+    }
+}
+
+@Composable
+private fun itemLabel(item: TestItem): String = stringResource(
+    when (item) {
+        TestItem.Carat -> R.string.n_carat
+        TestItem.Gross -> R.string.n_gross
+        TestItem.Stones -> R.string.n_stones
+        TestItem.Net -> R.string.n_net
+        TestItem.Loan -> R.string.n_loan
+        TestItem.Photo -> R.string.n_photo
+    },
+)
+
+@Composable
+private fun ScoreCard(tally: Map<TestItem, Tally>) {
+    val shape = RoundedCornerShape(Dimens.InnerCorner)
+    Column(Modifier.fillMaxWidth().glass(shape).padding(18.dp)) {
+        ScoreRow(
+            "", stringResource(R.string.rt_correct), stringResource(R.string.rt_wrong), stringResource(R.string.rt_notread),
+            header = true,
+        )
+        TestItem.entries.forEach { item ->
+            val t = tally.getValue(item)
+            ScoreRow(itemLabel(item), "${t.correct}", "${t.wrong}", "${t.notRead}")
+        }
+        Box(Modifier.fillMaxWidth().padding(vertical = 6.dp).height(1.dp).background(Palette.Hairline))
+        val all = tally.values.fold(Tally()) { a, b -> a + b }
+        ScoreRow(stringResource(R.string.rt_total), "${all.correct}", "${all.wrong}", "${all.notRead}", header = true)
+    }
+}
+
+@Composable
+private fun ScoreRow(name: String, a: String, b: String, c: String, header: Boolean = false) {
+    val weight = if (header) FontWeight.SemiBold else FontWeight.Normal
+    Row(Modifier.fillMaxWidth().padding(vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(name, style = Type.Label.copy(fontWeight = weight), modifier = Modifier.weight(1.4f))
+        Cell(a, Palette.Match, header)
+        Cell(b, Palette.TheirPaper, header)
+        Cell(c, Palette.Soft, header)
+    }
+}
+
+@Composable
+private fun androidx.compose.foundation.layout.RowScope.Cell(text: String, color: Color, header: Boolean) {
+    Text(
+        text,
+        style = (if (header) Type.Small else Type.Label).copy(color = color, fontWeight = if (header) FontWeight.SemiBold else FontWeight.Normal),
+        textAlign = TextAlign.End,
+        modifier = Modifier.weight(1f).padding(start = 4.dp),
+    )
+}

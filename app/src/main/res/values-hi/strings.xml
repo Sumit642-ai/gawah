@@ -198,4 +198,17 @@
     <string name="hallmark_field">हॉलमार्क पर शुद्धता, जैसे 22K916</string>
     <string name="hallmark_bad">कैरेट (14 से 24) या 916 जैसा नंबर लिखिए।</string>
     <string name="hallmark_desc">आपकी हॉलमार्क फ़ोटो</string>
+    <!-- Hidden reading test (7 taps on the Home title) -->
+    <string name="rt_title">पढ़ने की जाँच</string>
+    <string name="rt_sub">ऐप में रखे 20 बनावटी काग़ज़ पढ़कर गिनता है कि कितना सही पढ़ा।</string>
+    <string name="rt_run">सभी 20 चलाएँ</string>
+    <string name="rt_running">%2$d में से %1$d पढ़ रहे हैं…</string>
+    <string name="rt_correct">सही</string>
+    <string name="rt_wrong">ग़लत</string>
+    <string name="rt_notread">पढ़ा नहीं</string>
+    <string name="rt_total">सभी बातें</string>
+    <string name="rt_time">हर काग़ज़ पर लगभग %1$s सेकंड।</string>
+    <string name="rt_wrong_list">ग़लत पढ़े गए</string>
+    <string name="rt_parts">पुर्ज़े</string>
+    <string name="rt_failed">जाँच के काग़ज़ नहीं खुले।</string>
 </resources>

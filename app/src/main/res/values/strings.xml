@@ -210,4 +210,17 @@
     <string name="hallmark_field">Purity on the hallmark, e.g. 22K916</string>
     <string name="hallmark_bad">Type a carat (14 to 24) or a stamp like 916.</string>
     <string name="hallmark_desc">Your hallmark photo</string>
+    <!-- Hidden reading test (7 taps on the Home title) -->
+    <string name="rt_title">Reading test</string>
+    <string name="rt_sub">Reads the 20 made-up certificates inside the app and counts what was read right.</string>
+    <string name="rt_run">Run all 20</string>
+    <string name="rt_running">Reading %1$d of %2$d…</string>
+    <string name="rt_correct">Correct</string>
+    <string name="rt_wrong">Wrong</string>
+    <string name="rt_notread">Not read</string>
+    <string name="rt_total">All entries</string>
+    <string name="rt_time">About %1$s seconds a paper.</string>
+    <string name="rt_wrong_list">Read wrong</string>
+    <string name="rt_parts">Parts</string>
+    <string name="rt_failed">Could not open the test papers.</string>
 </resources>

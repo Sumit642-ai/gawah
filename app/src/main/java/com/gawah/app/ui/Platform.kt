@@ -14,7 +14,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.exifinterface.media.ExifInterface
-import com.gawah.app.core.OcrLine
+import com.gawah.app.core.Deskew
+import com.gawah.app.core.ParsedPaper
+import com.gawah.app.core.Pt
+import com.gawah.app.core.RawText
 import com.gawah.app.ui.theme.AppLanguage
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
@@ -32,16 +35,26 @@ import kotlin.coroutines.resumeWithException
 object Ocr {
     private val client by lazy { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) }
 
-    suspend fun read(bitmap: Bitmap): List<OcrLine> = suspendCancellableCoroutine { cont ->
+    /** Lines with their four corners and their words, as the recogniser found them on the photo. */
+    suspend fun read(bitmap: Bitmap): List<RawText> = suspendCancellableCoroutine { cont ->
         client.process(InputImage.fromBitmap(bitmap, 0))
             .addOnSuccessListener { text ->
-                val lines = text.textBlocks.flatMap { b -> b.lines }.mapNotNull { l ->
-                    val r = l.boundingBox ?: return@mapNotNull null
-                    OcrLine(l.text, r.left, r.top, r.right, r.bottom)
+                fun corners(c: Array<android.graphics.Point>?) = c?.map { Pt(it.x.toDouble(), it.y.toDouble()) }.orEmpty()
+                val lines = text.textBlocks.flatMap { b -> b.lines }.map { l ->
+                    RawText(l.text, corners(l.cornerPoints), l.elements.map { e -> RawText(e.text, corners(e.cornerPoints)) })
                 }
                 cont.resume(lines)
             }
             .addOnFailureListener { cont.resumeWithException(it) }
+    }
+
+    /** Reads and parses: levels a tilted photo first, and gives the boxes back on the photo. */
+    suspend fun readPaper(bitmap: Bitmap): ParsedPaper {
+        val raw = read(bitmap)
+        if (com.gawah.app.BuildConfig.DEBUG) raw.forEach { l ->
+            android.util.Log.d("Gawah", "line '${l.text}' ${l.corners.firstOrNull()}")
+        }
+        return Deskew.parse(raw, bitmap.width, bitmap.height)
     }
 }
 

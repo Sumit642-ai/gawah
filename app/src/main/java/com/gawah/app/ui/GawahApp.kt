@@ -39,6 +39,7 @@ object Routes {
     const val RESULT = "result"
     const val NEXT = "next"
     const val PARTS = "parts"
+    const val READ_TEST = "readtest/{auto}"
 }
 
 private fun NavHostController.go(route: String) = navigate(route) { launchSingleTop = true }
@@ -64,6 +65,7 @@ fun GawahApp(
                 "record" -> { model.openRecord(); nav.go(Routes.RECORD) }
                 "scan" -> { model.startCheck(sample = true); nav.go("scan/1") }
                 "parts" -> nav.go(Routes.PARTS)
+                "readtest" -> nav.go("readtest/1")
                 "next" -> nav.go(Routes.NEXT)
                 "confirm", "result" -> {
                     model.startCheck(sample = true)
@@ -83,7 +85,7 @@ fun GawahApp(
                 onCheck = { model.startCheck(sample = false); nav.go("scan/0") },
                 onRecord = { model.openRecord(); nav.go(Routes.RECORD) },
                 onSample = { model.startCheck(sample = true); nav.go("scan/1") },
-                onTitleTap = { nav.go(Routes.PARTS) },
+                onTitleTap = { nav.go("readtest/0") },
             )
         }
         composable(Routes.RECORD) {
@@ -169,13 +171,20 @@ fun GawahApp(
                 onStartOver = { nav.popBackStack(Routes.HOME, inclusive = false) },
             )
         }
+        composable(Routes.READ_TEST) { entry ->
+            com.gawah.app.ui.screens.ReadTestScreen(
+                onBack = { nav.popBackStack() },
+                onParts = { nav.go(Routes.PARTS) },
+                autoRun = entry.arguments?.getString("auto") == "1",
+            )
+        }
         composable(Routes.PARTS) {
             PartsRoute(language, onLanguage, speaker, blur, onToggleBlur)
         }
     }
 }
 
-/** The Phase 1 parts page, kept for checking parts on a phone. Opened by tapping the Home title 7 times. */
+/** The Phase 1 parts page, kept for checking parts on a phone. Opened from the hidden reading test page. */
 @Composable
 private fun PartsRoute(
     language: AppLanguage,
