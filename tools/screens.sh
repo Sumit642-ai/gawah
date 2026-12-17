@@ -92,9 +92,11 @@ adb shell input swipe 540 2000 540 600 300; sleep 3
 shot launcher
 
 # ---- 9. Full phone (last: it can upset the emulator) ----
+# Clear the app first, so saving must create its database on a phone with no space left.
+adb shell pm clear $PKG
 adb shell "dd if=/dev/zero of=/data/local/tmp/fill bs=8388608 2>/dev/null; true"
 note "storage: $(adb shell df -h /data | tail -1)"
-open_screen recordsave en; sleep 4; shot "storage-full-record"
+open_screen recordsave en; sleep 1; shot "storage-full-record"
 open_screen home en; shot "storage-full-home"
 adb shell rm -f /data/local/tmp/fill
 note "full phone: storage-full-record.png should say it could not save. crashes so far: $(crashes)"

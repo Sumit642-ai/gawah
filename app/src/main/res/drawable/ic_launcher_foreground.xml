@@ -3,6 +3,7 @@
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.88" android:scaleY="0.88" android:pivotX="54" android:pivotY="55">
     <!-- soft shadow under the ring -->
     <path android:fillColor="#59000000" android:pathData="M30,77a24,4 0,1 0,48 0a24,4 0,1 0,-48 0z" />
     <!-- the ring: an outer and an inner ellipse; the inner one is higher, so the band looks thicker at the front -->
@@ -30,4 +31,5 @@
     <!-- one highlight on the top left edge -->
     <path android:strokeColor="#CCFFF6DC" android:strokeWidth="1.6" android:strokeLineCap="round"
         android:pathData="M30.2,49.5A26,21.5 0,0 1,48 34.2" />
+    </group>
 </vector>

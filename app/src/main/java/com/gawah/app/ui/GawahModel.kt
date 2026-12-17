@@ -111,6 +111,7 @@ class GawahModel(app: Application) : AndroidViewModel(app) {
                 if (old.hallmarkPath != hallmark) Files.delete(old.hallmarkPath)
             }
             saveState = SaveState.Saved
+            android.util.Log.i("Gawah", "record saved")
             } catch (e: Exception) {
                 // Usually a full phone. Nothing is lost: the draft is still on screen.
                 android.util.Log.w("Gawah", "save failed", e)
