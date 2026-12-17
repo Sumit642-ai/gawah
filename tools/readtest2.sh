@@ -18,6 +18,17 @@ for i in $(seq 1 200); do
 done
 result > shots2/readtest2.txt
 echo "papers read: $(grep -c '\.jpg' shots2/readtest2.txt)" >> shots2/readtest2.txt
+adb shell run-as $PKG cat files/readtest2-ocr.txt > shots2/readtest2-ocr.txt 2>/dev/null || true
+
+# The original 20 papers too, so the parser can be tested on all of them on a computer.
+adb shell am start -S -W -n $PKG/.MainActivity --es gawah.screen readtest --es gawah.lang en >/dev/null
+for i in $(seq 1 60); do
+  adb shell run-as $PKG cat files/readtest.txt 2>/dev/null | grep -qE "readtest (DONE|FAILED)" && break
+  sleep 10
+done
+adb shell run-as $PKG cat files/readtest.txt > shots2/readtest.txt 2>/dev/null || true
+adb shell run-as $PKG cat files/readtest-ocr.txt > shots2/readtest-ocr.txt 2>/dev/null || true
+echo "ocr dumps: $(grep -c '^P' shots2/readtest2-ocr.txt) + $(grep -c '^P' shots2/readtest-ocr.txt) papers"
 adb exec-out screencap -p > shots2/end.png
 { echo "Gawah log:"; adb logcat -d -s Gawah:I AndroidRuntime:E | tail -400; } > shots2/logcat.txt
 { echo "Crashes (FATAL EXCEPTION count):"; adb logcat -d -s AndroidRuntime:E | grep -c "FATAL EXCEPTION" || true; } > shots2/crashes.txt

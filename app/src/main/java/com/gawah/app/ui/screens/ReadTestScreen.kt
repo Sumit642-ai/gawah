@@ -30,7 +30,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.gawah.app.R
+import com.gawah.app.core.Deskew
 import com.gawah.app.core.Expected
+import com.gawah.app.core.OcrDump
 import com.gawah.app.core.PaperScore
 import com.gawah.app.core.ReadTest
 import com.gawah.app.core.Score
@@ -103,7 +105,8 @@ fun ReadTestScreen(onBack: () -> Unit, onParts: () -> Unit, autoRun: Boolean = f
             android.util.Log.i(TAG, line)
             runCatching { file.appendText(line + "\n") }
         }
-        runCatching { file.delete() }
+        val ocrFile = java.io.File(context.filesDir, "$tag-ocr.txt")
+        runCatching { file.delete(); ocrFile.delete() }
         val loaded = runCatching { loadExpected(context, set) }
         val expected = loaded.getOrNull()
         if (expected == null) {
@@ -118,7 +121,12 @@ fun ReadTestScreen(onBack: () -> Unit, onParts: () -> Unit, autoRun: Boolean = f
         for (e in expected) {
             val t0 = android.os.SystemClock.elapsedRealtime()
             val bmp = Images.fromAsset(context, "$set/${e.file}")
-            val parsed = bmp?.let { runCatching { Ocr.readPaper(it) }.getOrNull() }
+            val raw = bmp?.let { runCatching { Ocr.read(it) }.getOrNull() }
+            val parsed = if (bmp != null && raw != null) runCatching { Deskew.parse(raw, bmp.width, bmp.height) }.getOrNull() else null
+            // Debug builds keep what the recogniser saw, so the parser can be tested on it without a phone.
+            if (com.gawah.app.BuildConfig.DEBUG && bmp != null && raw != null) runCatching {
+                ocrFile.appendText(OcrDump.write(e.file, bmp.width, bmp.height, raw))
+            }
             val ms = android.os.SystemClock.elapsedRealtime() - t0
             val s = if (parsed == null) {
                 PaperScore(e.file, TestItem.entries.associateWith { Score.NotRead }, emptyMap(), ms)
