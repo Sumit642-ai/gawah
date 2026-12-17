@@ -2,7 +2,7 @@
 
 **Gawah** means "witness" in Hindi. It helps people who pledge gold for a loan check what the lender writes about their gold. You record your gold at home, read the lender's paper with the camera, and compare the two. Each check gives one of three answers: **Match**, **Different** or **Can't tell**. It works with no internet, and nothing leaves the phone.
 
-> Status: **Phase 2**. All six screens work: Home, Record my gold, Read the paper, Check what was read, Result, and What to do next. "Try a sample" runs the whole path on a made-up certificate.
+> Status: **Phase 4**. All six screens work, the five checks have unit tests, and the paper reader is measured on 20 made-up certificates (below).
 
 ## Install the latest test build
 
@@ -20,6 +20,24 @@ Every push to `main` builds a new APK with GitHub Actions and replaces the `dev-
 ### About the signing key
 
 `keystore/gawah-test.p12` is a **debug-only test key made for this repo**. It is committed on purpose so that every build is signed the same way and new versions install over old ones. Its password is in `app/build.gradle.kts` and is not a secret. **This key must never be used for a store release.** `tools/make_test_key.py` shows how it was made.
+
+## How well it reads papers
+
+`tools/make_test_certificates.py` draws 20 made-up certificates (`app/src/main/assets/testset/`) with the right answers in `expected.json`. They use four layouts (two columns, "Label: value" lines, a table, form boxes), different label words (Purity / Karat / Fineness, Gross wt, Stone wt / Deduction / Less, Net wt, Loan amount / Sanctioned), units (g, gm, gms, grams), money (Rs, Rs., ₹, INR, /-, .00), purity as 22K, 916 or 91.6%, missing entries, and photo damage: tilt up to 6°, shadow, blur and JPEG noise.
+
+A hidden page (tap the Home title 7 times) reads all 20 with the same code the camera uses and counts each entry as **correct**, **wrong** (a different value, or a value that is not on the paper) or **not read**. 20 papers × 6 entries = 120.
+
+| Run | Correct | Wrong | Not read |
+|---|---|---|---|
+| First run, before any fixes | 104 | 1 | 15 |
+| After fixing what the first run showed | 118 | 0 | 2 |
+
+Read these numbers with care:
+- The reader was fixed after seeing the first run **on these same 20 papers**, so the second row is better than what a new paper would get.
+- The papers are clean digital drawings with clear fonts, not photos of real printed paper. Real photos (glare, creases, handwriting, Hindi text) will do worse.
+- Measured on an Android emulator in CI (about 4 seconds a paper). The model is the same on a phone.
+
+A wrong value is worse than a missing one, so when two readings are possible the reader leaves the entry "not read" and the person types it.
 
 ## Privacy
 
