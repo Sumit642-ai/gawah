@@ -69,8 +69,7 @@ fun GawahApp(
                     model.startCheck(sample = true)
                     val bmp = Images.fromAsset(context, "sample_certificate.png")
                     model.setScan(bmp, bmp?.let { com.gawah.app.ui.screens.readPaper(it) })
-                    nav.go(Routes.CONFIRM)
-                    if (debugScreen == "result") { model.confirm(); nav.go(Routes.RESULT) }
+                    if (debugScreen == "result") { model.confirm(); nav.go(Routes.RESULT) } else nav.go(Routes.CONFIRM)
                 }
             }
         }

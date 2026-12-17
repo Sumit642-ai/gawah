@@ -94,7 +94,13 @@ import kotlinx.coroutines.launch
 private enum class ScanPhase { Live, Reading, Done, Failed }
 
 /** Reads a bitmap with the on-phone recogniser and parses the five entries. */
-suspend fun readPaper(bitmap: Bitmap): ParsedPaper? = runCatching { PaperParser.parse(Ocr.read(bitmap)) }.getOrNull()
+suspend fun readPaper(bitmap: Bitmap): ParsedPaper? {
+    val t0 = android.os.SystemClock.elapsedRealtime()
+    return runCatching { PaperParser.parse(Ocr.read(bitmap)) }
+        .onSuccess { android.util.Log.i("Gawah", "read ${it.count} of 5 in ${android.os.SystemClock.elapsedRealtime() - t0} ms") }
+        .onFailure { android.util.Log.w("Gawah", "reading failed", it) }
+        .getOrNull()
+}
 
 @Composable
 fun ScanScreen(
