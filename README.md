@@ -2,7 +2,7 @@
 
 **Gawah** means "witness" in Hindi. It helps people who pledge gold for a loan check what the lender writes about their gold. You record your gold at home, read the lender's paper with the camera, and compare the two. Each check gives one of three answers: **Match**, **Different** or **Can't tell**. It works with no internet, and nothing leaves the phone.
 
-> Status: **Phase 0**. This is a test build only: it shows the commit ID, speaks a Hindi sentence, and reads text from a bundled sample image.
+> Status: **Phase 2**. All six screens work: Home, Record my gold, Read the paper, Check what was read, Result, and What to do next. "Try a sample" runs the whole path on a made-up certificate.
 
 ## Install the latest test build
 
@@ -32,6 +32,11 @@ Every push to `main` builds a new APK with GitHub Actions and replaces the `dev-
 | Library | License |
 |---|---|
 | AndroidX Core, Activity, Jetpack Compose (UI, Foundation, Material 3) | Apache 2.0 |
+| AndroidX Navigation Compose, Lifecycle (ViewModel, Runtime Compose) | Apache 2.0 |
+| AndroidX Room (record kept on the phone) | Apache 2.0 |
+| AndroidX CameraX (core, camera2, lifecycle, view) | Apache 2.0 |
+| AndroidX ExifInterface (photo rotation) | Apache 2.0 |
+| Haze (glass blur), by Chris Banes | Apache 2.0 |
 | Kotlin standard library | Apache 2.0 |
 | Google ML Kit Text Recognition (bundled model) | ML Kit Terms of Service |
 | JUnit 4 (tests only) | Eclipse Public License 1.0 |
