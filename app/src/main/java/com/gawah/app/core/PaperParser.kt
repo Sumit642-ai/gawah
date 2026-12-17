@@ -38,9 +38,9 @@ object PaperParser {
     private val labels: List<Pair<Field, Regex>> = listOf(
         Field.Gross to re("""\bw(eigh)?t\.?\s*(before\s+deduction|\(?as\s+(received|tendered))"""),
         Field.Net to re("""\bw(eigh)?t\.?\s*after\s+deduction"""),
-        Field.Gross to re("""\bgross\b|\bgr\.?\s*w+n?t\b|\bg\.\s*wt\b|\btotal\s*w+(eigh)?t\b|\bweight\s*\(total\)|\bwt\.?\s*of\s+ornaments?\b|\bwt(\.\s*|\s+)gross\b"""),
-        Field.Net to re("""\bnett?\b|\bn\.?\s*wt\b|\bnt\.?\s*wt\b|\b(pure|fine)\s*(gold\s*)?(wt|weight)\b|\bwt\.?\s*of\s+pure\s+gold\b|\bbal(ance)?\.?\s*wt\b|\bfinal\s*wt\b|\bwt(\.\s*|\s+)net\b"""),
-        Field.Loan to re("""\b(loan|sanction(ed)?|principal|advance)\b|\bamount\s*(given|advanced|disbursed|paid|lent|granted)\b|\bdisbursed\s*(amt|amount)\b|\b(sum|amt\.?)\s*lent\b|\bfacility\s*amount\b|\bcredit\s*limit\b"""),
+        Field.Gross to re("""\bgross\b|\bgr\.?\s*w+n?t\b|\bg\.\s*wt\b|\btotal\s*w+(eigh)?t\b|\bweight\s*\(total\)|\bwt\.?\s*of\s+ornaments?\b|\bornaments?\s*w(eigh)?t\b|\bwt(\.\s*|\s+)gross\b"""),
+        Field.Net to re("""\bnett?\b|\bn\.?\s*wt\b|\bnt\.?\s*wt\b|\b(pure|fine)\s*(gold\s*)?(wt|weight)\b|\bwt\.?\s*of\s+pure\s+gold\b|\bbal(ance)?\.?\s*wt\b|\bfinal\s*wt\b|\bgold\s*w(eigh)?t\b|\bwt(\.\s*|\s+)net\b"""),
+        Field.Loan to re("""\b(loan|sanction(ed)?|principal|advance)\b|\bamount\s*(given|advanced|disbursed|paid|lent|granted)\b|\bdisbursed\b|\b(sum|amt\.?)\s*lent\b|\bfacility\s*amount\b|\bcredit\s*limit\b"""),
         Field.Stones to re("""\b(stones?|stn|deductions?|less|wastage|kaat)\b|\bs\.\s*wt\b"""),
         Field.Carat to re("""\b(purity|karat|carat|fineness|finenes|caratage|karatage|touch|tunch|kt|quality)\b|\bgold\s*st(an)?d(ard)?\b|\bassay\s*result\b|\bhallmark\s*grade\b"""),
     )
@@ -79,7 +79,7 @@ object PaperParser {
     const val LABEL_GAP = 0.6
 
     /** How far below a label its value may sit, in label heights (tables and form boxes). */
-    const val BELOW_REACH = 3
+    const val BELOW_REACH = 4
 
     private fun labelAtStart(text: String): Boolean = labels.any { (_, re) -> re.find(text)?.range?.first == 0 }
 
@@ -170,14 +170,17 @@ object PaperParser {
     private val nil = Regex("""\b(nil|none)\b""", RegexOption.IGNORE_CASE)
 
     fun valueFor(field: Field, text: String): Long? {
-        if (notAValue.containsMatchIn(text)) return null
+        // Two columns read as one line ("1.232 GMS  Eligible Amount: 1,62,400", "21.2 g  Receipt No 41"):
+        // only the text before a word that starts another kind of figure.
+        val cut = listOfNotNull(notAValue.find(text), distractor.find(text)).minOfOrNull { it.range.first } ?: text.length
         // "Gross Wt / <garbled Hindi>: 77.513 gms": the value is after the last colon.
-        val t = currency.replace(text.substringAfterLast(':'), " ")
+        val head = text.substring(0, cut)
+        val t = currency.replace(head.substringAfterLast(':'), " ")
         return when (field) {
             Field.Carat -> carat(t)?.toLong()
             Field.Gross, Field.Net -> milligrams(t)?.toLong()
             Field.Stones -> milligrams(t)?.toLong() ?: if (nil.containsMatchIn(t) && numbers(t).isEmpty()) 0L else null
-            Field.Loan -> rupees(t, marked = currency.containsMatchIn(text))
+            Field.Loan -> rupees(t, marked = currency.containsMatchIn(head))
         }
     }
 

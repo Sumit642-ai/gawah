@@ -126,6 +126,13 @@ class ReaderTest {
         assertEquals(77_513L, PaperParser.valueFor(Field.Gross, " VWt/ HoT d5i: 77.513 gms"))
     }
 
+    /** big074: two columns read as one line; the second is what the gold could get. */
+    @Test fun secondColumnOnTheSameLineIsCutOff() {
+        assertEquals(1_232L, PaperParser.valueFor(Field.Stones, ": Stones & Dirt: 1.232 GMS Eligible Amount: 1,62,400"))
+        assertEquals(21_200L, PaperParser.valueFor(Field.Gross, "21.2 g Receipt No 41"))
+        assertNull(PaperParser.valueFor(Field.Loan, "76,70,000 Market Value: Rs 2,10,000"))
+    }
+
     /** big024: two value cells under two labels came back as one line. */
     @Test fun rowOfValuesUnderTwoLabels() {
         val words = listOf(
