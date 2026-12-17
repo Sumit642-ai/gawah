@@ -21,7 +21,12 @@ data class CheckResult(
 sealed interface Ask {
     data class Purity(val recordCarat: Int, val paperCarat: Int, val fromHallmark: Boolean) : Ask
     data class Weights(val expectedNetMg: Int, val writtenNetMg: Int) : Ask
+    /** Stones written as heavy as (or heavier than) the whole piece. */
+    data class Stones(val stonesMg: Int, val grossMg: Int) : Ask
+    /** The entry is not on the paper. */
     data class Missing(val item: PaperItem) : Ask
+    /** The entry is on the paper but could not be read. */
+    data class Unclear(val item: PaperItem) : Ask
     data class Limit(val loanRupees: Long, val limitRupees: Long) : Ask
 }
 
@@ -115,7 +120,7 @@ object Checks {
         val mine = record?.carat ?: return null
         val paper = p.carat.valueOrNull() ?: return null
         if (paper >= mine) return null
-        val price = p.pricePerGram ?: return null
+        val price = p.pricePerGram?.takeIf { it > 0 } ?: return null
         val net = p.netMg.valueOrNull() ?: return null
         val loan = p.loanRupees.valueOrNull() ?: return null
         val pct = RbiLimits.percentFor(loan)
@@ -135,11 +140,14 @@ object Checks {
         val ask: Ask? = when {
             c3.verdict == Verdict.Different ->
                 Ask.Purity(record!!.carat!!, p.carat.valueOrNull()!!, record.caratFromHallmark)
-            c2.verdict == Verdict.Different ->
-                Ask.Weights(c2.numbers.getValue("expectedNetMg").toInt(), c2.numbers.getValue("netMg").toInt())
+            c2.verdict == Verdict.Different -> {
+                val n = c2.numbers.mapValues { it.value.toInt() }
+                if (n.getValue("stonesMg") >= n.getValue("grossMg")) Ask.Stones(n.getValue("stonesMg"), n.getValue("grossMg"))
+                else Ask.Weights(n.getValue("expectedNetMg"), n.getValue("netMg"))
+            }
             c1.verdict == Verdict.Different -> Ask.Missing(c1.items.first())
             c4.verdict == Verdict.Different -> Ask.Limit(c4.numbers.getValue("loan"), c4.numbers.getValue("limit"))
-            c5.verdict == Verdict.CantTell -> Ask.Missing(c5.items.first())
+            c5.verdict == Verdict.CantTell -> Ask.Unclear(c5.items.first())
             else -> null
         }
 

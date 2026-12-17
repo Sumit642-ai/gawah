@@ -85,7 +85,9 @@ fun itemName(i: PaperItem): String = stringResource(
 fun questionText(o: Outcome): String = when (val a = o.ask) {
     is Ask.Purity -> stringResource(if (a.fromHallmark) R.string.q_purity_hallmark else R.string.q_purity_record, a.recordCarat, a.paperCarat)
     is Ask.Weights -> stringResource(R.string.q_weights, Format.grams(a.expectedNetMg), Format.grams(a.writtenNetMg))
+    is Ask.Stones -> stringResource(R.string.q_stones, Format.grams(a.stonesMg), Format.grams(a.grossMg))
     is Ask.Missing -> stringResource(R.string.q_missing, itemName(a.item))
+    is Ask.Unclear -> stringResource(R.string.q_unclear, itemName(a.item))
     is Ask.Limit -> stringResource(R.string.q_limit)
     null -> stringResource(if (o.headline == Headline.SomeCantTell) R.string.ask_none_cant else R.string.ask_none_match)
 }
@@ -115,11 +117,15 @@ private fun bigNumbers(o: Outcome, r: HomeRecord?, p: Paper): List<Big> {
                 Big(Format.grams(a.expectedNetMg), stringResource(R.string.big_weights_you), Palette.Gold),
                 Big(Format.grams(a.writtenNetMg), stringResource(R.string.big_weights_they), Palette.TheirPaper),
             )
+            is Ask.Stones -> listOf(
+                Big(Format.grams(a.grossMg), stringResource(R.string.big_stones_gross), Palette.Gold),
+                Big(Format.grams(a.stonesMg), stringResource(R.string.big_stones_written), Palette.TheirPaper),
+            )
             is Ask.Limit -> listOf(
                 Big(Format.rupees(a.limitRupees), stringResource(R.string.big_limit_you), Palette.Gold),
                 Big(Format.rupees(a.loanRupees), stringResource(R.string.big_limit_they), Palette.TheirPaper),
             )
-            is Ask.Missing, null -> listOf(
+            is Ask.Missing, is Ask.Unclear, null -> listOf(
                 Big("${o.check(CheckId.EntriesThere).items.size}", stringResource(R.string.big_missing), Palette.TheirPaper),
             )
         }

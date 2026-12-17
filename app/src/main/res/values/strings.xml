@@ -77,6 +77,8 @@
     <string name="q_purity_hallmark">The hallmark says %1$d carat. Why does this say %2$d carat?</string>
     <string name="q_purity_record">My record says %1$d carat. Why does this say %2$d carat?</string>
     <string name="q_weights">Gross less stones is %1$s g. Why is net written as %2$s g?</string>
+    <string name="q_stones">Stones are written as %1$s g and the whole piece as %2$s g. How can the stones weigh this much?</string>
+    <string name="q_unclear">I can’t read the %1$s on this paper. Please write it clearly.</string>
     <string name="q_missing">Please write the %1$s on this paper.</string>
     <string name="q_limit">How was this loan amount worked out?</string>
 
@@ -182,6 +184,8 @@
     <string name="result_norecord_b">not saved yet.</string>
     <string name="result_norecord_line">Record your gold at home, and next time this paper can be compared with it.</string>
     <string name="big_weights_you">g, gross less stones</string>
+    <string name="big_stones_gross">g, whole piece</string>
+    <string name="big_stones_written">g, written as stones</string>
     <string name="big_weights_they">g, written as net</string>
     <string name="big_limit_you">most you can borrow</string>
     <string name="big_limit_they">loan on their paper</string>

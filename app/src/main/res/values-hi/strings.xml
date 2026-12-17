@@ -68,6 +68,8 @@
     <string name="q_purity_hallmark">हॉलमार्क पर %1$d कैरेट है। यहाँ %2$d कैरेट क्यों लिखा है?</string>
     <string name="q_purity_record">मेरे रिकॉर्ड में %1$d कैरेट है। यहाँ %2$d कैरेट क्यों लिखा है?</string>
     <string name="q_weights">कुल वज़न से पत्थर घटाकर %1$s ग्राम आता है। यहाँ %2$s ग्राम क्यों लिखा है?</string>
+    <string name="q_stones">पत्थर का वज़न %1$s ग्राम और पूरे गहने का %2$s ग्राम लिखा है। पत्थर इतने भारी कैसे हैं?</string>
+    <string name="q_unclear">इस काग़ज़ पर %1$s साफ़ नहीं पढ़ा जा रहा। कृपया इसे साफ़ लिख दीजिए।</string>
     <string name="q_missing">कृपया इस काग़ज़ पर %1$s लिख दीजिए।</string>
     <string name="q_limit">लोन की यह रक़म कैसे तय हुई?</string>
 
@@ -170,6 +172,8 @@
     <string name="result_norecord_b">अभी सेव नहीं है।</string>
     <string name="result_norecord_line">घर पर अपना सोना दर्ज कीजिए, फिर अगली बार यह काग़ज़ उससे मिलाया जा सकेगा।</string>
     <string name="big_weights_you">ग्राम, कुल घटा पत्थर</string>
+    <string name="big_stones_gross">ग्राम, पूरा गहना</string>
+    <string name="big_stones_written">ग्राम, लिखा पत्थर</string>
     <string name="big_weights_they">ग्राम, लिखा शुद्ध वज़न</string>
     <string name="big_limit_you">ज़्यादा से ज़्यादा लोन</string>
     <string name="big_limit_they">उनके काग़ज़ पर लोन</string>
