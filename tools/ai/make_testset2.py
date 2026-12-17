@@ -16,6 +16,7 @@ import pathlib
 import random
 import re
 import sys
+import zlib
 
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -30,6 +31,14 @@ OUT = ROOT / "app" / "src" / "debug" / "assets" / "testset2"
 PCT = {24: "99.9", 22: "91.6", 20: "83.3", 18: "75.0", 14: "58.5"}
 PERSON = re.compile(r"name|customer|borrower|valuer|appraiser|officer|manager|nominee|signature|signed", re.I)
 PLACE = re.compile(r"branch|address|place|city|village|town|district|location", re.I)
+# A second pass, added later, for names the first pass missed. It draws no numbers from the
+# paper's random stream, so every value and answer stays as it was.
+MORE_PEOPLE = re.compile(r"naam|assayer|pawner|pawnbroker|pledger|pledgor|party|member|surety|clerk|cashier|"
+                         r"secretary|agent|witness|guarantor|depositor|holder|grahak|centre|center|lab|group|shg|"
+                         r"society|firm|shop", re.I)
+MORE_PLACES = re.compile(r"camp", re.I)
+PRODUCT = re.compile(r"scheme|offer|plan|product|yojana", re.I)
+WORDS_ONLY = re.compile(r"[A-Za-z .'&-]+")
 FONTS = ["hind", "hind-medium", "hind-semibold", "tiro"]
 
 
@@ -37,10 +46,17 @@ def clean_noise(noise, rng):
     out = []
     for f in noise:
         label, value = f["label"].strip(), f["value"].strip()
+        side = random.Random(zlib.crc32((label + "|" + value).encode("utf-8")))
         if PERSON.search(label):
             value = "Sample Name"
         elif PLACE.search(label):
             value = f"Code {rng.randrange(10, 999):03d}"
+        elif MORE_PEOPLE.search(label) and WORDS_ONLY.fullmatch(value):
+            value = "Sample Name"
+        elif MORE_PLACES.search(label) and WORDS_ONLY.fullmatch(value):
+            value = f"Code {side.randrange(10, 999):03d}"
+        elif PRODUCT.search(label) and WORDS_ONLY.fullmatch(value):
+            value = f"Plan {side.choice('ABCDEFGH')}{side.randrange(1, 9)}"
         out.append((label, value))
     return out
 
