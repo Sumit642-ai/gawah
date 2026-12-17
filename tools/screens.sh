@@ -14,7 +14,9 @@ note() { echo "$*" | tee -a "$R"; }
 adb install -r "$APK"
 adb shell settings put system font_scale 1.0
 adb shell settings put system accelerometer_rotation 0
-adb shell settings put system user_rotation 0
+# Turn the screen: "wm user-rotation" on newer Android, the old setting as a fallback.
+rotate() { adb shell wm user-rotation lock "$1" >/dev/null 2>&1 || adb shell settings put system user_rotation "$1"; }
+rotate 0
 
 # Screens that read the sample paper need time: the reader loads its model on each fresh start.
 wait_for() { case "$1" in scan|confirm|result) sleep 40 ;; *) sleep 6 ;; esac; }
@@ -43,15 +45,15 @@ adb shell settings put system font_scale 1.0
 note "font scale 1.3: screenshots en-*-font130.png, crashes so far: $(crashes)"
 
 # ---- 3. Rotation ----
-adb shell settings put system user_rotation 1
+rotate 1
 for screen in home record confirm result next; do
   open_screen $screen en; shot "land-$screen"
 done
-adb shell settings put system user_rotation 0
+rotate 0
 # Turn the phone while a result is open: the result must stay.
 open_screen result en
-adb shell settings put system user_rotation 1; sleep 5; shot "rotate-live-result-land"
-adb shell settings put system user_rotation 0; sleep 5; shot "rotate-live-result-back"
+rotate 1; sleep 5; shot "rotate-live-result-land"
+rotate 0; sleep 5; shot "rotate-live-result-back"
 note "rotation: land-*.png and rotate-live-result-*.png, crashes so far: $(crashes)"
 
 # ---- 4. App stopped by Android mid-way, then reopened ----
