@@ -47,6 +47,14 @@ object PaperParser {
     /** A gap between two words wider than this many line heights splits the line into columns. */
     const val COLUMN_GAP = 1.5
 
+    /** A smaller gap still splits when a new label starts after it ("Gross weight   Less: stones"). */
+    const val LABEL_GAP = 0.6
+
+    /** How far below a label its value may sit, in label heights (tables and form boxes). */
+    const val BELOW_REACH = 3
+
+    private fun labelAtStart(text: String): Boolean = labels.any { (_, re) -> re.find(text)?.range?.first == 0 }
+
     /**
      * Splits a line at wide gaps between words: a table row read as one line becomes its columns,
      * and "Gross weight ........ 21.2 g" becomes a label and a value.
@@ -55,10 +63,13 @@ object PaperParser {
         val words = line.words.sortedBy { it.left }
         if (words.size < 2) return listOf(line)
         val groups = mutableListOf(mutableListOf(words.first()))
-        for (w in words.drop(1)) {
+        for ((i, w) in words.withIndex().drop(1)) {
             val prev = groups.last().last()
             val h = maxOf(prev.height, w.height, 1)
-            if (w.left - prev.right > COLUMN_GAP * h) groups += mutableListOf(w) else groups.last() += w
+            val gap = w.left - prev.right
+            val split = gap > COLUMN_GAP * h ||
+                (gap > LABEL_GAP * h && labelAtStart(words.drop(i).joinToString(" ") { it.text }))
+            if (split) groups += mutableListOf(w) else groups.last() += w
         }
         if (groups.size == 1) return listOf(line)
         return groups.map { g ->
@@ -66,7 +77,8 @@ object PaperParser {
         }
     }
 
-    private fun isLabel(text: String) = labels.any { (_, re) -> re.containsMatchIn(text) }
+    /** True when [text] names an entry other than [field]. "22 Carat" is a value for the carat, not a label. */
+    private fun isOtherLabel(text: String, field: Field) = labels.any { (f, re) -> f != field && re.containsMatchIn(text) }
 
     fun parse(input: List<OcrLine>): ParsedPaper {
         val lines = input.flatMap { splitColumns(it) }
@@ -77,23 +89,27 @@ object PaperParser {
             if (field in found) continue
             val after = line.text.substring(match.range.last + 1)
             var value = valueFor(field, after)
+            // "22 Carat": the carat word works as a unit after the number.
+            if (value == null && field == Field.Carat) value = valueFor(field, line.text.substring(0, match.range.first))
             var box = Box.of(line)
             if (value == null) {
                 val right = lines
                     .filter { it !== line && it.left >= line.right - line.height && kotlin.math.abs(it.centerY - line.centerY) <= line.height * 0.6 }
                     .sortedBy { it.left }
                 for (cand in right) {
-                    if (isLabel(cand.text)) break
+                    if (isOtherLabel(cand.text, field)) break
                     value = valueFor(field, cand.text)
                     if (value != null) { box = box.union(Box.of(cand)); break }
                 }
             }
             if (value == null) {
-                // The closest line under the label that shares its column (a form box or a table).
+                // The line under the label in its column (a form box or a table): close below it,
+                // and lined up with its left edge. If that line is another label, there is no value.
                 val below = lines.filter {
-                    it !== line && it.top >= line.bottom - line.height / 4 && it.top <= line.bottom + 2 * line.height &&
+                    it !== line && it.top >= line.bottom - line.height / 4 && it.top <= line.bottom + BELOW_REACH * line.height &&
                         it.left < line.right + line.height && it.right > line.left - line.height
-                }.minByOrNull { it.top }?.takeIf { !isLabel(it.text) }
+                }.minByOrNull { (it.top - line.bottom) + kotlin.math.abs(it.left - line.left) }
+                    ?.takeIf { !isOtherLabel(it.text, field) }
                 if (below != null) {
                     value = valueFor(field, below.text)
                     if (value != null) box = box.union(Box.of(below))

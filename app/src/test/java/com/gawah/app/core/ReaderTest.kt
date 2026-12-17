@@ -110,6 +110,48 @@ class ReaderTest {
         assertEquals(20_000L, p.found[Field.Net]?.value)
     }
 
+    /** cert11 on the emulator: short label boxes (no descenders), value two rows lower. */
+    @Test fun tableValueWellBelowAShortLabel() {
+        val p = PaperParser.parse(listOf(
+            line("Stone wt", 720, 462, 860, 490), line("Net wt", 971, 462, 1080, 490),
+            line("2.1g", 720, 550, 800, 585), line("17.5 g", 969, 550, 1090, 585),
+        ))
+        assertEquals(2_100L, p.found[Field.Stones]?.value)
+        assertEquals(17_500L, p.found[Field.Net]?.value)
+    }
+
+    /** cert14 on the emulator: two header cells came back as one line. */
+    @Test fun twoHeaderCellsInOneLine() {
+        val words = listOf(
+            line("Gross", 423, 480, 503, 515), line("weight", 513, 480, 623, 515),
+            line("Less:", 673, 480, 753, 515), line("stones", 763, 480, 873, 515),
+        )
+        val header = OcrLine("Gross weight Less: stones", 423, 480, 873, 515, words)
+        val p = PaperParser.parse(listOf(
+            header,
+            line("17.55 gmns", 430, 572, 610, 610),
+            line("1.33 gms", 670, 551, 830, 590),
+        ))
+        assertEquals(17_550L, p.found[Field.Gross]?.value)
+        assertEquals(1_330L, p.found[Field.Stones]?.value)
+    }
+
+    @Test fun normalSpaceBeforeALabelWordDoesNotSplit() {
+        val words = listOf(
+            line("Net", 80, 100, 140, 140), line("weight", 150, 100, 260, 140),
+            line("(after", 270, 100, 360, 140), line("deduction)", 370, 100, 540, 140),
+        )
+        assertEquals(1, PaperParser.splitColumns(OcrLine("Net weight (after deduction)", 80, 100, 540, 140, words)).size)
+    }
+
+    /** cert05 and cert17 on the emulator: "22 Carat" holds a label word but is the value. */
+    @Test fun caratWordAfterTheNumber() {
+        val p = PaperParser.parse(listOf(line("Purity", 80, 400, 220, 450), line("22 Carat", 860, 400, 1080, 450)))
+        assertEquals(22L, p.found[Field.Carat]?.value)
+        val q = PaperParser.parse(listOf(line("Fineness", 80, 400, 260, 450), line("18 Carat", 860, 400, 1080, 450)))
+        assertEquals(18L, q.found[Field.Carat]?.value)
+    }
+
     // ---------- tilt ----------
 
     private fun tilted(text: String, l: Double, t: Double, r: Double, b: Double, deg: Double, cx: Double, cy: Double): RawText {
