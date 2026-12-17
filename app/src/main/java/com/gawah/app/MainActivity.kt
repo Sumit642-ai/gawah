@@ -77,7 +77,7 @@ class MainActivity : ComponentActivity() {
                     PartsGallery(
                         GalleryActions(
                             language = language,
-                            onLanguage = ::setLanguage,
+                            onLanguage = ::chooseLanguage,
                             speaking = voice == Voice.Speaking,
                             onSpeak = ::toggleSpeak,
                             voiceLine = voiceLine,
@@ -118,7 +118,7 @@ class MainActivity : ComponentActivity() {
         else -> if (Locale.getDefault().language == "hi") AppLanguage.Hindi else AppLanguage.English
     }
 
-    private fun setLanguage(l: AppLanguage) {
+    private fun chooseLanguage(l: AppLanguage) {
         language = l
         prefs.edit().putString("lang", if (l == AppLanguage.Hindi) "hi" else "en").apply()
         applyVoiceLanguage()
