@@ -8,3 +8,11 @@ captures/
 .DS_Store
 # The private brief names a phone brand (rule 9), so it stays out of the repo.
 GAWAH-PROMPT.md
+# Secrets: the OpenRouter key lives only on this laptop (rule 8).
+.env
+.env.*
+# Private notes that name brands and people.
+what track to choose for iqoo hacka.txt
+# Raw answers from cloud models while building (tools/ai/).
+tools/ai/out/
+__pycache__/

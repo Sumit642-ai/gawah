@@ -51,9 +51,12 @@ import org.json.JSONArray
 
 private const val TAG = "Gawah"
 
-/** Reads the answers for the 20 made-up certificates in assets/testset. */
-private suspend fun loadExpected(context: Context): List<Expected> = withContext(Dispatchers.IO) {
-    val json = context.assets.open("testset/expected.json").bufferedReader().use { it.readText() }
+/**
+ * Reads the answers for the made-up certificates in assets/[set]: "testset" (20 papers, in
+ * every build) or "testset2" (the big set, in debug builds only).
+ */
+private suspend fun loadExpected(context: Context, set: String): List<Expected> = withContext(Dispatchers.IO) {
+    val json = context.assets.open("$set/expected.json").bufferedReader().use { it.readText() }
     val arr = JSONArray(json)
     (0 until arr.length()).map { i ->
         val o = arr.getJSONObject(i)
@@ -76,8 +79,10 @@ private suspend fun loadExpected(context: Context): List<Expected> = withContext
  * code the camera path uses and counts correct, wrong and not read for each entry.
  */
 @Composable
-fun ReadTestScreen(onBack: () -> Unit, onParts: () -> Unit, autoRun: Boolean = false) {
+fun ReadTestScreen(onBack: () -> Unit, onParts: () -> Unit, autoRun: Boolean = false, bigSet: Boolean = false) {
     val context = LocalContext.current
+    val set = if (bigSet) "testset2" else "testset"
+    val tag = if (bigSet) "readtest2" else "readtest"
     var runId by remember { mutableIntStateOf(if (autoRun) 1 else 0) }
     var total by remember { mutableIntStateOf(0) }
     var done by remember { mutableIntStateOf(0) }
@@ -91,20 +96,20 @@ fun ReadTestScreen(onBack: () -> Unit, onParts: () -> Unit, autoRun: Boolean = f
         failed = false
         results = emptyList()
         done = 0
-        val expected = runCatching { loadExpected(context) }.getOrNull()
+        val expected = runCatching { loadExpected(context, set) }.getOrNull()
         if (expected == null) { failed = true; return@LaunchedEffect }
         notes = expected.associate { it.file to it.note }
         total = expected.size
         val out = mutableListOf<PaperScore>()
         for (e in expected) {
             val t0 = android.os.SystemClock.elapsedRealtime()
-            val bmp = Images.fromAsset(context, "testset/${e.file}")
+            val bmp = Images.fromAsset(context, "$set/${e.file}")
             val parsed = bmp?.let { runCatching { Ocr.readPaper(it) }.getOrNull() }
             val ms = android.os.SystemClock.elapsedRealtime() - t0
             val s = if (parsed == null) {
                 PaperScore(e.file, TestItem.entries.associateWith { Score.NotRead }, emptyMap(), ms)
             } else ReadTest.score(e, parsed, ms)
-            android.util.Log.i(TAG, "readtest ${e.file} ${ms}ms " + TestItem.entries.joinToString(" ") {
+            android.util.Log.i(TAG, "$tag ${e.file} ${ms}ms " + TestItem.entries.joinToString(" ") {
                 "${it.name.lowercase()}=${s.scores[it]}(${s.read[it]})"
             })
             out += s
@@ -112,7 +117,7 @@ fun ReadTestScreen(onBack: () -> Unit, onParts: () -> Unit, autoRun: Boolean = f
             done = out.size
         }
         val t = ReadTest.tally(out)
-        android.util.Log.i(TAG, "readtest DONE " + TestItem.entries.joinToString(" ") {
+        android.util.Log.i(TAG, "$tag DONE " + TestItem.entries.joinToString(" ") {
             val x = t.getValue(it); "${it.name.lowercase()}=${x.correct}/${x.wrong}/${x.notRead}"
         } + " (correct/wrong/not read)")
     }

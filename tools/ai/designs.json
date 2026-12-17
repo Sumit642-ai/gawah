@@ -1,0 +1,6690 @@
+[
+ {
+  "title": "Gold Ornament Appraisal Certificate",
+  "layout": "A",
+  "labels": {
+   "carat": "Purity",
+   "gross": "Gross Wt.",
+   "stones": "Stone Wt",
+   "net": "Net Wt (Gold)",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "gms",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Packet No.",
+    "value": "PKT-0047812"
+   },
+   {
+    "label": "Date",
+    "value": "14/03/2024"
+   },
+   {
+    "label": "Customer Name",
+    "value": "Meenakshi Varadan"
+   },
+   {
+    "label": "Market Value",
+    "value": "Rs. 2,45,000/-"
+   }
+  ],
+  "trap": "The market value uses the same Rs. format as the sanctioned amount and is larger, so a reader picking the biggest rupee figure gets the wrong loan."
+ },
+ {
+  "title": "Pledge Receipt",
+  "layout": "B",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Total Wt",
+   "stones": "Less: Stones & Dirt",
+   "net": "Nett Wt",
+   "loan": "Principal"
+  },
+  "carat_format": "{k} KT",
+  "unit": "grams",
+  "weight_decimals": 1,
+  "money_format": "Rs {indian}",
+  "stones_zero": true,
+  "nil_word": "Nil",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Receipt No.",
+    "value": "R/2291"
+   },
+   {
+    "label": "Pledge Date",
+    "value": "02-11-2023"
+   },
+   {
+    "label": "Articles",
+    "value": "1 chain, 2 rings"
+   },
+   {
+    "label": "Interest",
+    "value": "2% p.m."
+   }
+  ],
+  "trap": "Stone deduction is written as the word Nil instead of a number, and the loan is labelled only Principal."
+ },
+ {
+  "title": "Jewel Loan Valuation Statement",
+  "layout": "C",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Deduction",
+   "net": "Net Wt / शुद्ध वजन",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{fine}",
+  "unit": "g",
+  "weight_decimals": 3,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Member No.",
+    "value": "SH-10388"
+   },
+   {
+    "label": "Branch Code",
+    "value": "0217"
+   },
+   {
+    "label": "Valuer",
+    "value": "K. Thangavelan"
+   },
+   {
+    "label": "Rate per gram",
+    "value": "₹6,420.00"
+   }
+  ],
+  "trap": "Bilingual headers wrap across two lines in the table, purity appears as a bare 916 with no K, and the per-gram rate looks like a money value."
+ },
+ {
+  "title": "Gold Loan Sanction Slip",
+  "layout": "D",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Gross Weight",
+   "stones": "Stone Deduction",
+   "net": "Net Gold Wt",
+   "loan": "Sanctioned Limit"
+  },
+  "carat_format": "{pct}%",
+  "unit": "Gm",
+  "weight_decimals": 2,
+  "money_format": "INR {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "net",
+  "noise": [
+   {
+    "label": "Account Ref",
+    "value": "GLX/88/40213"
+   },
+   {
+    "label": "Scheme",
+    "value": "Swarna Easy Plus"
+   },
+   {
+    "label": "Tenure",
+    "value": "12 Months"
+   },
+   {
+    "label": "Sanction Date",
+    "value": "21/06/2024"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "INR 182000"
+   }
+  ],
+  "trap": "The net weight box is absent, so it must not be guessed, and the eligible amount sits in a box beside the sanctioned limit in the same INR plain format."
+ },
+ {
+  "title": "Pawn Ticket cum Ornament Receipt",
+  "layout": "E",
+  "labels": {
+   "carat": "Carat",
+   "gross": "Gross Wt",
+   "stones": "Stones Wt",
+   "net": "Net Wt",
+   "loan": "Loan Amount"
+  },
+  "carat_format": "{k}ct",
+  "unit": "GMS",
+  "weight_decimals": 3,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Ornaments",
+    "value": "4 bangles"
+   },
+   {
+    "label": "No. of Items",
+    "value": "4"
+   },
+   {
+    "label": "Due Date",
+    "value": "30-09-2024"
+   },
+   {
+    "label": "Customer",
+    "value": "Harish Dendukuri"
+   }
+  ],
+  "trap": "The two side-by-side columns mean a line read straight across joins a weight label from the left column with a value from the right column."
+ },
+ {
+  "title": "Jewel Pledge Acknowledgement",
+  "layout": "A",
+  "labels": {
+   "carat": "Purity",
+   "gross": "Gross Wt.",
+   "stones": "Stone Wt",
+   "net": "Net Wt (Gold)",
+   "loan": "Loan Amount"
+  },
+  "carat_format": "{k}K",
+  "unit": "g",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Packet No.",
+    "value": "PK/2291/24"
+   },
+   {
+    "label": "Date of Pledge",
+    "value": "14-03-2024"
+   },
+   {
+    "label": "Ornaments",
+    "value": "2 bangles, 1 chain"
+   },
+   {
+    "label": "Market Value",
+    "value": "Rs. 2,10,000/-"
+   }
+  ],
+  "trap": "Market Value sits directly under the loan line in the same Rs. format and is larger, so a reader could take it as the loan."
+ },
+ {
+  "title": "Gold Loan Disbursement Advice",
+  "layout": "C",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Total Wt",
+   "stones": "Deduction",
+   "net": "Nett Wt",
+   "loan": "Amount Disbursed"
+  },
+  "carat_format": "{k} KT",
+  "unit": "gms",
+  "weight_decimals": 2,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "A/c No.",
+    "value": "GL0047815"
+   },
+   {
+    "label": "Interest p.a.",
+    "value": "11.50%"
+   },
+   {
+    "label": "Processing fee",
+    "value": "₹750.00"
+   },
+   {
+    "label": "Tenure",
+    "value": "12 months"
+   }
+  ],
+  "trap": "The processing fee is printed in the same ₹ format on a line next to the disbursed amount."
+ },
+ {
+  "title": "Ornament Assessment Memo",
+  "layout": "D",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Wt. of Ornaments",
+   "stones": "Less: Stones & Dirt",
+   "net": "Gold Wt (Net)",
+   "loan": "Advance Given"
+  },
+  "carat_format": "{fine}",
+  "unit": "grams",
+  "weight_decimals": 3,
+  "money_format": "INR {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "carat",
+  "noise": [
+   {
+    "label": "Memo No.",
+    "value": "AM-60318"
+   },
+   {
+    "label": "Customer",
+    "value": "Sunita R. Devkar"
+   },
+   {
+    "label": "No. of Items",
+    "value": "5"
+   },
+   {
+    "label": "Valuer",
+    "value": "M. Joshi"
+   }
+  ],
+  "trap": "There is no purity box, and the item count box looks like a small numeric value that could be misread as purity."
+ },
+ {
+  "title": "Girvi Rasid",
+  "layout": "B",
+  "labels": {
+   "carat": "Tunch",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Kaat (Less)",
+   "net": "Net Wt / शुद्ध वजन",
+   "loan": "Amount Given"
+  },
+  "carat_format": "{pct}%",
+  "unit": "Gm",
+  "weight_decimals": 1,
+  "money_format": "Rs {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Rasid No.",
+    "value": "0457"
+   },
+   {
+    "label": "Date",
+    "value": "02/11/2023"
+   },
+   {
+    "label": "Items",
+    "value": "1 mangalsutra, 2 earrings"
+   },
+   {
+    "label": "Byaj",
+    "value": "2% per month"
+   }
+  ],
+  "trap": "Purity appears as a percentage under the pawnbroker word 'Tunch', and the monthly interest is also a percentage."
+ },
+ {
+  "title": "Gold Valuation Report",
+  "layout": "E",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Gross Weight",
+   "stones": "Stone/Wax Wt",
+   "net": "Net Gold Wt",
+   "loan": "Sanctioned Limit"
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "g",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Rate per gram",
+    "value": "Rs. 6,350/-"
+   },
+   {
+    "label": "Branch Code",
+    "value": "BC-118"
+   },
+   {
+    "label": "Valuation Date",
+    "value": "21-08-2024"
+   },
+   {
+    "label": "Scheme",
+    "value": "Agri Gold 12M"
+   }
+  ],
+  "trap": "Rate per gram sits in the right column beside the weights and carries a gram reference, so it could be mistaken for a weight or for the limit."
+ },
+ {
+  "title": "Members' Jewel Credit Card",
+  "layout": "B",
+  "labels": {
+   "carat": "Quality",
+   "gross": "Total Weight / कुल वजन",
+   "stones": "Deduction (Stones)",
+   "net": "Net Wt.",
+   "loan": "Principal"
+  },
+  "carat_format": "{k} Carat",
+  "unit": "GMS",
+  "weight_decimals": 3,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Member No.",
+    "value": "SM-3382"
+   },
+   {
+    "label": "Society Unit",
+    "value": "Unit 07"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "₹ 1,60,000"
+   },
+   {
+    "label": "Due Date",
+    "value": "30-06-2025"
+   }
+  ],
+  "trap": "Eligible Amount is printed just above the Principal in the same ₹ format and is higher than the amount actually given."
+ },
+ {
+  "title": "Appraiser's Gold Testing Note",
+  "layout": "A",
+  "labels": {
+   "carat": "Assay Result",
+   "gross": "Wt. as Received",
+   "stones": "Non-gold Deduction",
+   "net": "Pure Gold Wt",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{k}ct",
+  "unit": "gm",
+  "weight_decimals": 2,
+  "money_format": "Rs.{plain}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "loan",
+  "noise": [
+   {
+    "label": "Test Ref.",
+    "value": "TN/0921"
+   },
+   {
+    "label": "Appraiser",
+    "value": "K. Nair"
+   },
+   {
+    "label": "Method",
+    "value": "Touchstone + Acid"
+   },
+   {
+    "label": "Date",
+    "value": "09-01-2024"
+   }
+  ],
+  "trap": "The note has no loan figure at all, so the reader must report it missing rather than borrow a number from the reference or date."
+ },
+ {
+  "title": "Pawn Packet Tag",
+  "layout": "C",
+  "labels": {
+   "carat": "Purity",
+   "gross": "Gross",
+   "stones": "Stones",
+   "net": "Net",
+   "loan": "Loan Amt"
+  },
+  "carat_format": "{fine} ({k}K)",
+  "unit": "Grams",
+  "weight_decimals": 1,
+  "money_format": "₹ {indian}/-",
+  "stones_zero": true,
+  "nil_word": "NIL",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Packet No.",
+    "value": "PT-7716"
+   },
+   {
+    "label": "Item",
+    "value": "1 gold coin"
+   },
+   {
+    "label": "Pledge Date",
+    "value": "05-05-2024"
+   }
+  ],
+  "trap": "The stones cell reads NIL instead of a number, and the very short one-word headers give little context."
+ },
+ {
+  "title": "Ornament Custody Receipt",
+  "layout": "B",
+  "labels": {
+   "carat": "Purity",
+   "gross": "Gross Wt.",
+   "stones": "Stone Wt",
+   "net": "Net Wt",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{k}K",
+  "unit": "gms",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Packet No.",
+    "value": "PKT-38/7712"
+   },
+   {
+    "label": "Date",
+    "value": "14-03-2024"
+   },
+   {
+    "label": "Interest Rate",
+    "value": "11.5% p.a."
+   },
+   {
+    "label": "Market Value",
+    "value": "Rs 2,10,000"
+   }
+  ],
+  "trap": "A Market Value line in the same Rs format sits directly below the real loan amount."
+ },
+ {
+  "title": "Gold Loan Renewal Slip",
+  "layout": "A",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Total Wt",
+   "stones": "Less: Stones & Dirt",
+   "net": "Net Wt (Gold)",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{fine}",
+  "unit": "g",
+  "weight_decimals": 3,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Renewal Date",
+    "value": "02-11-2023"
+   },
+   {
+    "label": "Old A/c Ref",
+    "value": "RN/4419/0087"
+   },
+   {
+    "label": "Tenure",
+    "value": "12 months"
+   },
+   {
+    "label": "Rate per gram",
+    "value": "₹6,350.00"
+   }
+  ],
+  "trap": "Purity is a bare three-digit number, and the rate per gram uses the same ₹ format as the sanctioned amount."
+ },
+ {
+  "title": "Sahakari Jewel Loan Voucher",
+  "layout": "D",
+  "labels": {
+   "carat": "Purity / शुद्धता",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Deduction",
+   "net": "Net Weight",
+   "loan": "Principal"
+  },
+  "carat_format": "{k} KT",
+  "unit": "grams",
+  "weight_decimals": 2,
+  "money_format": "Rs {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Member No.",
+    "value": "M-20931"
+   },
+   {
+    "label": "Society Branch Code",
+    "value": "SBC-114"
+   },
+   {
+    "label": "Valuer",
+    "value": "Harnath Velukar"
+   },
+   {
+    "label": "Voucher Date",
+    "value": "27-06-2024"
+   }
+  ],
+  "trap": "Bilingual Hindi-English box labels may be split or partly misread by OCR."
+ },
+ {
+  "title": "Gold Assay & Pledge Statement",
+  "layout": "C",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Gross Weight",
+   "stones": "Stones",
+   "net": "Net Gold",
+   "loan": "Loan Sanctioned"
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "Gm",
+  "weight_decimals": 2,
+  "money_format": "INR {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "stones",
+  "noise": [
+   {
+    "label": "Statement No.",
+    "value": "AS/2024/0563"
+   },
+   {
+    "label": "Number of Items",
+    "value": "4"
+   },
+   {
+    "label": "Scheme",
+    "value": "Swarna Suvidha Plus"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "INR 160000"
+   }
+  ],
+  "trap": "The stones column is absent, so gross and net appear side by side, and an eligible amount line appears in the same INR format as the loan."
+ },
+ {
+  "title": "Gold Coin Pledge Memo",
+  "layout": "E",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Wt. Gross",
+   "stones": "Stone Deduction",
+   "net": "Wt. Net",
+   "loan": "Advance Amount"
+  },
+  "carat_format": "{k} Carat",
+  "unit": "GMS",
+  "weight_decimals": 1,
+  "money_format": "₹ {indian}",
+  "stones_zero": true,
+  "nil_word": "NIL",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Memo No.",
+    "value": "CM-0917"
+   },
+   {
+    "label": "Items",
+    "value": "3 coins"
+   },
+   {
+    "label": "Due Date",
+    "value": "15-01-2025"
+   },
+   {
+    "label": "Customer",
+    "value": "Rekhavati Somadri"
+   }
+  ],
+  "trap": "Two side-by-side columns can interleave during OCR, and stones are written as NIL instead of a number."
+ },
+ {
+  "title": "Pawnbroker's Counterfoil",
+  "layout": "A",
+  "labels": {
+   "carat": "Touch",
+   "gross": "Total Wt.",
+   "stones": "Less Stones",
+   "net": "Fine Wt",
+   "loan": "Amount Paid"
+  },
+  "carat_format": "{pct}%",
+  "unit": "gm",
+  "weight_decimals": 3,
+  "money_format": "Rs {plain}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Receipt No.",
+    "value": "0482"
+   },
+   {
+    "label": "Interest per month",
+    "value": "2%"
+   },
+   {
+    "label": "Redeem By",
+    "value": "30-09-2024"
+   },
+   {
+    "label": "Ornament",
+    "value": "1 chain, 2 ear studs"
+   }
+  ],
+  "trap": "Local pawnbroker words such as Touch and Fine Wt replace the usual labels, and purity is written as a percent."
+ },
+ {
+  "title": "Gold Loan Customer Copy",
+  "layout": "D",
+  "labels": {
+   "carat": "Karatage",
+   "gross": "Gross Weight",
+   "stones": "Stone/Wax Wt",
+   "net": "Net Wt.",
+   "loan": "Disbursed Amount"
+  },
+  "carat_format": "{k}ct",
+  "unit": "Grams",
+  "weight_decimals": 2,
+  "money_format": "₹{indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "net",
+  "noise": [
+   {
+    "label": "Processing fee",
+    "value": "₹500"
+   },
+   {
+    "label": "Tenure",
+    "value": "6 months"
+   },
+   {
+    "label": "Branch Code",
+    "value": "BR-0738"
+   },
+   {
+    "label": "Scheme",
+    "value": "Quick Swarna 6M"
+   },
+   {
+    "label": "Account No.",
+    "value": "GLA-5520-1983"
+   }
+  ],
+  "trap": "The net box is missing, and a processing fee box in ₹ format sits next to the disbursed amount."
+ },
+ {
+  "title": "Jewel Appraisal Register Extract",
+  "layout": "B",
+  "labels": {
+   "carat": "Fineness (Kt)",
+   "gross": "Gross Wt",
+   "stones": "Stone & Dirt Wt",
+   "net": "Net Wt / शुद्ध वजन",
+   "loan": "Loan Granted"
+  },
+  "carat_format": "{k}K / {fine}",
+  "unit": "g",
+  "weight_decimals": 2,
+  "money_format": "Rs.{indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Register Sl. No.",
+    "value": "117/24"
+   },
+   {
+    "label": "Appraiser",
+    "value": "Dinkar Pashupalan"
+   },
+   {
+    "label": "Date of Appraisal",
+    "value": "08-08-2024"
+   },
+   {
+    "label": "Ornament",
+    "value": "2 bangles, 1 chain"
+   }
+  ],
+  "trap": "The purity value carries two numbers separated by a slash, and one label is bilingual."
+ },
+ {
+  "title": "Jewel Loan Pledge Card",
+  "layout": "A",
+  "labels": {
+   "carat": "Purity",
+   "gross": "Gross Wt.",
+   "stones": "Stone Wt.",
+   "net": "Net Wt.",
+   "loan": "Loan Amount"
+  },
+  "carat_format": "{k}K",
+  "unit": "g",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Packet No.",
+    "value": "JP/4471"
+   },
+   {
+    "label": "Date of Pledge",
+    "value": "14-03-2024"
+   },
+   {
+    "label": "Rate of Interest",
+    "value": "9.25% p.a."
+   },
+   {
+    "label": "Market Value",
+    "value": "Rs. 2,18,400/-"
+   }
+  ],
+  "trap": "The Market Value sits in the same right-aligned money column as the real loan figure."
+ },
+ {
+  "title": "Swarna Rin Pavati / स्वर्ण ऋण पावती",
+  "layout": "B",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Less Stones",
+   "net": "Net Wt / शुद्ध वजन",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{k} KT",
+  "unit": "gms",
+  "weight_decimals": 3,
+  "money_format": "₹ {indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Customer Name",
+    "value": "Ramvilas Kothekar"
+   },
+   {
+    "label": "Receipt No",
+    "value": "SRP-00932"
+   },
+   {
+    "label": "Scheme",
+    "value": "Kisan Swarna Yojana"
+   },
+   {
+    "label": "Tenure",
+    "value": "12 months"
+   }
+  ],
+  "trap": "The Devanagari text after the slash in the bilingual labels can split or garble the line during OCR."
+ },
+ {
+  "title": "Gold Loan Appraisal Abstract",
+  "layout": "C",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Total Wt",
+   "stones": "Deduction",
+   "net": "Net Gold",
+   "loan": "Principal"
+  },
+  "carat_format": "{fine}",
+  "unit": "grams",
+  "weight_decimals": 2,
+  "money_format": "INR {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Branch Code",
+    "value": "BR-0217"
+   },
+   {
+    "label": "Items",
+    "value": "2 bangles, 1 chain"
+   },
+   {
+    "label": "Rate per gram",
+    "value": "Rs 6,350"
+   },
+   {
+    "label": "Appraiser",
+    "value": "K. Venugopal Iyer"
+   }
+  ],
+  "trap": "Fineness appears as a bare 916 with no K, and the rate per gram is another money figure that could be taken for the principal."
+ },
+ {
+  "title": "Ornament Pledge Form – Office Copy",
+  "layout": "D",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Gross Weight",
+   "stones": "Stones & Dirt",
+   "net": "Net Weight",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{pct}%",
+  "unit": "Gm",
+  "weight_decimals": 1,
+  "money_format": "Rs {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "loan",
+  "noise": [
+   {
+    "label": "Form No",
+    "value": "OPF 7781"
+   },
+   {
+    "label": "Date",
+    "value": "02/11/2023"
+   },
+   {
+    "label": "Valuer",
+    "value": "Shanta Nair"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "Rs 1,60,000"
+   }
+  ],
+  "trap": "The loan box is missing, so the Eligible Amount box could be wrongly read as the loan."
+ },
+ {
+  "title": "Gold Loan Account Statement",
+  "layout": "E",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Gr. Wt",
+   "stones": "Stone Wt",
+   "net": "Nett Wt",
+   "loan": "Disbursed Amount"
+  },
+  "carat_format": "{k}ct",
+  "unit": "GMS",
+  "weight_decimals": 3,
+  "money_format": "₹{indian}.00",
+  "stones_zero": true,
+  "nil_word": "NIL",
+  "missing": null,
+  "noise": [
+   {
+    "label": "A/c No",
+    "value": "GLA-58302917"
+   },
+   {
+    "label": "Interest",
+    "value": "11.5%"
+   },
+   {
+    "label": "Due Date",
+    "value": "20-09-2024"
+   },
+   {
+    "label": "Processing Fee",
+    "value": "₹500.00"
+   }
+  ],
+  "trap": "The two columns interleave the fields, and the processing fee uses the same money format as the disbursed amount."
+ },
+ {
+  "title": "Pawnshop Redemption Token",
+  "layout": "B",
+  "labels": {
+   "carat": "Purity (Touch)",
+   "gross": "Total Weight",
+   "stones": "Less",
+   "net": "Net Wt (Gold)",
+   "loan": "Amount Advanced"
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "Grams",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "net",
+  "noise": [
+   {
+    "label": "Token No",
+    "value": "T-1129"
+   },
+   {
+    "label": "Customer",
+    "value": "Bhagwati Prasad Dulare"
+   },
+   {
+    "label": "Ornament Details",
+    "value": "1 nose pin, 2 ear studs"
+   },
+   {
+    "label": "Monthly Interest",
+    "value": "2%"
+   }
+  ],
+  "trap": "The net figure is absent, so the reader must not borrow the total weight or calculate a value for it."
+ },
+ {
+  "title": "Jewel Loan Top-up Advice",
+  "layout": "A",
+  "labels": {
+   "carat": "Purity Grade",
+   "gross": "Wt. of Ornaments",
+   "stones": "Less: Stones & Dirt",
+   "net": "Net Wt.",
+   "loan": "Total Loan"
+  },
+  "carat_format": "{k} Carat",
+  "unit": "gm",
+  "weight_decimals": 2,
+  "money_format": "Rs {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Previous Outstanding",
+    "value": "Rs 85000"
+   },
+   {
+    "label": "Top-up Ref",
+    "value": "TU/22/0418"
+   },
+   {
+    "label": "Branch Code",
+    "value": "KVR-09"
+   },
+   {
+    "label": "Date",
+    "value": "05-06-2024"
+   }
+  ],
+  "trap": "The previous outstanding is a plain-format money value printed just above the total loan."
+ },
+ {
+  "title": "Gold Security Deposit Note",
+  "layout": "C",
+  "labels": {
+   "carat": "Gold Std.",
+   "gross": "Gross",
+   "stones": "Stn Wt",
+   "net": "Net",
+   "loan": "Amt. Lent"
+  },
+  "carat_format": "{fine} ({k}K)",
+  "unit": "g",
+  "weight_decimals": 1,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Pouch No",
+    "value": "SD-3307"
+   },
+   {
+    "label": "Valuation Date",
+    "value": "28-01-2025"
+   },
+   {
+    "label": "Valuer",
+    "value": "M. Rehana Begum"
+   },
+   {
+    "label": "Pieces",
+    "value": "4"
+   }
+  ],
+  "trap": "The short, abbreviated header labels sit close together in the table, making it easy to misalign values to columns."
+ },
+ {
+  "title": "Gold Loan Foreclosure Statement",
+  "layout": "A",
+  "labels": {
+   "carat": "Purity",
+   "gross": "Gross Wt.",
+   "stones": "Stone Wt",
+   "net": "Net Wt (Gold)",
+   "loan": "Principal"
+  },
+  "carat_format": "{k}K",
+  "unit": "g",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Account No.",
+    "value": "GLF/7731/24"
+   },
+   {
+    "label": "Closure Date",
+    "value": "14-03-2024"
+   },
+   {
+    "label": "Borrower",
+    "value": "Smt. Kavitha Ranganathan"
+   },
+   {
+    "label": "Branch Code",
+    "value": "BR-0917"
+   }
+  ],
+  "trap": "Label and value sit far apart on the same line, so the value can be read against the line above or below it."
+ },
+ {
+  "title": "Farm Gold Credit Memo",
+  "layout": "B",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Total Wt",
+   "stones": "Less: Stones & Dirt",
+   "net": "Net Gold Wt",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{fine}",
+  "unit": "gms",
+  "weight_decimals": 3,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Scheme",
+    "value": "Krishi Swarna Plus"
+   },
+   {
+    "label": "Customer Name",
+    "value": "Shri Baldev Tomar"
+   },
+   {
+    "label": "Rate per gram",
+    "value": "₹6,350"
+   },
+   {
+    "label": "Memo Date",
+    "value": "02/11/2023"
+   }
+  ],
+  "trap": "The rate per gram is a rupee figure that could be taken for the sanctioned amount."
+ },
+ {
+  "title": "Ornament Valuation cum Pledge Deed",
+  "layout": "C",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Gross Wt",
+   "stones": "Deduction",
+   "net": "Net Wt",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{k} KT",
+  "unit": "Grams",
+  "weight_decimals": 1,
+  "money_format": "INR {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "stones",
+  "noise": [
+   {
+    "label": "Deed No",
+    "value": "OVP-55821"
+   },
+   {
+    "label": "Date of Pledge",
+    "value": "27-07-2024"
+   },
+   {
+    "label": "No. of Items",
+    "value": "3"
+   }
+  ],
+  "trap": "The deduction column is left off the table, so the reader must not borrow a neighbouring column's value."
+ },
+ {
+  "title": "Swarna Bandhak Patra / स्वर्ण बंधक पत्र",
+  "layout": "D",
+  "labels": {
+   "carat": "Purity / शुद्धता",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Stone Wt",
+   "net": "Net Wt",
+   "loan": "Loan Amount"
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "gm",
+  "weight_decimals": 2,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Packet No",
+    "value": "PK-30942"
+   },
+   {
+    "label": "Valuer",
+    "value": "R. K. Sonawane"
+   },
+   {
+    "label": "Market Value",
+    "value": "₹ 2,10,000"
+   },
+   {
+    "label": "Branch Code",
+    "value": "SB-112"
+   },
+   {
+    "label": "Date",
+    "value": "09.01.2024"
+   }
+  ],
+  "trap": "The bilingual box labels wrap across lines, and the market value box looks just like the loan amount box."
+ },
+ {
+  "title": "Pawnbroker's Monthly Ledger Slip",
+  "layout": "E",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Total Weight",
+   "stones": "Stones",
+   "net": "Net Weight",
+   "loan": "Advance Given"
+  },
+  "carat_format": "{k} Carat",
+  "unit": "GMS",
+  "weight_decimals": 3,
+  "money_format": "Rs {indian}",
+  "stones_zero": true,
+  "nil_word": "Nil",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Ticket No",
+    "value": "T-4471"
+   },
+   {
+    "label": "Pawner",
+    "value": "Mohd. Irfan Qureshi"
+   },
+   {
+    "label": "Due Date",
+    "value": "15-12-2024"
+   }
+  ],
+  "trap": "In two columns side by side, a line from the left column can run into the right one, and the stones value is the word Nil instead of a number."
+ },
+ {
+  "title": "Doorstep Gold Collection Receipt",
+  "layout": "A",
+  "labels": {
+   "carat": "Gold Purity",
+   "gross": "Gross",
+   "stones": "Less Deduction",
+   "net": "Net Gold",
+   "loan": "Disbursed Amt."
+  },
+  "carat_format": "{pct}%",
+  "unit": "Gm",
+  "weight_decimals": 2,
+  "money_format": "Rs.{indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "carat",
+  "noise": [
+   {
+    "label": "Receipt No",
+    "value": "DSR/00873"
+   },
+   {
+    "label": "Agent ID",
+    "value": "AG-219"
+   },
+   {
+    "label": "Tenure",
+    "value": "12 months"
+   },
+   {
+    "label": "Processing Fee",
+    "value": "Rs.500"
+   }
+  ],
+  "trap": "The purity line is absent, and the small processing fee is printed in the same money style as the disbursed amount."
+ },
+ {
+  "title": "Society Jewel Mortgage Bill",
+  "layout": "B",
+  "labels": {
+   "carat": "Touch",
+   "gross": "Gross Wt.",
+   "stones": "Stone/Lac Wt",
+   "net": "Nett Wt.",
+   "loan": "Advance"
+  },
+  "carat_format": "{k}ct",
+  "unit": "grams",
+  "weight_decimals": 3,
+  "money_format": "Rs. {plain}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Bill No",
+    "value": "SJM-2290"
+   },
+   {
+    "label": "Member No",
+    "value": "M-0784"
+   },
+   {
+    "label": "Interest Rate",
+    "value": "11.5% p.a."
+   },
+   {
+    "label": "Ornament",
+    "value": "2 bangles, 1 chain"
+   }
+  ],
+  "trap": "Regional labels such as 'Touch' and 'Nett' must be matched to purity and net weight."
+ },
+ {
+  "title": "Gold Overdraft Facility Memo",
+  "layout": "C",
+  "labels": {
+   "carat": "Kt.",
+   "gross": "Gross Wt. / कुल वजन",
+   "stones": "Stone Deduction",
+   "net": "Net Wt.",
+   "loan": "Limit Sanctioned"
+  },
+  "carat_format": "{k}K",
+  "unit": "g",
+  "weight_decimals": 1,
+  "money_format": "₹{indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "OD Account",
+    "value": "ODG-60417"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "₹1,60,000/-"
+   },
+   {
+    "label": "Valid Upto",
+    "value": "31-08-2025"
+   }
+  ],
+  "trap": "The eligible amount sits near the sanctioned limit line and uses the same rupee format."
+ },
+ {
+  "title": "Gold Pledge Tender Slip",
+  "layout": "A",
+  "labels": {
+   "carat": "Purity",
+   "gross": "Gross Wt.",
+   "stones": "Stone Wt.",
+   "net": "Net Wt.",
+   "loan": "Loan Amount"
+  },
+  "carat_format": "{k}K",
+  "unit": "gms",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Packet No.",
+    "value": "PK-58214"
+   },
+   {
+    "label": "Date of Pledge",
+    "value": "14/03/2024"
+   },
+   {
+    "label": "Rate of Interest",
+    "value": "11.5% p.a."
+   },
+   {
+    "label": "Market Value",
+    "value": "Rs. 2,10,000/-"
+   }
+  ],
+  "trap": "The Market Value line uses the same Rs. format as the loan amount and sits just above it."
+ },
+ {
+  "title": "Bullion & Ornament Lodgement Receipt",
+  "layout": "B",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Total Wt",
+   "stones": "Less: Stones & Dirt",
+   "net": "Net Gold Wt",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{fine}",
+  "unit": "g",
+  "weight_decimals": 3,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Receipt No.",
+    "value": "BOL/24/07731"
+   },
+   {
+    "label": "Customer Name",
+    "value": "Sunita R. Deshkar"
+   },
+   {
+    "label": "Ornaments",
+    "value": "2 bangles, 1 chain"
+   },
+   {
+    "label": "Tenure",
+    "value": "12 months"
+   },
+   {
+    "label": "Valuer",
+    "value": "A. K. Menavalli"
+   }
+  ],
+  "trap": "Fineness is a bare three-digit number like 916 that can be mistaken for a weight."
+ },
+ {
+  "title": "Gramin Jewel Credit Intimation",
+  "layout": "C",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Deduction",
+   "net": "Net Wt / शुद्ध वजन",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{k} KT",
+  "unit": "grams",
+  "weight_decimals": 1,
+  "money_format": "Rs {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Member No.",
+    "value": "M-2093"
+   },
+   {
+    "label": "Scheme",
+    "value": "Kisan Swarna Suvidha"
+   },
+   {
+    "label": "Due Date",
+    "value": "05/11/2024"
+   }
+  ],
+  "trap": "Bilingual header cells wrap onto two lines, so the table columns are hard to align."
+ },
+ {
+  "title": "Pawn Brokerage Bill",
+  "layout": "D",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Gross Weight",
+   "stones": "Stones",
+   "net": "Net Weight",
+   "loan": "Principal"
+  },
+  "carat_format": "{k} Carat",
+  "unit": "Gm",
+  "weight_decimals": 2,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "carat",
+  "noise": [
+   {
+    "label": "Ticket No.",
+    "value": "0473"
+   },
+   {
+    "label": "Pawner",
+    "value": "Iqbal H. Sarwani"
+   },
+   {
+    "label": "Items",
+    "value": "3"
+   },
+   {
+    "label": "Monthly Interest",
+    "value": "2%"
+   }
+  ],
+  "trap": "There is no purity box at all, and the reader must not guess one from the other figures."
+ },
+ {
+  "title": "Gold Lending Branch Voucher",
+  "layout": "E",
+  "labels": {
+   "carat": "Purity (KT)",
+   "gross": "Gross Wt",
+   "stones": "Stone Wt",
+   "net": "Net Wt",
+   "loan": "Loan Sanctioned"
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "GMS",
+  "weight_decimals": 3,
+  "money_format": "INR {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Branch Code",
+    "value": "BR-0417"
+   },
+   {
+    "label": "A/c Ref",
+    "value": "GL/2024/00981"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "INR 160000"
+   },
+   {
+    "label": "Valuer",
+    "value": "P. Sreedharam"
+   },
+   {
+    "label": "Tenure",
+    "value": "6 months"
+   }
+  ],
+  "trap": "Eligible Amount appears in the opposite column in the same INR format, level with the sanctioned figure."
+ },
+ {
+  "title": "Pawn Chit – Counter Copy",
+  "layout": "A",
+  "labels": {
+   "carat": "Touch",
+   "gross": "Wt.",
+   "stones": "Less",
+   "net": "Nett Wt",
+   "loan": "Amount Given"
+  },
+  "carat_format": "{pct}%",
+  "unit": "gm",
+  "weight_decimals": 1,
+  "money_format": "Rs {plain}",
+  "stones_zero": true,
+  "nil_word": "Nil",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Chit No.",
+    "value": "3318"
+   },
+   {
+    "label": "Date",
+    "value": "02-08-2024"
+   },
+   {
+    "label": "Article",
+    "value": "1 ring"
+   },
+   {
+    "label": "Rate per gram",
+    "value": "Rs 6350"
+   }
+  ],
+  "trap": "The labels are terse shop shorthand, stones are written as Nil, and the rate per gram looks like a plain-number amount."
+ },
+ {
+  "title": "Co-operative Gold Advance Note",
+  "layout": "C",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Gross Wt.",
+   "stones": "Stone & Wax Wt.",
+   "net": "Net Wt.",
+   "loan": "Sum Advanced"
+  },
+  "carat_format": "{fine} / {k}ct",
+  "unit": "Grams",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "loan",
+  "noise": [
+   {
+    "label": "Society Reg. No.",
+    "value": "CS-114/98"
+   },
+   {
+    "label": "Member",
+    "value": "Gopal N. Hegarur"
+   },
+   {
+    "label": "Date",
+    "value": "21/01/2025"
+   },
+   {
+    "label": "Share Capital",
+    "value": "Rs. 1,000/-"
+   }
+  ],
+  "trap": "The advance figure is absent, so Share Capital is the only rupee amount on the paper."
+ },
+ {
+  "title": "Ornament Hypothecation Advice",
+  "layout": "D",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Gross Wt.",
+   "stones": "Less Stone",
+   "net": "Net Wt (Gold)",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{k}K",
+  "unit": "g",
+  "weight_decimals": 2,
+  "money_format": "₹{indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Ref No.",
+    "value": "OHA-55120"
+   },
+   {
+    "label": "Interest Rate",
+    "value": "9.9% p.a."
+   },
+   {
+    "label": "Date",
+    "value": "30/09/2024"
+   }
+  ],
+  "trap": null
+ },
+ {
+  "title": "Jewellery Mortgage Intake Sheet",
+  "layout": "A",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Total Wt",
+   "stones": "Less: Stones & Dirt",
+   "net": "Nett Wt",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "gms",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Packet No.",
+    "value": "PK-4471"
+   },
+   {
+    "label": "Date of Intake",
+    "value": "14-03-2024"
+   },
+   {
+    "label": "Customer",
+    "value": "Smt. Lalitha Venkatram"
+   },
+   {
+    "label": "Market Value",
+    "value": "Rs. 2,18,500/-"
+   }
+  ],
+  "trap": "The market value is written in the same rupee format as the sanctioned amount and is a larger figure."
+ },
+ {
+  "title": "Aabhushan Giravi Parchi / आभूषण गिरवी पर्ची",
+  "layout": "B",
+  "labels": {
+   "carat": "Purity / शुद्धता",
+   "gross": "Gross Wt / कुल वजन",
+   "stones": "Stone Wt",
+   "net": "Net Wt",
+   "loan": "Principal"
+  },
+  "carat_format": "{k} KT",
+  "unit": "Gm",
+  "weight_decimals": 1,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Parchi No.",
+    "value": "GP/0338"
+   },
+   {
+    "label": "Interest",
+    "value": "2% per month"
+   },
+   {
+    "label": "Ornaments",
+    "value": "1 mangalsutra, 2 earrings"
+   }
+  ],
+  "trap": "Devanagari text follows two of the labels, and the weights have only one decimal place."
+ },
+ {
+  "title": "Gold Packet Sealing Register Copy",
+  "layout": "C",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Gr. Wt.",
+   "stones": "Deduction",
+   "net": "Net Wt (Gold)",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{fine}",
+  "unit": "g",
+  "weight_decimals": 3,
+  "money_format": "INR {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Seal No.",
+    "value": "SL-20981"
+   },
+   {
+    "label": "No. of Items",
+    "value": "4"
+   },
+   {
+    "label": "Rate per gram",
+    "value": "Rs 6,420"
+   },
+   {
+    "label": "Valuer",
+    "value": "R. Kannadasan"
+   },
+   {
+    "label": "Branch Code",
+    "value": "BR-0917"
+   }
+  ],
+  "trap": "Purity is a bare three-digit number in a table cell, and the rate per gram looks like a money amount."
+ },
+ {
+  "title": "Kisan Swarna Credit Appraisal Chit",
+  "layout": "D",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Gross Weight",
+   "stones": "Stones",
+   "net": "Net Weight",
+   "loan": "Sanctioned Limit"
+  },
+  "carat_format": "{k}ct",
+  "unit": "grams",
+  "weight_decimals": 2,
+  "money_format": "₹{indian}.00",
+  "stones_zero": true,
+  "nil_word": "NIL",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Crop Season",
+    "value": "Rabi 2024-25"
+   },
+   {
+    "label": "Tenure",
+    "value": "12 months"
+   },
+   {
+    "label": "Village Code",
+    "value": "VC-118"
+   }
+  ],
+  "trap": "The stones box shows the word NIL instead of a number."
+ },
+ {
+  "title": "Gold Loan Interest Collection Card",
+  "layout": "E",
+  "labels": {
+   "carat": "Purity",
+   "gross": "Gross Wt.",
+   "stones": "Stone Wt",
+   "net": "Net Wt.",
+   "loan": "Disbursed Amt"
+  },
+  "carat_format": "{pct}%",
+  "unit": "GMS",
+  "weight_decimals": 2,
+  "money_format": "Rs {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "net",
+  "noise": [
+   {
+    "label": "Card No.",
+    "value": "IC-77215"
+   },
+   {
+    "label": "Scheme",
+    "value": "Sona Plus 9"
+   },
+   {
+    "label": "Interest Rate",
+    "value": "11.5% p.a."
+   },
+   {
+    "label": "Interest Paid",
+    "value": "Rs 3,240"
+   },
+   {
+    "label": "Next Due Date",
+    "value": "05-08-2024"
+   }
+  ],
+  "trap": "Net weight is absent, purity is a percentage beside an interest-rate percentage, and the interest paid is another rupee figure."
+ },
+ {
+  "title": "Ornament Weighment Slip",
+  "layout": "B",
+  "labels": {
+   "carat": "Kt",
+   "gross": "Wt (as tendered)",
+   "stones": "Less Stones",
+   "net": "Wt After Deduction",
+   "loan": "Advance Given"
+  },
+  "carat_format": "{k}K",
+  "unit": "gm",
+  "weight_decimals": 3,
+  "money_format": "Rs. {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "loan",
+  "noise": [
+   {
+    "label": "Token No.",
+    "value": "T-0562"
+   },
+   {
+    "label": "Scale ID",
+    "value": "WS-12"
+   },
+   {
+    "label": "Time",
+    "value": "11:42 AM"
+   },
+   {
+    "label": "Items",
+    "value": "3 rings"
+   }
+  ],
+  "trap": "There is no loan amount on the slip, and the weight labels use uncommon wording."
+ },
+ {
+  "title": "Pledge Auction Notice – Annexure I",
+  "layout": "D",
+  "labels": {
+   "carat": "Quality",
+   "gross": "Gross Wt",
+   "stones": "Stone/Wax Wt",
+   "net": "Net Wt",
+   "loan": "Principal"
+  },
+  "carat_format": "{k} Carat",
+  "unit": "Grams",
+  "weight_decimals": 2,
+  "money_format": "₹ {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Notice Ref",
+    "value": "AN/2024/0193"
+   },
+   {
+    "label": "Auction Date",
+    "value": "27-09-2024"
+   },
+   {
+    "label": "Reserve Price",
+    "value": "₹ 1,92,000/-"
+   },
+   {
+    "label": "Days Overdue",
+    "value": "142"
+   }
+  ],
+  "trap": "The reserve price box is the same size as the principal box and carries a bigger rupee figure."
+ },
+ {
+  "title": "Self-Help Group Ornament Credit Folio",
+  "layout": "C",
+  "labels": {
+   "carat": "Touch",
+   "gross": "Total Wt",
+   "stones": "Less: Dirt",
+   "net": "Nett",
+   "loan": "Amount Paid / दी गई राशि"
+  },
+  "carat_format": "{k}K / {fine}",
+  "unit": "gms",
+  "weight_decimals": 2,
+  "money_format": "Rs.{plain}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Folio No.",
+    "value": "F-226"
+   },
+   {
+    "label": "Group",
+    "value": "Annapurna SHG"
+   },
+   {
+    "label": "Member",
+    "value": "Kamakshi Devaraj"
+   },
+   {
+    "label": "Repayment Mode",
+    "value": "Weekly"
+   }
+  ],
+  "trap": "Purity is labelled with the trade word 'Touch', and the amount line below the table has no Indian commas."
+ },
+ {
+  "title": "Gold Jewellery Collateral Receipt",
+  "layout": "A",
+  "labels": {
+   "carat": "Purity",
+   "gross": "Gross Wt.",
+   "stones": "Stone Wt",
+   "net": "Net Wt (Gold)",
+   "loan": "Loan Amount"
+  },
+  "carat_format": "{k}K",
+  "unit": "g",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Loan A/c No.",
+    "value": "GJC/0047/2291"
+   },
+   {
+    "label": "Date of Pledge",
+    "value": "14-08-2023"
+   },
+   {
+    "label": "Rate of Interest",
+    "value": "11.5% p.a."
+   },
+   {
+    "label": "Market Value",
+    "value": "Rs 2,10,000"
+   }
+  ],
+  "trap": "A Market Value line in the same rupee style as the loan amount sits right below it."
+ },
+ {
+  "title": "Mortgage Token – Jewel Counter",
+  "layout": "B",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Total Wt",
+   "stones": "Deduction",
+   "net": "Net Wt",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{fine}",
+  "unit": "gms",
+  "weight_decimals": 3,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Packet No.",
+    "value": "PKT-7731"
+   },
+   {
+    "label": "Customer Name",
+    "value": "Ramesh Kumar Velpuri"
+   },
+   {
+    "label": "Scheme",
+    "value": "Jewel Easy 90"
+   },
+   {
+    "label": "Tenure",
+    "value": "6 months"
+   }
+  ],
+  "trap": "Purity is printed as a bare fineness number (e.g. 916) with no K or % to mark it."
+ },
+ {
+  "title": "Branch Gold Appraisal Worksheet",
+  "layout": "C",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Gross Weight",
+   "stones": "Less: Stones & Dirt",
+   "net": "Net Weight",
+   "loan": "Principal"
+  },
+  "carat_format": "{k} KT",
+  "unit": "grams",
+  "weight_decimals": 2,
+  "money_format": "INR {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Rate per gram",
+    "value": "Rs 6,350"
+   },
+   {
+    "label": "Valuer",
+    "value": "S. Anandan"
+   },
+   {
+    "label": "Branch Code",
+    "value": "BR-0419"
+   }
+  ],
+  "trap": "A per-gram rate is printed beside the table and the principal has no Indian commas."
+ },
+ {
+  "title": "Pavti for Pledged Ornaments",
+  "layout": "D",
+  "labels": {
+   "carat": "Purity",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Stone Wt",
+   "net": "Net Wt / शुद्ध वजन",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "Gm",
+  "weight_decimals": 1,
+  "money_format": "Rs {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Rasid No.",
+    "value": "0583"
+   },
+   {
+    "label": "Grahak Naam",
+    "value": "Sunita Devi Barwal"
+   },
+   {
+    "label": "Ornaments",
+    "value": "2 bangles, 1 chain"
+   },
+   {
+    "label": "Processing fee",
+    "value": "Rs 500"
+   }
+  ],
+  "trap": "Mixed English and Devanagari labels in boxes, with a small processing fee shown in rupees."
+ },
+ {
+  "title": "Jewel Credit Tally Card",
+  "layout": "E",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Gross Wt",
+   "stones": "Stones",
+   "net": "Net Wt",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{pct}%",
+  "unit": "GMS",
+  "weight_decimals": 2,
+  "money_format": "₹ {indian}",
+  "stones_zero": true,
+  "nil_word": "NIL",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Card No.",
+    "value": "JTC-22-1186"
+   },
+   {
+    "label": "Due Date",
+    "value": "03-02-2025"
+   },
+   {
+    "label": "No. of Items",
+    "value": "3"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "Rs 1,60,000"
+   }
+  ],
+  "trap": "Two columns put Eligible Amount level with the real loan amount, and stones read NIL."
+ },
+ {
+  "title": "Gold Ornament Intake Chit – Counter 2",
+  "layout": "B",
+  "labels": {
+   "carat": "Kt",
+   "gross": "Gr. Wt.",
+   "stones": "Stone & Wax",
+   "net": "Nett Wt",
+   "loan": "Advance Given"
+  },
+  "carat_format": "{k}ct",
+  "unit": "gm",
+  "weight_decimals": 1,
+  "money_format": "Rs.{indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "carat",
+  "noise": [
+   {
+    "label": "Chit No.",
+    "value": "C2-4410"
+   },
+   {
+    "label": "Date",
+    "value": "21/11/2024"
+   },
+   {
+    "label": "Licence No.",
+    "value": "PB/LIC/0917"
+   },
+   {
+    "label": "Interest p.m.",
+    "value": "1.5%"
+   }
+  ],
+  "trap": "Purity is left off entirely, and labels are cramped abbreviations from a small pawn shop."
+ },
+ {
+  "title": "Hallmark Verification cum Credit Note",
+  "layout": "A",
+  "labels": {
+   "carat": "Fineness (BIS)",
+   "gross": "Total Weight",
+   "stones": "Deductions",
+   "net": "Gold Weight",
+   "loan": "Credit Limit Sanctioned"
+  },
+  "carat_format": "{fine} / {k}K",
+  "unit": "Grams",
+  "weight_decimals": 3,
+  "money_format": "Rs. {indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "stones",
+  "noise": [
+   {
+    "label": "Note No.",
+    "value": "HVC/2024/0338"
+   },
+   {
+    "label": "Hallmark Centre",
+    "value": "Shubhra Assay Lab"
+   },
+   {
+    "label": "Tenure",
+    "value": "12 months"
+   }
+  ],
+  "trap": "The deduction line is missing, so net must not be mistaken for gross or vice versa."
+ },
+ {
+  "title": "Ornament Lien Advice",
+  "layout": "D",
+  "labels": {
+   "carat": "Carat",
+   "gross": "Gross Wt.",
+   "stones": "Less Stones",
+   "net": "Net Wt.",
+   "loan": "Principal Amount"
+  },
+  "carat_format": "{k} Carat",
+  "unit": "g",
+  "weight_decimals": 2,
+  "money_format": "₹{indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Lien Ref",
+    "value": "OLA-5562"
+   },
+   {
+    "label": "Account No.",
+    "value": "XXXX-XX-9021"
+   },
+   {
+    "label": "Branch",
+    "value": "Hiranpur Road"
+   },
+   {
+    "label": "Date",
+    "value": "09-06-2024"
+   }
+  ],
+  "trap": null
+ },
+ {
+  "title": "Swarna Rin Rasid / स्वर्ण ऋण रसीद",
+  "layout": "B",
+  "labels": {
+   "carat": "Purity / शुद्धता",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Stone Wt",
+   "net": "Net Wt",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{k}K",
+  "unit": "gm",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Receipt No.",
+    "value": "SR/2024/04417"
+   },
+   {
+    "label": "Date",
+    "value": "14-03-2024"
+   },
+   {
+    "label": "Borrower",
+    "value": "Kamla Devi Rathorekar"
+   },
+   {
+    "label": "Interest",
+    "value": "1.25% p.m."
+   }
+  ],
+  "trap": "The Hindi part of the label follows the English part on the same line, so the reader has to skip past it before it reaches the value."
+ },
+ {
+  "title": "Pledged Article Receipt – Customer Counterfoil",
+  "layout": "A",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Total Wt",
+   "stones": "Less: Stones & Dirt",
+   "net": "Net Gold Wt",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{fine}",
+  "unit": "grams",
+  "weight_decimals": 3,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Packet No.",
+    "value": "PK-08812"
+   },
+   {
+    "label": "Articles",
+    "value": "2 bangles, 1 chain"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "₹1,84,500.00"
+   },
+   {
+    "label": "Tenure",
+    "value": "12 months"
+   }
+  ],
+  "trap": "The Eligible Amount uses the same rupee format as the sanctioned amount, and the fineness is printed as a bare number."
+ },
+ {
+  "title": "Gold Collateral Evaluation Sheet",
+  "layout": "C",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Gross Wt.",
+   "stones": "Deduction",
+   "net": "Net Wt (Gold)",
+   "loan": "Principal"
+  },
+  "carat_format": "{k} KT",
+  "unit": "g",
+  "weight_decimals": 2,
+  "money_format": "INR {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Valuer",
+    "value": "S. Pattabhiraman Iyengar"
+   },
+   {
+    "label": "Rate per gram",
+    "value": "INR 6350"
+   },
+   {
+    "label": "Branch Code",
+    "value": "BR-0457"
+   },
+   {
+    "label": "No. of items",
+    "value": "4"
+   }
+  ],
+  "trap": "The per-gram rate is a plain INR number printed close to the principal line, and the weights sit in table cells."
+ },
+ {
+  "title": "Jewel Deposit Advice",
+  "layout": "D",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Total Weight",
+   "stones": "Stone Deduction",
+   "net": "Net Weight",
+   "loan": "Loan Amount"
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "gms",
+  "weight_decimals": 1,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Account Ref.",
+    "value": "JDA-55120"
+   },
+   {
+    "label": "Scheme",
+    "value": "Shubh Laabh 9M"
+   },
+   {
+    "label": "Date of Deposit",
+    "value": "02/11/2023"
+   }
+  ],
+  "trap": "Purity holds two numbers, with the fineness in brackets, and the form boxes place small labels above large values."
+ },
+ {
+  "title": "Pawnbroker's Daily Ledger Slip",
+  "layout": "E",
+  "labels": {
+   "carat": "Kt",
+   "gross": "Wt.",
+   "stones": "Less Stn.",
+   "net": "Bal. Wt.",
+   "loan": "Advance"
+  },
+  "carat_format": "{k}ct",
+  "unit": "GMS",
+  "weight_decimals": 2,
+  "money_format": "Rs {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Ledger Folio",
+    "value": "117"
+   },
+   {
+    "label": "Party",
+    "value": "Ramesh Kothawala"
+   },
+   {
+    "label": "Interest Due",
+    "value": "30-06-2024"
+   },
+   {
+    "label": "Market Value",
+    "value": "Rs 2,10,000"
+   }
+  ],
+  "trap": "The labels are heavily abbreviated, and the Market Value in the second column is easy to mistake for the advance."
+ },
+ {
+  "title": "Secured Gold Credit Confirmation",
+  "layout": "A",
+  "labels": {
+   "carat": "Gold Standard",
+   "gross": "Weight (Total)",
+   "stones": "Stones",
+   "net": "Net Weight of Gold",
+   "loan": "Principal Disbursed"
+  },
+  "carat_format": "{pct}%",
+  "unit": "Grams",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}",
+  "stones_zero": true,
+  "nil_word": "Nil",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Reference No.",
+    "value": "GCC/ML/3391"
+   },
+   {
+    "label": "Customer",
+    "value": "Anjali V. Menonath"
+   },
+   {
+    "label": "Interest Rate",
+    "value": "9.50% p.a."
+   },
+   {
+    "label": "Valid Till",
+    "value": "18-09-2024"
+   }
+  ],
+  "trap": "Stones are written as the word Nil instead of a number, and purity is shown as a percentage."
+ },
+ {
+  "title": "Ornament Tagging & Advance Chit",
+  "layout": "B",
+  "labels": {
+   "carat": "Touch",
+   "gross": "Gross",
+   "stones": "Less",
+   "net": "Nett",
+   "loan": "Advance Given"
+  },
+  "carat_format": "{k} Carat",
+  "unit": "g",
+  "weight_decimals": 3,
+  "money_format": "₹{indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "carat",
+  "noise": [
+   {
+    "label": "Tag No.",
+    "value": "T-2291"
+   },
+   {
+    "label": "Items",
+    "value": "1 necklace, 2 ear studs"
+   },
+   {
+    "label": "Counter",
+    "value": "3"
+   }
+  ],
+  "trap": "Purity is missing and the one-word labels are terse, so the reader must not invent a carat value."
+ },
+ {
+  "title": "Gold Facility Intimation – Branch Extract",
+  "layout": "D",
+  "labels": {
+   "carat": "Hallmark Purity",
+   "gross": "Gross Weight",
+   "stones": "Stones/Wax",
+   "net": "Net Wt.",
+   "loan": "Facility Amount"
+  },
+  "carat_format": "{k} KT ({pct}%)",
+  "unit": "Gm",
+  "weight_decimals": 2,
+  "money_format": "INR {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "stones",
+  "noise": [
+   {
+    "label": "Facility No.",
+    "value": "GFI-20931"
+   },
+   {
+    "label": "Sanction Date",
+    "value": "07-05-2024"
+   },
+   {
+    "label": "Processing Fee",
+    "value": "INR 500"
+   },
+   {
+    "label": "Tenure",
+    "value": "6 months"
+   }
+  ],
+  "trap": "The stones box is absent even though gross and net weights differ, and the processing fee shares the INR format with the facility amount."
+ },
+ {
+  "title": "Pawn Ticket – Swarnakosh Pawn Brokers",
+  "layout": "A",
+  "labels": {
+   "carat": "Touch",
+   "gross": "Gross Wt.",
+   "stones": "Less Stone",
+   "net": "Net Wt.",
+   "loan": "Amount Advanced"
+  },
+  "carat_format": "{k}K",
+  "unit": "gms",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Pawn Ticket No.",
+    "value": "PT/4471"
+   },
+   {
+    "label": "Date of Pledge",
+    "value": "14-03-2024"
+   },
+   {
+    "label": "Interest",
+    "value": "2% p.m."
+   },
+   {
+    "label": "Articles",
+    "value": "1 chain, 2 rings"
+   },
+   {
+    "label": "Market Value",
+    "value": "Rs 1,48,000"
+   }
+  ],
+  "trap": "Market Value sits directly above Amount Advanced and uses the same rupee formatting."
+ },
+ {
+  "title": "Swarna Rin Patra / स्वर्ण ऋण पत्र",
+  "layout": "B",
+  "labels": {
+   "carat": "Purity / शुद्धता",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Stone Wt",
+   "net": "Net Wt",
+   "loan": "Loan Amount"
+  },
+  "carat_format": "{fine}",
+  "unit": "grams",
+  "weight_decimals": 3,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Account No.",
+    "value": "GL-0093-118"
+   },
+   {
+    "label": "Borrower",
+    "value": "Smt. Kavita Ramdhan Joshi"
+   },
+   {
+    "label": "Scheme",
+    "value": "Swarna Suvidha 90 Days"
+   },
+   {
+    "label": "Tenure",
+    "value": "12 months"
+   }
+  ],
+  "trap": "Hindi text after the slash in two labels can break simple label matching."
+ },
+ {
+  "title": "Pledged Article Particulars – NBFC Counter Slip",
+  "layout": "C",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Total Wt",
+   "stones": "Deduction",
+   "net": "Net Wt (Gold)",
+   "loan": "Principal"
+  },
+  "carat_format": "{k} KT",
+  "unit": "g",
+  "weight_decimals": 2,
+  "money_format": "INR {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "net",
+  "noise": [
+   {
+    "label": "Packet No.",
+    "value": "PKT 20817"
+   },
+   {
+    "label": "Branch Code",
+    "value": "BR-552"
+   },
+   {
+    "label": "Rate per gram",
+    "value": "Rs 5,980"
+   },
+   {
+    "label": "Valuer",
+    "value": "R. Thimmappa"
+   }
+  ],
+  "trap": "The table has no net column, so the reader must not compute one or pick up the rate per gram instead."
+ },
+ {
+  "title": "Rural Jewel Advance Booklet Page",
+  "layout": "D",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Gross Weight",
+   "stones": "Stones",
+   "net": "Net Weight",
+   "loan": "Advance Given"
+  },
+  "carat_format": "{pct}%",
+  "unit": "Gm",
+  "weight_decimals": 1,
+  "money_format": "Rs {indian}",
+  "stones_zero": true,
+  "nil_word": "Nil",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Member No.",
+    "value": "M-2231"
+   },
+   {
+    "label": "Pass Book Page",
+    "value": "17"
+   },
+   {
+    "label": "Date",
+    "value": "02/11/2023"
+   }
+  ],
+  "trap": "The stones box says Nil instead of a number, and gross equals net."
+ },
+ {
+  "title": "Gold Lot Appraisal & Advance Ticket",
+  "layout": "E",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Gr. Wt",
+   "stones": "Less: Stones & Dirt",
+   "net": "Nett Wt",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "GMS",
+  "weight_decimals": 3,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Lot No.",
+    "value": "L-77/B"
+   },
+   {
+    "label": "No. of Items",
+    "value": "4"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "₹ 1,62,400"
+   },
+   {
+    "label": "Interest Rate",
+    "value": "11.5% p.a."
+   },
+   {
+    "label": "Due Date",
+    "value": "05-09-2025"
+   }
+  ],
+  "trap": "Eligible Amount in the left column lines up horizontally with Loan Amt. in the right column."
+ },
+ {
+  "title": "Pawnbroker's Licensed Pledge Book Entry",
+  "layout": "C",
+  "labels": {
+   "carat": "Purity",
+   "gross": "Gr Wt",
+   "stones": "Stone/Wax",
+   "net": "Net",
+   "loan": "Sum Lent"
+  },
+  "carat_format": "{k} Carat",
+  "unit": "gm",
+  "weight_decimals": 2,
+  "money_format": "Rs. {plain}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Entry No.",
+    "value": "4518"
+   },
+   {
+    "label": "Licence No.",
+    "value": "PBL/0042/19"
+   },
+   {
+    "label": "Pledger",
+    "value": "Mohd. Arif Sheikh"
+   },
+   {
+    "label": "Description",
+    "value": "1 pair jhumka, 1 nose pin"
+   }
+  ],
+  "trap": null
+ },
+ {
+  "title": "Instant Gold Credit e-Receipt",
+  "layout": "B",
+  "labels": {
+   "carat": "Hallmark Purity",
+   "gross": "Gross Wt.",
+   "stones": "Stone Deduction",
+   "net": "Net Gold Wt",
+   "loan": "Amount Disbursed"
+  },
+  "carat_format": "{k}ct",
+  "unit": "g",
+  "weight_decimals": 2,
+  "money_format": "₹{indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "carat",
+  "noise": [
+   {
+    "label": "Txn ID",
+    "value": "IGC-8F3K29"
+   },
+   {
+    "label": "Processing fee",
+    "value": "₹ 450"
+   },
+   {
+    "label": "Date & Time",
+    "value": "21-06-2024 11:42"
+   },
+   {
+    "label": "Tenure",
+    "value": "6 months"
+   },
+   {
+    "label": "Customer",
+    "value": "Pradeep N. Salvi"
+   }
+  ],
+  "trap": "Purity is absent, and the processing fee is the only other rupee figure that could be mistaken for the disbursed amount."
+ },
+ {
+  "title": "Cooperative Society Jewel Surety Voucher",
+  "layout": "D",
+  "labels": {
+   "carat": "Kt.",
+   "gross": "Total Weight",
+   "stones": "Wastage/Stones",
+   "net": "Pure Wt",
+   "loan": "Sanctioned Sum"
+  },
+  "carat_format": "{k}K",
+  "unit": "Grams",
+  "weight_decimals": 1,
+  "money_format": "Rs {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Voucher No.",
+    "value": "JSV-3091"
+   },
+   {
+    "label": "Surety Member",
+    "value": "B. Lakshmanan"
+   },
+   {
+    "label": "Ornaments",
+    "value": "2 bangles, 1 chain"
+   },
+   {
+    "label": "Interest",
+    "value": "9% p.a."
+   }
+  ],
+  "trap": "The tiny 'Kt.' label above its box is easily lost or misread by OCR."
+ },
+ {
+  "title": "Swarna Pledge Token",
+  "layout": "A",
+  "labels": {
+   "carat": "Purity",
+   "gross": "Gross Wt.",
+   "stones": "Stone Wt",
+   "net": "Net Wt (Gold)",
+   "loan": "Loan Amount"
+  },
+  "carat_format": "{k}K",
+  "unit": "g",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Token No.",
+    "value": "SPT-40213"
+   },
+   {
+    "label": "Date",
+    "value": "14/03/2024"
+   },
+   {
+    "label": "Interest Rate",
+    "value": "1.25% p.m."
+   },
+   {
+    "label": "Market Value",
+    "value": "Rs 2,10,500"
+   }
+  ],
+  "trap": "The market value is a larger rupee figure printed on the same right-aligned column as the loan amount."
+ },
+ {
+  "title": "Pawn Ticket – Customer Counterfoil",
+  "layout": "B",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Total Wt",
+   "stones": "Less: Stones & Dirt",
+   "net": "Wt of Pure Gold",
+   "loan": "Amount Advanced"
+  },
+  "carat_format": "{fine}",
+  "unit": "gms",
+  "weight_decimals": 1,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Ticket No.",
+    "value": "PT/7781"
+   },
+   {
+    "label": "Pledgor",
+    "value": "Ramesh K. Velankar"
+   },
+   {
+    "label": "Articles",
+    "value": "2 bangles, 1 chain"
+   },
+   {
+    "label": "Redeem By",
+    "value": "02/11/2024"
+   }
+  ],
+  "trap": null
+ },
+ {
+  "title": "Jewel Mortgage Bond Extract",
+  "layout": "C",
+  "labels": {
+   "carat": "Karat / कैरेट",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Deduction",
+   "net": "Nett Wt",
+   "loan": "Principal"
+  },
+  "carat_format": "{k} KT",
+  "unit": "Grams",
+  "weight_decimals": 3,
+  "money_format": "INR {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Bond No.",
+    "value": "JMB-2290-17"
+   },
+   {
+    "label": "Branch Code",
+    "value": "BR-0719"
+   },
+   {
+    "label": "Tenure",
+    "value": "12 months"
+   },
+   {
+    "label": "Rate per gram",
+    "value": "Rs 6,350"
+   }
+  ],
+  "trap": "Bilingual header cells wrap onto two lines, and the per-gram rate looks like a small loan amount."
+ },
+ {
+  "title": "Gold Biscuit Pledge Chit",
+  "layout": "D",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Gross Weight",
+   "stones": "Stone Weight",
+   "net": "Net Weight",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{pct}%",
+  "unit": "gm",
+  "weight_decimals": 3,
+  "money_format": "Rs {indian}",
+  "stones_zero": true,
+  "nil_word": "NIL",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Chit No.",
+    "value": "GBP-0058"
+   },
+   {
+    "label": "Item Description",
+    "value": "1 bar, 2 coins"
+   },
+   {
+    "label": "No. of Items",
+    "value": "3"
+   },
+   {
+    "label": "Valuer",
+    "value": "S. Anandraj"
+   }
+  ],
+  "trap": "The stones box says NIL instead of a number, so it can be mistaken for a missing field."
+ },
+ {
+  "title": "Sahukar Rehan Bahi Slip",
+  "layout": "E",
+  "labels": {
+   "carat": "Touch",
+   "gross": "Gross",
+   "stones": "Kaat (Less)",
+   "net": "Net",
+   "loan": "Amount Given"
+  },
+  "carat_format": "{k}ct",
+  "unit": "GMS",
+  "weight_decimals": 2,
+  "money_format": "Rs {plain}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "stones",
+  "noise": [
+   {
+    "label": "Bahi No.",
+    "value": "R-311"
+   },
+   {
+    "label": "Name",
+    "value": "Gopal Bhaskar Dhanorkar"
+   },
+   {
+    "label": "Interest",
+    "value": "2% monthly"
+   },
+   {
+    "label": "Date",
+    "value": "07-08-2024"
+   }
+  ],
+  "trap": "There is no deduction line at all, and the reader must not invent one from gross minus net."
+ },
+ {
+  "title": "Gold Credit Line Activation Note",
+  "layout": "A",
+  "labels": {
+   "carat": "Purity",
+   "gross": "Gross Wt",
+   "stones": "Stones/Wax Wt",
+   "net": "Net Gold Wt",
+   "loan": "Sanctioned Limit"
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "Gm",
+  "weight_decimals": 2,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Facility Ref",
+    "value": "GCL/45/09812"
+   },
+   {
+    "label": "Scheme",
+    "value": "Swarna Suvidha Plus"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "₹ 1,62,000"
+   },
+   {
+    "label": "Processing Fee",
+    "value": "₹ 500"
+   }
+  ],
+  "trap": "The eligible amount sits just above the sanctioned limit and is a close, plausible figure."
+ },
+ {
+  "title": "Ornament Pawn Tag – Locker Copy",
+  "layout": "B",
+  "labels": {
+   "carat": "Quality",
+   "gross": "Wt. Before Deduction",
+   "stones": "Deduction Wt",
+   "net": "Wt. After Deduction",
+   "loan": "Advance"
+  },
+  "carat_format": "{k} Carat",
+  "unit": "grams",
+  "weight_decimals": 1,
+  "money_format": "Rs. {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "carat",
+  "noise": [
+   {
+    "label": "Tag No.",
+    "value": "OPT-6604"
+   },
+   {
+    "label": "Locker Shelf",
+    "value": "L-14/C"
+   },
+   {
+    "label": "Date of Pledge",
+    "value": "21/01/2024"
+   },
+   {
+    "label": "Customer",
+    "value": "Farzana Iqbal Mirza"
+   }
+  ],
+  "trap": "Purity is absent, and the weight labels use before/after wording instead of gross/net."
+ },
+ {
+  "title": "Self-Help Group Ornament Credit Receipt",
+  "layout": "C",
+  "labels": {
+   "carat": "Purity",
+   "gross": "Total Wt.",
+   "stones": "Stone & Lac",
+   "net": "Net Wt.",
+   "loan": "Loan Sanctioned / स्वीकृत ऋण"
+  },
+  "carat_format": "{k}K",
+  "unit": "g",
+  "weight_decimals": 2,
+  "money_format": "₹{indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Receipt No.",
+    "value": "SHG-1127"
+   },
+   {
+    "label": "Group Name",
+    "value": "Kiran Mahila Samooh"
+   },
+   {
+    "label": "Member ID",
+    "value": "KMS-042"
+   },
+   {
+    "label": "Market Value",
+    "value": "₹1,95,000"
+   }
+  ],
+  "trap": "A market value line in the same ₹ format is printed near the loan line below the table."
+ },
+ {
+  "title": "Swarna Pledge Token",
+  "layout": "A",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Gross Wt.",
+   "stones": "Stone Wt",
+   "net": "Net Wt (Gold)",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{fine}",
+  "unit": "g",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Token No.",
+    "value": "SPT/0471"
+   },
+   {
+    "label": "Date",
+    "value": "14-03-2024"
+   },
+   {
+    "label": "Rate per gram",
+    "value": "Rs 6,350"
+   },
+   {
+    "label": "Scheme",
+    "value": "Swarna Suvidha 90"
+   }
+  ],
+  "trap": "A per-gram rate in rupees sits on its own right-aligned line, looking just like the sanctioned amount."
+ },
+ {
+  "title": "Pawn Ticket – Customer Counterfoil",
+  "layout": "B",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Total Wt",
+   "stones": "Less: Stones & Dirt",
+   "net": "Gold Wt (Nett)",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{k} KT",
+  "unit": "gms",
+  "weight_decimals": 1,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Ticket No.",
+    "value": "PT-88213"
+   },
+   {
+    "label": "Customer",
+    "value": "Ramesh K. Velankar"
+   },
+   {
+    "label": "Items",
+    "value": "2 bangles, 1 chain"
+   },
+   {
+    "label": "Interest",
+    "value": "1.5% p.m."
+   }
+  ],
+  "trap": null
+ },
+ {
+  "title": "Jewellery Hypothecation Receipt",
+  "layout": "C",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Gross Weight",
+   "stones": "Deduction",
+   "net": "Net Weight",
+   "loan": "Principal"
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "grams",
+  "weight_decimals": 3,
+  "money_format": "INR {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Receipt No.",
+    "value": "JHR-20931"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "INR 182400"
+   },
+   {
+    "label": "Tenure",
+    "value": "12 months"
+   },
+   {
+    "label": "Branch Code",
+    "value": "HYP-019"
+   }
+  ],
+  "trap": "An eligible amount in the same plain INR format appears just above the principal line under the table."
+ },
+ {
+  "title": "Ornament Custody Acknowledgement Slip",
+  "layout": "D",
+  "labels": {
+   "carat": "Purity",
+   "gross": "Gross Wt",
+   "stones": "Stones",
+   "net": "Net Wt",
+   "loan": "Loan Amount"
+  },
+  "carat_format": "{pct}%",
+  "unit": "Gm",
+  "weight_decimals": 2,
+  "money_format": "₹ {indian}",
+  "stones_zero": true,
+  "nil_word": "NIL",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Packet No.",
+    "value": "OC-5521"
+   },
+   {
+    "label": "Date of Pledge",
+    "value": "02/11/2023"
+   },
+   {
+    "label": "Valuer",
+    "value": "S. Thangavelan"
+   },
+   {
+    "label": "Number of Items",
+    "value": "3"
+   }
+  ],
+  "trap": "The stones box holds the word NIL instead of a number, so gross and net are equal."
+ },
+ {
+  "title": "Pawnbroker's Bandhak Receipt",
+  "layout": "B",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Stone Wt",
+   "net": "Net Wt / शुद्ध वजन",
+   "loan": "Amount Given"
+  },
+  "carat_format": "{k} Carat",
+  "unit": "GMS",
+  "weight_decimals": 3,
+  "money_format": "Rs {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "carat",
+  "noise": [
+   {
+    "label": "Rasid No.",
+    "value": "BR-1147"
+   },
+   {
+    "label": "Monthly Interest",
+    "value": "2%"
+   },
+   {
+    "label": "Customer",
+    "value": "Kamla Devi Rawatpuri"
+   },
+   {
+    "label": "Market Value",
+    "value": "Rs 2,10,000"
+   }
+  ],
+  "trap": "Purity is not printed at all, and a larger market value in rupees could be mistaken for the amount given."
+ },
+ {
+  "title": "Gold Pledge Disbursal Voucher",
+  "layout": "E",
+  "labels": {
+   "carat": "Karatage",
+   "gross": "Wt. Before Deduction",
+   "stones": "Less Stones",
+   "net": "Wt. After Deduction",
+   "loan": "Disbursed Amt"
+  },
+  "carat_format": "{k}ct",
+  "unit": "gm",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "stones",
+  "noise": [
+   {
+    "label": "Voucher No.",
+    "value": "GPD/7730"
+   },
+   {
+    "label": "Processing fee",
+    "value": "Rs 500/-"
+   },
+   {
+    "label": "Disbursement Mode",
+    "value": "Cash"
+   },
+   {
+    "label": "Date",
+    "value": "21-07-2024"
+   }
+  ],
+  "trap": "With two columns side by side, the processing fee in the right column lines up next to the disbursed amount, and the stone line is missing."
+ },
+ {
+  "title": "Valuer's Ornament Inspection Report",
+  "layout": "A",
+  "labels": {
+   "carat": "Purity Grade",
+   "gross": "Total Weight",
+   "stones": "Stone / Wax Wt",
+   "net": "Pure Gold Wt",
+   "loan": "Advance Recommended"
+  },
+  "carat_format": "{k}K",
+  "unit": "Grams",
+  "weight_decimals": 1,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Report Ref.",
+    "value": "VIR/24/0093"
+   },
+   {
+    "label": "Valuer",
+    "value": "Pradeep Nalvadkar"
+   },
+   {
+    "label": "Ornaments",
+    "value": "1 necklace, 4 rings"
+   },
+   {
+    "label": "Seal No.",
+    "value": "7741"
+   }
+  ],
+  "trap": "The amount is labelled as a recommended advance rather than with any usual loan wording."
+ },
+ {
+  "title": "Rural Branch Gold Collateral Docket",
+  "layout": "D",
+  "labels": {
+   "carat": "KT",
+   "gross": "Gross Wt / कुल वजन",
+   "stones": "Deductions",
+   "net": "Net Gold",
+   "loan": "Loan Sanctioned"
+  },
+  "carat_format": "{fine} ({k}K)",
+  "unit": "g",
+  "weight_decimals": 3,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Docket No.",
+    "value": "RBD-6608"
+   },
+   {
+    "label": "Branch Code",
+    "value": "RB-312"
+   },
+   {
+    "label": "Sanction Date",
+    "value": "09-01-2024"
+   },
+   {
+    "label": "Tenure",
+    "value": "6 months"
+   },
+   {
+    "label": "Interest Rate",
+    "value": "9.25% p.a."
+   }
+  ],
+  "trap": null
+ },
+ {
+  "title": "Pawn Ticket – Counter Copy",
+  "layout": "B",
+  "labels": {
+   "carat": "Touch",
+   "gross": "Gross Wt.",
+   "stones": "Less: Stones & Dirt",
+   "net": "Net Wt (Gold)",
+   "loan": "Amount Advanced"
+  },
+  "carat_format": "{k} Carat",
+  "unit": "gms",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Ticket No.",
+    "value": "PT/4471"
+   },
+   {
+    "label": "Date of Pawn",
+    "value": "14-03-2024"
+   },
+   {
+    "label": "Rate per gram",
+    "value": "Rs 5,900"
+   },
+   {
+    "label": "Pawnbroker",
+    "value": "Shri Ramdev Valuers"
+   }
+  ],
+  "trap": "The rate per gram is written in rupees with Indian commas and sits just above the amount advanced."
+ },
+ {
+  "title": "Swarna Giravi Token / स्वर्ण गिरवी टोकन",
+  "layout": "D",
+  "labels": {
+   "carat": "Purity / शुद्धता",
+   "gross": "Total Wt / कुल वजन",
+   "stones": "Deduction",
+   "net": "Net Wt.",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "g",
+  "weight_decimals": 1,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Token No.",
+    "value": "SGT-0982"
+   },
+   {
+    "label": "Customer",
+    "value": "Kamla Devi Prajapat"
+   },
+   {
+    "label": "Ornaments",
+    "value": "2 bangles, 1 chain"
+   },
+   {
+    "label": "Interest",
+    "value": "1.25% p.m."
+   }
+  ],
+  "trap": "Bilingual labels in boxes put Hindi text between the English label and the value."
+ },
+ {
+  "title": "Pledged Article Particulars Card",
+  "layout": "C",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Gross",
+   "stones": "Stone Wt",
+   "net": "Net",
+   "loan": "Sanctioned Amount"
+  },
+  "carat_format": "{fine}",
+  "unit": "Grams",
+  "weight_decimals": 3,
+  "money_format": "INR {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Packet No.",
+    "value": "PK/22/1907"
+   },
+   {
+    "label": "Ornament",
+    "value": "1 necklace, 2 ear studs"
+   },
+   {
+    "label": "Market Value",
+    "value": "Rs 2,48,000"
+   },
+   {
+    "label": "Tenure",
+    "value": "12 months"
+   }
+  ],
+  "trap": "Fineness shown as a bare 916 in a table cell can be mistaken for a weight, and market value is larger than the sanctioned amount."
+ },
+ {
+  "title": "Ornament Pawn Ledger Slip",
+  "layout": "A",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Total Wt",
+   "stones": "Stones",
+   "net": "Net Wt",
+   "loan": "Principal"
+  },
+  "carat_format": "{k}KT",
+  "unit": "gm",
+  "weight_decimals": 2,
+  "money_format": "Rs {indian}",
+  "stones_zero": true,
+  "nil_word": "NIL",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Ledger Folio",
+    "value": "118/B"
+   },
+   {
+    "label": "Date",
+    "value": "02-11-2023"
+   },
+   {
+    "label": "Interest Rate",
+    "value": "18% p.a."
+   }
+  ],
+  "trap": "Stones are written as NIL instead of a number, so the reader must output zero."
+ },
+ {
+  "title": "Gold Security Acknowledgement Form",
+  "layout": "E",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Gross Weight",
+   "stones": "Deductions",
+   "net": "Net Weight",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{pct}%",
+  "unit": "GMS",
+  "weight_decimals": 3,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Branch Code",
+    "value": "BR-0731"
+   },
+   {
+    "label": "Scheme",
+    "value": "Swarna Shakti Plus"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "Rs 1,92,500"
+   },
+   {
+    "label": "Valuer",
+    "value": "A. K. Menonath"
+   }
+  ],
+  "trap": "In two side-by-side columns the eligible amount can be read as the sanctioned amount, and purity is given as a percent."
+ },
+ {
+  "title": "Jewel Pawn Receipt – Customer Half",
+  "layout": "B",
+  "labels": {
+   "carat": "Quality",
+   "gross": "Gr. Wt",
+   "stones": "Stone/Wax",
+   "net": "Nt. Wt",
+   "loan": "Advance Given"
+  },
+  "carat_format": "{k}ct",
+  "unit": "Gm",
+  "weight_decimals": 1,
+  "money_format": "Rs.{plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "loan",
+  "noise": [
+   {
+    "label": "Receipt No.",
+    "value": "JPR 3365"
+   },
+   {
+    "label": "Name",
+    "value": "Suresh Babu Kothavale"
+   },
+   {
+    "label": "No. of Items",
+    "value": "3"
+   },
+   {
+    "label": "Redemption by",
+    "value": "20-08-2024"
+   }
+  ],
+  "trap": "The amount is torn off with the counterfoil, so the reader must report the loan as absent."
+ },
+ {
+  "title": "Rural Branch Ornament Pledge Extract",
+  "layout": "D",
+  "labels": {
+   "carat": "Purity (KT)",
+   "gross": "Gross Wt",
+   "stones": "Less Stones",
+   "net": "Net Gold Wt",
+   "loan": "Disbursed Amt"
+  },
+  "carat_format": "{k}",
+  "unit": "grams",
+  "weight_decimals": 2,
+  "money_format": "Rs {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "net",
+  "noise": [
+   {
+    "label": "A/c No.",
+    "value": "50021198734"
+   },
+   {
+    "label": "Processing fee",
+    "value": "Rs 450"
+   },
+   {
+    "label": "Valuation Date",
+    "value": "09-01-2024"
+   },
+   {
+    "label": "ROI",
+    "value": "9.5% p.a."
+   }
+  ],
+  "trap": "There is no net weight box, so the reader must not invent one from the other boxes. Purity is also a bare number."
+ },
+ {
+  "title": "Gold Mortgage Tag – Vault Copy",
+  "layout": "C",
+  "labels": {
+   "carat": "Std.",
+   "gross": "Wt. (Gross)",
+   "stones": "Stone Deduct",
+   "net": "Final Wt",
+   "loan": "Amount Paid"
+  },
+  "carat_format": "{k}K/{fine}",
+  "unit": "g",
+  "weight_decimals": 3,
+  "money_format": "₹{indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Tag No.",
+    "value": "VT-5530"
+   },
+   {
+    "label": "Vault Shelf",
+    "value": "C-14"
+   },
+   {
+    "label": "Clerk",
+    "value": "P. Lalnunmawia"
+   },
+   {
+    "label": "Date",
+    "value": "27-06-2024"
+   }
+  ],
+  "trap": "Short, unusual labels such as Std. and Final Wt do not look like the usual purity and net weight words."
+ },
+ {
+  "title": "Pawnbroker's Ticket – Licence Counterfoil",
+  "layout": "B",
+  "labels": {
+   "carat": "Touch",
+   "gross": "Total Wt",
+   "stones": "Less: Stones & Dirt",
+   "net": "Net Wt (Gold)",
+   "loan": "Principal"
+  },
+  "carat_format": "{k} KT",
+  "unit": "gms",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Ticket No.",
+    "value": "PT/0417/88"
+   },
+   {
+    "label": "Pawner",
+    "value": "Ramesh Kumar Dhondiyal"
+   },
+   {
+    "label": "Articles",
+    "value": "1 chain, 2 ear studs"
+   },
+   {
+    "label": "Rate per gram",
+    "value": "Rs 6,350"
+   },
+   {
+    "label": "Date of Pledge",
+    "value": "14-03-2024"
+   }
+  ],
+  "trap": "The Rate per gram line is formatted exactly like the principal and appears just above it."
+ },
+ {
+  "title": "Ornament Pledge Ledger Folio",
+  "layout": "C",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Gr. Wt.",
+   "stones": "Deduction",
+   "net": "Nett Wt.",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{fine}",
+  "unit": "g",
+  "weight_decimals": 3,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "carat",
+  "noise": [
+   {
+    "label": "Folio No.",
+    "value": "LF-2291"
+   },
+   {
+    "label": "Items",
+    "value": "4"
+   },
+   {
+    "label": "Description",
+    "value": "2 bangles, 1 chain, 1 ring"
+   },
+   {
+    "label": "Branch Code",
+    "value": "0937"
+   }
+  ],
+  "trap": "The purity column is absent, so the table has one column fewer than the reader may expect."
+ },
+ {
+  "title": "Swarna Rin Rasid / स्वर्ण ऋण रसीद",
+  "layout": "A",
+  "labels": {
+   "carat": "Karat / कैरेट",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Stone Wt",
+   "net": "Net Wt",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "grams",
+  "weight_decimals": 2,
+  "money_format": "Rs {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Rasid No.",
+    "value": "SR-55102"
+   },
+   {
+    "label": "Customer",
+    "value": "Sunita Devi Pathania"
+   },
+   {
+    "label": "Market Value",
+    "value": "Rs 2,10,000"
+   },
+   {
+    "label": "Interest",
+    "value": "1.25% per month"
+   },
+   {
+    "label": "Tenure",
+    "value": "12 months"
+   }
+  ],
+  "trap": "Mixed Devanagari and English labels, plus a Market Value figure larger than the real amount."
+ },
+ {
+  "title": "Pledged Jewellery Inspection Card",
+  "layout": "D",
+  "labels": {
+   "carat": "Purity",
+   "gross": "Gross Weight",
+   "stones": "Stone / Wax Wt",
+   "net": "Net Gold Wt",
+   "loan": "Advance Given"
+  },
+  "carat_format": "{pct}%",
+  "unit": "Gm",
+  "weight_decimals": 1,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Packet No.",
+    "value": "PK 7781-B"
+   },
+   {
+    "label": "Valuer",
+    "value": "H. Venkataramaiah"
+   },
+   {
+    "label": "Seal Date",
+    "value": "02/11/2023"
+   }
+  ],
+  "trap": "Purity is printed as a percentage that can be misread as a weight inside the box layout."
+ },
+ {
+  "title": "Key Fact Statement – Gold Facility",
+  "layout": "E",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Total Wt",
+   "stones": "Stones",
+   "net": "Net Wt",
+   "loan": "Loan Amount"
+  },
+  "carat_format": "{k} Carat",
+  "unit": "GMS",
+  "weight_decimals": 2,
+  "money_format": "INR {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Scheme",
+    "value": "Swift Gold 90"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "INR 160000"
+   },
+   {
+    "label": "Processing fee",
+    "value": "INR 500"
+   },
+   {
+    "label": "Annualised Rate",
+    "value": "17.4%"
+   },
+   {
+    "label": "Account Ref",
+    "value": "KFS/24/00318"
+   },
+   {
+    "label": "Due Date",
+    "value": "30-06-2025"
+   }
+  ],
+  "trap": "Eligible Amount sits in the opposite column at the same height as the real amount and uses the same INR format."
+ },
+ {
+  "title": "Self-Help Group Gold Advance Card",
+  "layout": "B",
+  "labels": {
+   "carat": "Kt",
+   "gross": "Gross Wt.",
+   "stones": "Less Stones",
+   "net": "Net Wt.",
+   "loan": "Amount Paid"
+  },
+  "carat_format": "{k}ct",
+  "unit": "gm",
+  "weight_decimals": 3,
+  "money_format": "Rs. {indian}",
+  "stones_zero": true,
+  "nil_word": "NIL",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Group Name",
+    "value": "Pragati Mahila Mandal"
+   },
+   {
+    "label": "Member",
+    "value": "Lakshmi Bai Gawde"
+   },
+   {
+    "label": "Card No.",
+    "value": "SHG-062"
+   }
+  ],
+  "trap": "Stones are written as the word NIL rather than a number."
+ },
+ {
+  "title": "Festival Gold Scheme Booking Receipt",
+  "layout": "A",
+  "labels": {
+   "carat": "Quality",
+   "gross": "Wt. of Ornaments",
+   "stones": "Stone Deduction",
+   "net": "Net Weight",
+   "loan": "Sanctioned Sum"
+  },
+  "carat_format": "{k}K",
+  "unit": "Grams",
+  "weight_decimals": 2,
+  "money_format": "₹{indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "net",
+  "noise": [
+   {
+    "label": "Booking No.",
+    "value": "FS-DW-1140"
+   },
+   {
+    "label": "Offer",
+    "value": "Diwali Low Rate Plan"
+   },
+   {
+    "label": "Rate per gram",
+    "value": "₹6,420/-"
+   },
+   {
+    "label": "Number of items",
+    "value": "3"
+   },
+   {
+    "label": "Booked On",
+    "value": "28-10-2024"
+   }
+  ],
+  "trap": "The net figure is missing, and Rate per gram uses the same rupee style as the sanctioned sum."
+ },
+ {
+  "title": "Gold Pledge Counter Print – Thermal Copy",
+  "layout": "E",
+  "labels": {
+   "carat": "Purity (KT)",
+   "gross": "G.Wt",
+   "stones": "S.Wt",
+   "net": "N.Wt",
+   "loan": "Disbursed"
+  },
+  "carat_format": "{k}",
+  "unit": "g",
+  "weight_decimals": 2,
+  "money_format": "Rs {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Txn ID",
+    "value": "TP88213409"
+   },
+   {
+    "label": "Terminal",
+    "value": "CTR-04"
+   },
+   {
+    "label": "Cashier",
+    "value": "Anil Chaurasiya"
+   },
+   {
+    "label": "Time",
+    "value": "11:42 AM"
+   }
+  ],
+  "trap": "Heavily abbreviated labels (G.Wt, S.Wt, N.Wt) in a cramped two-column thermal print."
+ },
+ {
+  "title": "Ornament Pledge Acknowledgement – Customer Counterfoil",
+  "layout": "A",
+  "labels": {
+   "carat": "Purity",
+   "gross": "Gross Wt.",
+   "stones": "Stone Wt",
+   "net": "Net Wt (Gold)",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{k}K",
+  "unit": "gms",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Pledge No.",
+    "value": "PL/0471/2291"
+   },
+   {
+    "label": "Date of Pledge",
+    "value": "14-03-2024"
+   },
+   {
+    "label": "Customer Name",
+    "value": "Ramesh K. Tavalkar"
+   },
+   {
+    "label": "Market Value",
+    "value": "Rs. 2,18,400/-"
+   }
+  ],
+  "trap": "Market Value uses the same Rs. format as the sanctioned amount and appears just above it on the right."
+ },
+ {
+  "title": "Pawn Ticket",
+  "layout": "B",
+  "labels": {
+   "carat": "Touch",
+   "gross": "Total Wt",
+   "stones": "Less: Stones & Dirt",
+   "net": "Net Wt",
+   "loan": "Principal"
+  },
+  "carat_format": "{pct}%",
+  "unit": "grams",
+  "weight_decimals": 3,
+  "money_format": "₹ {indian}",
+  "stones_zero": true,
+  "nil_word": "Nil",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Ticket No.",
+    "value": "T-08812"
+   },
+   {
+    "label": "Articles",
+    "value": "1 chain, 2 rings"
+   },
+   {
+    "label": "Interest",
+    "value": "2% p.m."
+   },
+   {
+    "label": "Redeem By",
+    "value": "05-11-2024"
+   }
+  ],
+  "trap": "Purity is labelled with the pawnbroker term 'Touch' and given as a percent, and the stone deduction is the word 'Nil'."
+ },
+ {
+  "title": "Jewel Appraisal Memorandum",
+  "layout": "C",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Gr. Wt",
+   "stones": "Deduction",
+   "net": "Nett Wt",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{k} KT",
+  "unit": "g",
+  "weight_decimals": 1,
+  "money_format": "INR {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Packet No.",
+    "value": "PKT-55190"
+   },
+   {
+    "label": "Branch Code",
+    "value": "BR-3307"
+   },
+   {
+    "label": "Valuer",
+    "value": "S. Mahadevappa"
+   },
+   {
+    "label": "Rate per gram",
+    "value": "INR 5980"
+   }
+  ],
+  "trap": "Rate per gram is a plain INR number like the loan line, and weights with one decimal sit in a table row."
+ },
+ {
+  "title": "Gold Pledge Valuation Card",
+  "layout": "D",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Gross Weight",
+   "stones": "Stone Weight",
+   "net": "Net Weight",
+   "loan": "Advance Amount"
+  },
+  "carat_format": "{k}K",
+  "unit": "GMS",
+  "weight_decimals": 2,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "carat",
+  "noise": [
+   {
+    "label": "Card No.",
+    "value": "VC-200418"
+   },
+   {
+    "label": "Scheme",
+    "value": "Swarna Sahay 12M"
+   },
+   {
+    "label": "Tenure",
+    "value": "12 months"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "₹1,62,500.00"
+   }
+  ],
+  "trap": "There is no purity box, and an Eligible Amount box in the same ₹ format sits beside the real advance."
+ },
+ {
+  "title": "Rural Gold Advance Passbook Entry",
+  "layout": "E",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Ornament Wt",
+   "stones": "Less Stones",
+   "net": "Gold Wt (Net)",
+   "loan": "Amount Disbursed"
+  },
+  "carat_format": "{fine}",
+  "unit": "Gm",
+  "weight_decimals": 3,
+  "money_format": "Rs {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Member No.",
+    "value": "M-0093"
+   },
+   {
+    "label": "Village Branch",
+    "value": "Kesarpur"
+   },
+   {
+    "label": "Interest Rate",
+    "value": "9.5% p.a."
+   },
+   {
+    "label": "Due Date",
+    "value": "30-06-2025"
+   }
+  ],
+  "trap": "Two side-by-side columns mean a line-by-line reader can pair a left label with a right-column value."
+ },
+ {
+  "title": "Pledged Article Receipt",
+  "layout": "B",
+  "labels": {
+   "carat": "Carat",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Stones",
+   "net": "Net Wt.",
+   "loan": "Loan Amount / ऋण राशि"
+  },
+  "carat_format": "{k} Carat",
+  "unit": "gm",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Receipt No.",
+    "value": "PAR/24/3381"
+   },
+   {
+    "label": "Customer Name",
+    "value": "Sunita Devi Parmal"
+   },
+   {
+    "label": "Date",
+    "value": "02-08-2024"
+   },
+   {
+    "label": "Processing fee",
+    "value": "Rs. 350"
+   }
+  ],
+  "trap": "Bilingual English-Hindi labels may break OCR line matching, and a small processing fee uses the same Rs. format."
+ },
+ {
+  "title": "Assayer's Ornament Advance Certificate",
+  "layout": "C",
+  "labels": {
+   "carat": "Hallmark Grade",
+   "gross": "Total Wt",
+   "stones": "Stone Wt.",
+   "net": "Net Gold Wt",
+   "loan": "Principal Sanctioned"
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "Grams",
+  "weight_decimals": 2,
+  "money_format": "₹ {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "stones",
+  "noise": [
+   {
+    "label": "Certificate No.",
+    "value": "AC-7716"
+   },
+   {
+    "label": "HUID No.",
+    "value": "QX4R7M"
+   },
+   {
+    "label": "Assayer",
+    "value": "P. Venugopalan"
+   },
+   {
+    "label": "No. of Items",
+    "value": "3"
+   }
+  ],
+  "trap": "The table has no stones column, and the purity cell holds two numbers (karat and fineness)."
+ },
+ {
+  "title": "Gold Pledge Token – Duplicate",
+  "layout": "A",
+  "labels": {
+   "carat": "Kt",
+   "gross": "G.Wt",
+   "stones": "S.Wt",
+   "net": "N.Wt",
+   "loan": "Loan Amt"
+  },
+  "carat_format": "{k}ct",
+  "unit": "g",
+  "weight_decimals": 1,
+  "money_format": "Rs {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Token No.",
+    "value": "TK-1042"
+   },
+   {
+    "label": "Date/Time",
+    "value": "19-01-2025 11:42"
+   },
+   {
+    "label": "Counter",
+    "value": "03"
+   },
+   {
+    "label": "Tenure",
+    "value": "6 months"
+   }
+  ],
+  "trap": "Very short abbreviated labels (G.Wt, S.Wt, N.Wt) differ by a single letter and are easy for OCR to confuse."
+ },
+ {
+  "title": "Pawnbroker's Pledge Ticket",
+  "layout": "A",
+  "labels": {
+   "carat": "Touch",
+   "gross": "Gross Wt.",
+   "stones": "Less Stones",
+   "net": "Net Wt",
+   "loan": "Advance Given"
+  },
+  "carat_format": "{k}K",
+  "unit": "gm",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Ticket No.",
+    "value": "PT/0417"
+   },
+   {
+    "label": "Date of Pawn",
+    "value": "12-03-2024"
+   },
+   {
+    "label": "Pawner",
+    "value": "Ramesh K. Velan"
+   },
+   {
+    "label": "Articles",
+    "value": "1 chain, 2 rings"
+   },
+   {
+    "label": "Rate per gram",
+    "value": "Rs. 5,900/-"
+   }
+  ],
+  "trap": "The rate per gram uses the same 'Rs. .../-' style as the advance and sits on the line right below it."
+ },
+ {
+  "title": "Swarna Rin Rasid / स्वर्ण ऋण रसीद",
+  "layout": "B",
+  "labels": {
+   "carat": "Purity / शुद्धता",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Deduction",
+   "net": "Net Wt.",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{k} Carat",
+  "unit": "grams",
+  "weight_decimals": 1,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Rasid No.",
+    "value": "SR-2291"
+   },
+   {
+    "label": "Date",
+    "value": "05/11/2023"
+   },
+   {
+    "label": "Interest Rate",
+    "value": "1.5% p.m."
+   },
+   {
+    "label": "Customer",
+    "value": "Savitri Devi Patkar"
+   }
+  ],
+  "trap": "Two labels mix English and Devanagari on one line, which can break the label match."
+ },
+ {
+  "title": "Jewel Pledge Schedule",
+  "layout": "C",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Total Wt",
+   "stones": "Stone Wt",
+   "net": "Net Gold Wt",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{fine}",
+  "unit": "g",
+  "weight_decimals": 3,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Schedule No.",
+    "value": "JS/88/2024"
+   },
+   {
+    "label": "Branch Code",
+    "value": "BR-0614"
+   },
+   {
+    "label": "Market Value",
+    "value": "₹2,48,500.00"
+   },
+   {
+    "label": "Tenure",
+    "value": "12 months"
+   }
+  ],
+  "trap": "The market value is printed under the table in the same ₹ format as the sanctioned amount and is larger."
+ },
+ {
+  "title": "Ornament Pledge Application – Office Copy",
+  "layout": "D",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Gross Weight",
+   "stones": "Less: Stones & Dirt",
+   "net": "Net Weight",
+   "loan": "Loan Amount"
+  },
+  "carat_format": "{k} KT",
+  "unit": "Grams",
+  "weight_decimals": 2,
+  "money_format": "Rs {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "carat",
+  "noise": [
+   {
+    "label": "Application No.",
+    "value": "OPA-55120"
+   },
+   {
+    "label": "Applicant Name",
+    "value": "Farhan Iqbal Mirza"
+   },
+   {
+    "label": "No. of Items",
+    "value": "4"
+   },
+   {
+    "label": "Scheme",
+    "value": "Kisan Swarna Plus"
+   }
+  ],
+  "trap": "There is no purity box, so the reader must report it as missing and not take the item count as purity."
+ },
+ {
+  "title": "Gold Pawn Passbook Entry",
+  "layout": "E",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Gross Wt",
+   "stones": "Stone/Wax",
+   "net": "Net Wt (Gold)",
+   "loan": "Principal"
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "GMS",
+  "weight_decimals": 2,
+  "money_format": "INR {plain}",
+  "stones_zero": true,
+  "nil_word": "NIL",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Passbook No.",
+    "value": "GPB-30077"
+   },
+   {
+    "label": "Entry Date",
+    "value": "18-Jan-2024"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "INR 172000"
+   },
+   {
+    "label": "Valuer",
+    "value": "S. Thirumalai Achari"
+   }
+  ],
+  "trap": "Stones are written as NIL, and the eligible amount appears in the opposite column in the same plain INR format as the principal."
+ },
+ {
+  "title": "SHG Member Jewel Advance Slip",
+  "layout": "A",
+  "labels": {
+   "carat": "Quality",
+   "gross": "Wt. of Ornaments",
+   "stones": "Deduction Wt",
+   "net": "Final Wt",
+   "loan": "Amount Disbursed / वितरित राशि"
+  },
+  "carat_format": "{pct}%",
+  "unit": "gms",
+  "weight_decimals": 2,
+  "money_format": "Rs {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "SHG Name",
+    "value": "Jyoti Mahila Bachat Gat"
+   },
+   {
+    "label": "Member ID",
+    "value": "SHG-M-0193"
+   },
+   {
+    "label": "Ornament",
+    "value": "1 mangalsutra, 2 bangles"
+   },
+   {
+    "label": "Due Date",
+    "value": "30-06-2024"
+   }
+  ],
+  "trap": "Purity is written as a percentage like 91.6%, which looks like a decimal weight, and the weight labels avoid the usual words."
+ },
+ {
+  "title": "Ornament Deposit Counterfoil – Night Counter",
+  "layout": "B",
+  "labels": {
+   "carat": "Purity (Kt)",
+   "gross": "Gross",
+   "stones": "Stones",
+   "net": "Net",
+   "loan": "Loan Amount"
+  },
+  "carat_format": "{k}ct",
+  "unit": "Gm",
+  "weight_decimals": 1,
+  "money_format": "₹{indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "loan",
+  "noise": [
+   {
+    "label": "Counter Token",
+    "value": "N-07"
+   },
+   {
+    "label": "Time",
+    "value": "21:42"
+   },
+   {
+    "label": "Packet No.",
+    "value": "PKT-6620"
+   }
+  ],
+  "trap": "The labels are single bare words, and there is no loan line at all."
+ },
+ {
+  "title": "Gold Top-up Pledge Annexure",
+  "layout": "D",
+  "labels": {
+   "carat": "Hallmark Purity",
+   "gross": "Gross Wt (incl. stones)",
+   "stones": "Stone Deduction",
+   "net": "Nett Wt.",
+   "loan": "Top-up Amount"
+  },
+  "carat_format": "{k}K / {fine}",
+  "unit": "g",
+  "weight_decimals": 3,
+  "money_format": "₹ {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Original A/c No.",
+    "value": "TU-4471-09"
+   },
+   {
+    "label": "Earlier Outstanding",
+    "value": "₹ 85,000/-"
+   },
+   {
+    "label": "Annexure Date",
+    "value": "02-08-2024"
+   },
+   {
+    "label": "Rate of Interest",
+    "value": "10.5% p.a."
+   }
+  ],
+  "trap": "The earlier outstanding box has the same ₹ .../- format as the top-up amount, and the gross label itself mentions stones."
+ },
+ {
+  "title": "Pawnbroker's Pledge Ticket",
+  "layout": "A",
+  "labels": {
+   "carat": "Touch",
+   "gross": "Total Wt",
+   "stones": "Less Stones",
+   "net": "Clear Wt",
+   "loan": "Advance Given"
+  },
+  "carat_format": "{k}ct",
+  "unit": "gms",
+  "weight_decimals": 3,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Ticket No",
+    "value": "PT/0457"
+   },
+   {
+    "label": "Date of Pledge",
+    "value": "14-03-2024"
+   },
+   {
+    "label": "Customer",
+    "value": "Ramesh Kulkarvi"
+   },
+   {
+    "label": "Ornaments",
+    "value": "2 bangles, 1 chain"
+   },
+   {
+    "label": "Interest",
+    "value": "2% p.m."
+   }
+  ],
+  "trap": "Purity is labelled with the pawnbroker's term 'Touch' and net weight as 'Clear Wt', so neither looks like a standard label."
+ },
+ {
+  "title": "बंधक रसीद / Bandhak Receipt",
+  "layout": "B",
+  "labels": {
+   "carat": "Purity",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Stone Wt",
+   "net": "Net Wt / शुद्ध वजन",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{k}K",
+  "unit": "gm",
+  "weight_decimals": 2,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Receipt No",
+    "value": "BR-20931"
+   },
+   {
+    "label": "Name",
+    "value": "Sunita Rawalkar"
+   },
+   {
+    "label": "Market Value",
+    "value": "₹2,10,000.00"
+   },
+   {
+    "label": "Due Date",
+    "value": "02-11-2024"
+   }
+  ],
+  "trap": "Hindi text is mixed into the weight labels, and a Market Value in rupees is formatted exactly like the loan amount."
+ },
+ {
+  "title": "Mahila Sangh Gold Credit Slip",
+  "layout": "C",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Total Weight",
+   "stones": "Deduction",
+   "net": "Net Wt (Gold)",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{fine}",
+  "unit": "g",
+  "weight_decimals": 1,
+  "money_format": "INR {plain}",
+  "stones_zero": true,
+  "nil_word": "Nil",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Member ID",
+    "value": "MS-0882"
+   },
+   {
+    "label": "Group Name",
+    "value": "Sakhi Ekta Samuh"
+   },
+   {
+    "label": "Tenure",
+    "value": "12 months"
+   },
+   {
+    "label": "Interest Rate",
+    "value": "9.5% p.a."
+   }
+  ],
+  "trap": "The Deduction column says 'Nil' instead of a number, and fineness appears as a bare three-digit number with no K."
+ },
+ {
+  "title": "Lender Pledge Advice – Borrower Copy",
+  "layout": "D",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Gross Wt.",
+   "stones": "Stone Wt",
+   "net": "Net Weight",
+   "loan": "Principal"
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "Grams",
+  "weight_decimals": 2,
+  "money_format": "Rs {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "stones",
+  "noise": [
+   {
+    "label": "Packet No",
+    "value": "PKT-55120"
+   },
+   {
+    "label": "Branch Code",
+    "value": "UCB-117"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "Rs 1,60,000"
+   },
+   {
+    "label": "Valuer",
+    "value": "P. Menokar"
+   }
+  ],
+  "trap": "There is no stone box at all, and an Eligible Amount box sits beside the Principal box in the same money format."
+ },
+ {
+  "title": "Ornament Pledge Acknowledgement – Customer Counterfoil",
+  "layout": "E",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Wt. Before Deduction",
+   "stones": "Less: Stones & Dirt",
+   "net": "Wt. After Deduction",
+   "loan": "Loan Amount"
+  },
+  "carat_format": "{k} KT",
+  "unit": "GMS",
+  "weight_decimals": 3,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Acknowledgement No",
+    "value": "ACK/7731/24"
+   },
+   {
+    "label": "Rate per gram",
+    "value": "₹ 6,350"
+   },
+   {
+    "label": "No. of items",
+    "value": "4"
+   },
+   {
+    "label": "Scheme",
+    "value": "Swarna Suvidha Plus"
+   }
+  ],
+  "trap": "Two side-by-side columns can be read across the line, and Rate per gram looks like a rupee amount."
+ },
+ {
+  "title": "Village Sahukar Girvi Khata Extract",
+  "layout": "B",
+  "labels": {
+   "carat": "Tunch",
+   "gross": "Kul Wt",
+   "stones": "Nagina Wt",
+   "net": "Pure Wt",
+   "loan": "Udhaar Diya"
+  },
+  "carat_format": "{pct}%",
+  "unit": "Gm",
+  "weight_decimals": 1,
+  "money_format": "Rs {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "net",
+  "noise": [
+   {
+    "label": "Khata No",
+    "value": "K-219"
+   },
+   {
+    "label": "Date",
+    "value": "07/08/2023"
+   },
+   {
+    "label": "Party",
+    "value": "Mohanlal Bhadeja"
+   },
+   {
+    "label": "Byaj Dar",
+    "value": "3% mahina"
+   }
+  ],
+  "trap": "Colloquial Hinglish labels are used throughout, purity is a percentage, and no net weight is written at all."
+ },
+ {
+  "title": "NBFC Gold Loan Welcome Letter – Collateral Annexure",
+  "layout": "A",
+  "labels": {
+   "carat": "Purity (Karat)",
+   "gross": "Gross Weight",
+   "stones": "Stone/Wax Wt",
+   "net": "Net Gold Wt",
+   "loan": "Disbursed Amount"
+  },
+  "carat_format": "{k} Carat",
+  "unit": "grams",
+  "weight_decimals": 2,
+  "money_format": "₹{indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Loan A/c No",
+    "value": "GLX00419827"
+   },
+   {
+    "label": "Customer Name",
+    "value": "Arvind Saralkar"
+   },
+   {
+    "label": "Processing fee",
+    "value": "₹500/- + GST"
+   },
+   {
+    "label": "Tenure",
+    "value": "6 months"
+   }
+  ],
+  "trap": "The processing fee uses the same ₹…/- style as the disbursed amount."
+ },
+ {
+  "title": "Repledge Transfer Summary – Takeover Account",
+  "layout": "C",
+  "labels": {
+   "carat": "Std.",
+   "gross": "Gross Wt.",
+   "stones": "Stones",
+   "net": "Net Wt.",
+   "loan": "Repledge Amount"
+  },
+  "carat_format": "{k}K / {fine}",
+  "unit": "g",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Previous Lender Ref",
+    "value": "XL-2290"
+   },
+   {
+    "label": "Old Account Closed",
+    "value": "Yes"
+   },
+   {
+    "label": "Takeover Date",
+    "value": "19-01-2025"
+   },
+   {
+    "label": "Branch",
+    "value": "B-042"
+   }
+  ],
+  "trap": "Purity is headed only by the abbreviation 'Std.' and is written with a slash between karat and fineness."
+ },
+ {
+  "title": "Pawnbroker's Pledge Ticket",
+  "layout": "A",
+  "labels": {
+   "carat": "Touch",
+   "gross": "Total Wt",
+   "stones": "Less: Stones & Dirt",
+   "net": "Net Wt (Gold)",
+   "loan": "Principal"
+  },
+  "carat_format": "{pct}%",
+  "unit": "gms",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Ticket No.",
+    "value": "PT/4471"
+   },
+   {
+    "label": "Pledge Date",
+    "value": "14-03-2024"
+   },
+   {
+    "label": "Pawner",
+    "value": "Sunil Harbanslal Mokashi"
+   },
+   {
+    "label": "Interest p.m.",
+    "value": "1.75%"
+   },
+   {
+    "label": "Articles",
+    "value": "1 chain, 2 ear studs"
+   }
+  ],
+  "trap": "Purity is labelled 'Touch' and written as a percentage rather than a carat value."
+ },
+ {
+  "title": "Swarna Rin Pavti / स्वर्ण ऋण पावती",
+  "layout": "B",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Stone Wt",
+   "net": "Net Wt / शुद्ध वजन",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{k} KT",
+  "unit": "gm",
+  "weight_decimals": 3,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Receipt No.",
+    "value": "SRP-20871"
+   },
+   {
+    "label": "Date / दिनांक",
+    "value": "02/11/2023"
+   },
+   {
+    "label": "Customer",
+    "value": "Kamlabai Ruprao Dhanvate"
+   },
+   {
+    "label": "Market Value",
+    "value": "₹ 2,48,600"
+   },
+   {
+    "label": "Scheme",
+    "value": "Swarna Suvidha 90"
+   }
+  ],
+  "trap": "The Market Value line is a larger rupee amount that sits close to the real loan amount."
+ },
+ {
+  "title": "Ornament Custody Receipt – Borrower Copy",
+  "layout": "C",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Gr. Wt",
+   "stones": "Deduction",
+   "net": "Nett Wt",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{fine}",
+  "unit": "g",
+  "weight_decimals": 1,
+  "money_format": "INR {plain}",
+  "stones_zero": true,
+  "nil_word": "Nil",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Packet No.",
+    "value": "PKT-0093318"
+   },
+   {
+    "label": "Branch Code",
+    "value": "BR-562"
+   },
+   {
+    "label": "Valuer",
+    "value": "M. Theverkar"
+   },
+   {
+    "label": "Tenure",
+    "value": "12 months"
+   }
+  ],
+  "trap": "A bare 916 in the table can be mistaken for a weight, and the deduction column reads Nil."
+ },
+ {
+  "title": "Pledged Article Inventory Card",
+  "layout": "D",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Total Weight",
+   "stones": "Stone/Wax Wt",
+   "net": "Net Gold Wt",
+   "loan": "Disbursed Amount"
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "Grams",
+  "weight_decimals": 2,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "loan",
+  "noise": [
+   {
+    "label": "Card No.",
+    "value": "IC-7720/B"
+   },
+   {
+    "label": "Items Count",
+    "value": "4"
+   },
+   {
+    "label": "Description",
+    "value": "2 bangles, 1 chain, 1 ring"
+   },
+   {
+    "label": "Rate per gram",
+    "value": "₹6,420.00"
+   },
+   {
+    "label": "Date",
+    "value": "21-06-2024"
+   }
+  ],
+  "trap": "No loan amount is printed, so the only rupee figure is the rate per gram."
+ },
+ {
+  "title": "Mobile Van Gold Appraisal Print",
+  "layout": "E",
+  "labels": {
+   "carat": "Purity",
+   "gross": "Gross",
+   "stones": "Stones",
+   "net": "Net",
+   "loan": "Loan Amt"
+  },
+  "carat_format": "{k}K",
+  "unit": "GMS",
+  "weight_decimals": 2,
+  "money_format": "Rs {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Van ID",
+    "value": "MV-14"
+   },
+   {
+    "label": "Camp",
+    "value": "Kesarwadi Camp"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "Rs 1,72,000"
+   },
+   {
+    "label": "Date",
+    "value": "09.01.2024"
+   },
+   {
+    "label": "Officer",
+    "value": "P. Lohgaonkar"
+   }
+  ],
+  "trap": "In the two-column layout, Eligible Amount sits beside Loan Amt and is easy to pick by mistake."
+ },
+ {
+  "title": "NBFC Gold Advance Computation Sheet",
+  "layout": "A",
+  "labels": {
+   "carat": "Purity (KT)",
+   "gross": "Ornament Wt.",
+   "stones": "Less Stones",
+   "net": "Wt. after Deduction",
+   "loan": "Advance Sanctioned"
+  },
+  "carat_format": "{k} Carat",
+  "unit": "Gm",
+  "weight_decimals": 3,
+  "money_format": "Rs.{indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "net",
+  "noise": [
+   {
+    "label": "Proposal No.",
+    "value": "GA/23-24/05519"
+   },
+   {
+    "label": "LTV",
+    "value": "75%"
+   },
+   {
+    "label": "Processing fee",
+    "value": "Rs.450"
+   },
+   {
+    "label": "Interest Rate",
+    "value": "14.5% p.a."
+   }
+  ],
+  "trap": "The net weight line is missing, and a small processing fee is the only other money value."
+ },
+ {
+  "title": "Mahila Self-Help Group Gold Pledge Slip",
+  "layout": "B",
+  "labels": {
+   "carat": "Fineness %",
+   "gross": "Wt. of Ornaments",
+   "stones": "Dust/Stone Less",
+   "net": "Final Wt",
+   "loan": "Sanctioned Rs."
+  },
+  "carat_format": "{pct}%",
+  "unit": "grams",
+  "weight_decimals": 2,
+  "money_format": "{indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Group Name",
+    "value": "Jyotirekha Mahila Bachat Gat"
+   },
+   {
+    "label": "Member",
+    "value": "Savita Nandkumar Ghorpade"
+   },
+   {
+    "label": "Slip No.",
+    "value": "SHG-318"
+   },
+   {
+    "label": "Repayment Due",
+    "value": "30-09-2024"
+   }
+  ],
+  "trap": "The rupee sign appears only in the label, so the amount is a bare number with Indian commas."
+ },
+ {
+  "title": "Gold Item Weighing & Advance Card",
+  "layout": "C",
+  "labels": {
+   "carat": "KT",
+   "gross": "G.Wt",
+   "stones": "S.Wt",
+   "net": "N.Wt",
+   "loan": "Amt Paid"
+  },
+  "carat_format": "{k}KT",
+  "unit": "gm",
+  "weight_decimals": 1,
+  "money_format": "Rs.{plain}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "carat",
+  "noise": [
+   {
+    "label": "Token",
+    "value": "T-0582"
+   },
+   {
+    "label": "Date",
+    "value": "17/08/2023"
+   },
+   {
+    "label": "Assessed Value",
+    "value": "Rs.195300/-"
+   }
+  ],
+  "trap": "The abbreviated headers G.Wt, S.Wt and N.Wt look alike, and the assessed value uses the same plain number style as the amount paid."
+ },
+ {
+  "title": "Swarna Pledge Acknowledgement – Rural Branch",
+  "layout": "A",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Gross Wt.",
+   "stones": "Less: Stones & Dirt",
+   "net": "Net Wt (Gold)",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{fine}",
+  "unit": "gms",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Packet No.",
+    "value": "PKT/0457/24"
+   },
+   {
+    "label": "Date of Pledge",
+    "value": "14-08-2024"
+   },
+   {
+    "label": "Market Value",
+    "value": "Rs 2,38,500"
+   },
+   {
+    "label": "Valuer",
+    "value": "M. Ravindran"
+   }
+  ],
+  "trap": "Market Value is printed in the same Rs. style and is larger than the sanctioned amount, so a reader may take it as the loan."
+ },
+ {
+  "title": "Jewel Pawn Ticket",
+  "layout": "B",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Total Wt",
+   "stones": "Stone Wt",
+   "net": "Nett Wt",
+   "loan": "Principal"
+  },
+  "carat_format": "{k} KT",
+  "unit": "g",
+  "weight_decimals": 1,
+  "money_format": "Rs {indian}",
+  "stones_zero": true,
+  "nil_word": "Nil",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Ticket No.",
+    "value": "JPT-2291"
+   },
+   {
+    "label": "Customer",
+    "value": "Shri Kanhaiya Lal Bairwa"
+   },
+   {
+    "label": "Items",
+    "value": "1 chain, 2 rings"
+   },
+   {
+    "label": "Interest",
+    "value": "2% p.m."
+   }
+  ],
+  "trap": "Stones are written as the word 'Nil', and the amount is labelled 'Principal' instead of a usual loan label."
+ },
+ {
+  "title": "Swarna Abhushan Bandhak Patra / स्वर्ण आभूषण बंधक पत्र",
+  "layout": "C",
+  "labels": {
+   "carat": "Purity / शुद्धता",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Deduction",
+   "net": "Net Wt",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "Gm",
+  "weight_decimals": 3,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Scheme",
+    "value": "Kisan Swarna Plus"
+   },
+   {
+    "label": "Branch Code",
+    "value": "BR-0832"
+   },
+   {
+    "label": "Tenure",
+    "value": "12 months"
+   },
+   {
+    "label": "Rate per gram",
+    "value": "₹ 6,420"
+   }
+  ],
+  "trap": "The bilingual header cells wrap onto two lines, and the rate per gram is another rupee figure close to the table."
+ },
+ {
+  "title": "NBFC Ornament Collateral Advice",
+  "layout": "D",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Weight (Gross)",
+   "stones": "Stones/Wax",
+   "net": "Net Weight",
+   "loan": "Disbursed Amount"
+  },
+  "carat_format": "{pct}%",
+  "unit": "grams",
+  "weight_decimals": 2,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "stones",
+  "noise": [
+   {
+    "label": "Application No.",
+    "value": "APP/77810/B"
+   },
+   {
+    "label": "Customer ID",
+    "value": "CID-504129"
+   },
+   {
+    "label": "Date",
+    "value": "03/02/2025"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "₹ 1,72,300"
+   }
+  ],
+  "trap": "The stones box is missing, and the Eligible Amount box sits beside the Disbursed Amount box in the same large type."
+ },
+ {
+  "title": "Lender Jewel Security Chit",
+  "layout": "E",
+  "labels": {
+   "carat": "Touch",
+   "gross": "Gr. Wt",
+   "stones": "Less Stone",
+   "net": "Nt. Wt",
+   "loan": "Advance"
+  },
+  "carat_format": "{k}ct",
+  "unit": "GMS",
+  "weight_decimals": 3,
+  "money_format": "INR {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Member No.",
+    "value": "M-11946"
+   },
+   {
+    "label": "Ornament Details",
+    "value": "4 bangles"
+   },
+   {
+    "label": "Valuer",
+    "value": "K. Selvaraj"
+   },
+   {
+    "label": "Due Date",
+    "value": "21-11-2025"
+   }
+  ],
+  "trap": "The two columns sit close together and the labels are short abbreviations, so values can be paired with labels from the wrong column."
+ },
+ {
+  "title": "Pawnbroker's Mortgage Memo",
+  "layout": "A",
+  "labels": {
+   "carat": "Quality",
+   "gross": "Gross",
+   "stones": "Stone/Dirt Deduction",
+   "net": "Net Gold",
+   "loan": "Amount Paid"
+  },
+  "carat_format": "{k} Carat",
+  "unit": "Grams",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "loan",
+  "noise": [
+   {
+    "label": "Memo No.",
+    "value": "0938"
+   },
+   {
+    "label": "Party Name",
+    "value": "Smt. Leelavati Gharat"
+   },
+   {
+    "label": "Redemption Amount",
+    "value": "Rs 1,08,450"
+   },
+   {
+    "label": "Date",
+    "value": "09-06-2024"
+   }
+  ],
+  "trap": "The amount paid line is missing, but a Redemption Amount in the same Rs. style is printed and could be misread as the amount paid."
+ },
+ {
+  "title": "Lender Counter Jewel Appraisal Extract",
+  "layout": "B",
+  "labels": {
+   "carat": "Purity",
+   "gross": "Gross Wt.",
+   "stones": "Stone Wt",
+   "net": "Net Wt / शुद्ध वजन",
+   "loan": "Loan Amount / ऋण राशि"
+  },
+  "carat_format": "{k}K",
+  "unit": "gm",
+  "weight_decimals": 3,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Account No.",
+    "value": "SB-00-4417-2290"
+   },
+   {
+    "label": "Appraiser",
+    "value": "R. K. Deshmane"
+   },
+   {
+    "label": "Date",
+    "value": "27-01-2025"
+   },
+   {
+    "label": "Tenure",
+    "value": "6 months"
+   }
+  ],
+  "trap": "The Devanagari text in the bilingual labels can break OCR between the colon and the value."
+ },
+ {
+  "title": "Microfinance Jewel Deposit Slip",
+  "layout": "E",
+  "labels": {
+   "carat": "Hallmark Grade",
+   "gross": "Total Wt",
+   "stones": "Less: Stones",
+   "net": "Net Wt",
+   "loan": "Loan Sanctioned"
+  },
+  "carat_format": "{k}K / {fine}",
+  "unit": "g",
+  "weight_decimals": 2,
+  "money_format": "Rs {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Centre",
+    "value": "Sector 4 Centre"
+   },
+   {
+    "label": "Group",
+    "value": "Mahila Group 12"
+   },
+   {
+    "label": "Interest Rate",
+    "value": "18% p.a."
+   },
+   {
+    "label": "Date",
+    "value": "15-03-2025"
+   }
+  ],
+  "trap": "The amount is written without commas, and the purity value holds two numbers separated by a slash."
+ },
+ {
+  "title": "Jewel Pawn Ticket – Customer Counterfoil",
+  "layout": "B",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Gross Wt.",
+   "stones": "Less: Stones & Dirt",
+   "net": "Net Wt (Gold)",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{fine}",
+  "unit": "gms",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Ticket No.",
+    "value": "JPT/0457/2291"
+   },
+   {
+    "label": "Date of Pledge",
+    "value": "14-03-2024"
+   },
+   {
+    "label": "Ornament Description",
+    "value": "2 bangles, 1 chain"
+   },
+   {
+    "label": "Market Value",
+    "value": "Rs 2,10,000"
+   }
+  ],
+  "trap": "Market Value sits directly above the sanctioned amount and uses the same Rs format."
+ },
+ {
+  "title": "Gold Ornament Pledge Acknowledgement",
+  "layout": "A",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Total Wt",
+   "stones": "Deduction",
+   "net": "Net Gold Wt",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "g",
+  "weight_decimals": 3,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Pledge No.",
+    "value": "PA-88213"
+   },
+   {
+    "label": "Interest Rate",
+    "value": "12% p.a."
+   },
+   {
+    "label": "Tenure",
+    "value": "6 months"
+   },
+   {
+    "label": "Valuer",
+    "value": "S. Pathekar (Emp 4471)"
+   }
+  ],
+  "trap": "The purity line carries two numbers, the karat and the fineness in brackets."
+ },
+ {
+  "title": "Swarna Rin Pavti / स्वर्ण ऋण पावती",
+  "layout": "D",
+  "labels": {
+   "carat": "Purity",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Stone Wt",
+   "net": "Net Wt / शुद्ध वजन",
+   "loan": "Principal"
+  },
+  "carat_format": "{k} KT",
+  "unit": "Grams",
+  "weight_decimals": 2,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Receipt No.",
+    "value": "SRP-30916"
+   },
+   {
+    "label": "Branch Code",
+    "value": "BR-0742"
+   },
+   {
+    "label": "Customer Name",
+    "value": "Lalita Devi Rawatkar"
+   },
+   {
+    "label": "Rate per gram",
+    "value": "Rs 6,350"
+   }
+  ],
+  "trap": "The labels mix Devanagari and English, and Rate per gram looks like a money value."
+ },
+ {
+  "title": "Mahila Self-Help Group Gold Credit Card",
+  "layout": "E",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Gross Weight",
+   "stones": "Stones/Wax",
+   "net": "Net Weight",
+   "loan": "Credit Given"
+  },
+  "carat_format": "{k} Carat",
+  "unit": "gm",
+  "weight_decimals": 1,
+  "money_format": "Rs {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "carat",
+  "noise": [
+   {
+    "label": "Group Name",
+    "value": "Ujala Mahila Mandal"
+   },
+   {
+    "label": "Member ID",
+    "value": "SHG-117-09"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "Rs 1,60,000"
+   },
+   {
+    "label": "Repayment Date",
+    "value": "30-09-2024"
+   }
+  ],
+  "trap": "Eligible Amount in the left column sits level with Credit Given in the right column."
+ },
+ {
+  "title": "Gold Advance Valuation Table – Office Copy",
+  "layout": "C",
+  "labels": {
+   "carat": "Purity %",
+   "gross": "Gr. Wt",
+   "stones": "St. Wt",
+   "net": "Nt. Wt",
+   "loan": "Advance Amount"
+  },
+  "carat_format": "{pct}%",
+  "unit": "GMS",
+  "weight_decimals": 2,
+  "money_format": "INR {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Packet No.",
+    "value": "PKT-55120"
+   },
+   {
+    "label": "No. of Items",
+    "value": "4"
+   },
+   {
+    "label": "Scheme",
+    "value": "Gold Saral 9M"
+   },
+   {
+    "label": "Date",
+    "value": "02/07/2024"
+   }
+  ],
+  "trap": "The header labels are heavily abbreviated, and purity is a percentage that looks like a weight."
+ },
+ {
+  "title": "Pawnbroker's Pledge Book Extract",
+  "layout": "B",
+  "labels": {
+   "carat": "Touch",
+   "gross": "Gross Wt",
+   "stones": "Stones",
+   "net": "Net Wt",
+   "loan": "Amount Lent"
+  },
+  "carat_format": "{k}ct",
+  "unit": "Gm",
+  "weight_decimals": 1,
+  "money_format": "Rs. {plain}/-",
+  "stones_zero": true,
+  "nil_word": "Nil",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Serial No.",
+    "value": "1187"
+   },
+   {
+    "label": "Pledger",
+    "value": "Govind R. Malvankar"
+   },
+   {
+    "label": "Article",
+    "value": "1 chain, 2 ear studs"
+   },
+   {
+    "label": "Interest",
+    "value": "2% per month"
+   }
+  ],
+  "trap": "Stones is written as the word Nil rather than a number."
+ },
+ {
+  "title": "Microfinance Gold Bridge Advance Slip",
+  "layout": "D",
+  "labels": {
+   "carat": "Hallmark Grade",
+   "gross": "Total Weight",
+   "stones": "Less Deductions",
+   "net": "Weight for Valuation",
+   "loan": "Disbursed"
+  },
+  "carat_format": "{k}K",
+  "unit": "grams",
+  "weight_decimals": 2,
+  "money_format": "₹{indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "loan",
+  "noise": [
+   {
+    "label": "Application Ref",
+    "value": "MBA-2024-0631"
+   },
+   {
+    "label": "Valuation Date",
+    "value": "19-05-2024"
+   },
+   {
+    "label": "Processing fee",
+    "value": "Rs 500"
+   }
+  ],
+  "trap": "There is no disbursed amount, so the processing fee is the only money value on the slip."
+ },
+ {
+  "title": "Gold Ornament Part-Release Statement",
+  "layout": "E",
+  "labels": {
+   "carat": "Fineness (Kt)",
+   "gross": "Gross Wt.",
+   "stones": "Stone Wt",
+   "net": "Net Wt",
+   "loan": "Principal Outstanding"
+  },
+  "carat_format": "{k}K",
+  "unit": "g",
+  "weight_decimals": 3,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Account Ref",
+    "value": "GPR/7730/18"
+   },
+   {
+    "label": "Items Released",
+    "value": "1 bangle"
+   },
+   {
+    "label": "Statement Date",
+    "value": "08-11-2024"
+   },
+   {
+    "label": "Release Status",
+    "value": "Partial"
+   }
+  ],
+  "trap": null
+ },
+ {
+  "title": "Jewel Pawn Ticket",
+  "layout": "A",
+  "labels": {
+   "carat": "Touch",
+   "gross": "Gross Wt.",
+   "stones": "Less Stone",
+   "net": "Net Wt.",
+   "loan": "Amount Advanced"
+  },
+  "carat_format": "{k}ct",
+  "unit": "gms",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Ticket No.",
+    "value": "JPT-08812"
+   },
+   {
+    "label": "Date of Pledge",
+    "value": "14/03/2024"
+   },
+   {
+    "label": "Pawner",
+    "value": "Ravindra K. Malvankar"
+   },
+   {
+    "label": "Articles",
+    "value": "1 chain, 2 rings"
+   },
+   {
+    "label": "Rate per gram",
+    "value": "Rs 6,420"
+   }
+  ],
+  "trap": "The rate per gram is a rupee figure printed in the same right-hand column as the real advance amount."
+ },
+ {
+  "title": "Swarna Rin Pavti / स्वर्ण ऋण पावती",
+  "layout": "B",
+  "labels": {
+   "carat": "Purity / शुद्धता",
+   "gross": "Total Wt / कुल वजन",
+   "stones": "Deduction",
+   "net": "Net Wt (Gold)",
+   "loan": "Loan Sanctioned"
+  },
+  "carat_format": "{k}K / {fine}",
+  "unit": "grams",
+  "weight_decimals": 3,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Receipt No.",
+    "value": "SRP/2291/24"
+   },
+   {
+    "label": "Branch Code",
+    "value": "BR-0473"
+   },
+   {
+    "label": "Scheme",
+    "value": "Krishi Swarna Plus"
+   },
+   {
+    "label": "Interest Rate",
+    "value": "9.25% p.a."
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "₹1,72,000.00"
+   }
+  ],
+  "trap": "The bilingual labels break into two script runs, and the eligible amount sits just above the sanctioned amount."
+ },
+ {
+  "title": "Ornament Pledge Register – Borrower Extract",
+  "layout": "C",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Gross Weight",
+   "stones": "Stones & Dirt",
+   "net": "Net Weight",
+   "loan": "Principal"
+  },
+  "carat_format": "{fine}",
+  "unit": "g",
+  "weight_decimals": 2,
+  "money_format": "INR {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "stones",
+  "noise": [
+   {
+    "label": "Register Sl. No.",
+    "value": "1147"
+   },
+   {
+    "label": "Entry Date",
+    "value": "02-11-2023"
+   },
+   {
+    "label": "Item Count",
+    "value": "4"
+   },
+   {
+    "label": "Description",
+    "value": "2 bangles, 1 chain, 1 pendant"
+   }
+  ],
+  "trap": "With the stones column absent, the value row can shift so that the net figure appears to sit under the wrong header."
+ },
+ {
+  "title": "Gold Appraisal Form No. 7",
+  "layout": "D",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Total Wt",
+   "stones": "Stone Wt",
+   "net": "Net Wt",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{k} Carat",
+  "unit": "Gm",
+  "weight_decimals": 1,
+  "money_format": "₹ {indian}",
+  "stones_zero": true,
+  "nil_word": "NIL",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Form Ref.",
+    "value": "GAF7-30592"
+   },
+   {
+    "label": "Customer",
+    "value": "Meenakshi Doraiswamy"
+   },
+   {
+    "label": "Valuer",
+    "value": "P. Thangavelu"
+   },
+   {
+    "label": "Market Value",
+    "value": "₹ 2,38,500"
+   }
+  ],
+  "trap": "The stones box reads NIL instead of a number, and the market value box is larger than the box holding the real amount."
+ },
+ {
+  "title": "Pawnbroker's Licensed Receipt",
+  "layout": "E",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Gr. Wt",
+   "stones": "Less: Stones & Dirt",
+   "net": "Nett Wt",
+   "loan": "Advance Given"
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "GMS",
+  "weight_decimals": 3,
+  "money_format": "Rs {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Licence No.",
+    "value": "PWB-LIC-4471"
+   },
+   {
+    "label": "Pledge Date",
+    "value": "21/07/2024"
+   },
+   {
+    "label": "Redemption Due",
+    "value": "20/07/2025"
+   },
+   {
+    "label": "Interest",
+    "value": "2% per month"
+   }
+  ],
+  "trap": "Two columns of label-value pairs sit side by side, so a line-by-line reader may join a left value to a right label."
+ },
+ {
+  "title": "SHG Jewel Credit Slip",
+  "layout": "B",
+  "labels": {
+   "carat": "Purity (KT)",
+   "gross": "Gross Wt",
+   "stones": "Wastage/Stones",
+   "net": "Net Gold Wt",
+   "loan": "Disbursed Amount"
+  },
+  "carat_format": "{k} KT",
+  "unit": "gm",
+  "weight_decimals": 2,
+  "money_format": "Rs.{indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Group Name",
+    "value": "Mahila Ujjwal Sangha"
+   },
+   {
+    "label": "Member ID",
+    "value": "SHG-M-0388"
+   },
+   {
+    "label": "Tenure",
+    "value": "12 months"
+   },
+   {
+    "label": "Processing Fee",
+    "value": "Rs.350"
+   }
+  ],
+  "trap": "The processing fee uses the same Rs. format as the disbursed amount and is printed right after it."
+ },
+ {
+  "title": "Gold Valuer's Assessment Report",
+  "layout": "C",
+  "labels": {
+   "carat": "Purity",
+   "gross": "Gross Wt.",
+   "stones": "Stones Wt",
+   "net": "Net Wt.",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{pct}%",
+  "unit": "Grams",
+  "weight_decimals": 3,
+  "money_format": "₹{indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "carat",
+  "noise": [
+   {
+    "label": "Report No.",
+    "value": "VAR-5520"
+   },
+   {
+    "label": "Valuer",
+    "value": "S. Narayanappa"
+   },
+   {
+    "label": "Valuation Date",
+    "value": "09/01/2024"
+   }
+  ],
+  "trap": "The purity column is missing, so the reader must report it as absent instead of guessing it from other numbers."
+ },
+ {
+  "title": "Pledged Article Inventory Sheet",
+  "layout": "D",
+  "labels": {
+   "carat": "KT",
+   "gross": "Wt. (Gross)",
+   "stones": "Deduction Wt",
+   "net": "Wt. (Net)",
+   "loan": "Loan Amount"
+  },
+  "carat_format": "{k}K",
+  "unit": "g",
+  "weight_decimals": 1,
+  "money_format": "INR {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Packet No.",
+    "value": "PK-77031"
+   },
+   {
+    "label": "Seal No.",
+    "value": "S-2184"
+   },
+   {
+    "label": "Vault Shelf",
+    "value": "R3-B"
+   },
+   {
+    "label": "No. of Items",
+    "value": "3"
+   }
+  ],
+  "trap": "The gross and net labels differ only by a word in brackets, and the very short KT label is easy to miss."
+ },
+ {
+  "title": "Pawnbroker's Bandhak Receipt",
+  "layout": "B",
+  "labels": {
+   "carat": "Touch",
+   "gross": "Total Wt",
+   "stones": "Less Stones",
+   "net": "Clear Wt",
+   "loan": "Advance Given"
+  },
+  "carat_format": "{k}ct",
+  "unit": "gms",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Receipt No.",
+    "value": "BR/2291"
+   },
+   {
+    "label": "Date",
+    "value": "14-03-2024"
+   },
+   {
+    "label": "Customer",
+    "value": "Ramesh Vithal Kadamb"
+   },
+   {
+    "label": "Articles",
+    "value": "1 chain, 2 rings"
+   },
+   {
+    "label": "Interest",
+    "value": "2% p.m."
+   }
+  ],
+  "trap": "Uses local trade terms 'Touch' and 'Clear Wt' instead of the usual purity and net words."
+ },
+ {
+  "title": "Kisan Jewel Credit Appraisal",
+  "layout": "C",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Gross Wt.",
+   "stones": "Deduction",
+   "net": "Net Wt (Gold)",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "g",
+  "weight_decimals": 3,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Market Value",
+    "value": "Rs 2,48,600"
+   },
+   {
+    "label": "Scheme",
+    "value": "Kisan Gold Plus"
+   },
+   {
+    "label": "Tenure",
+    "value": "12 months"
+   },
+   {
+    "label": "Branch Code",
+    "value": "KJ-0417"
+   }
+  ],
+  "trap": "A larger Market Value figure sits near the table and can be mistaken for the sanctioned amount."
+ },
+ {
+  "title": "Swarna Rin Mulyankan Patra / स्वर्ण ऋण मूल्यांकन पत्र",
+  "layout": "A",
+  "labels": {
+   "carat": "Purity / शुद्धता",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Stone Wt",
+   "net": "Net Wt",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{k} KT",
+  "unit": "gm",
+  "weight_decimals": 2,
+  "money_format": "Rs {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Account Ref",
+    "value": "SR-55820"
+   },
+   {
+    "label": "Rate per gram",
+    "value": "Rs 6,420"
+   },
+   {
+    "label": "Valuer",
+    "value": "Sushil Narvekar"
+   },
+   {
+    "label": "Date",
+    "value": "02/11/2023"
+   }
+  ],
+  "trap": "Bilingual labels push the values far to the right, and the rate per gram looks like a money value."
+ },
+ {
+  "title": "Bullion Bar Hypothecation Ticket",
+  "layout": "D",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Total Wt",
+   "stones": "Stones",
+   "net": "Nett Weight",
+   "loan": "Principal"
+  },
+  "carat_format": "{fine}",
+  "unit": "grams",
+  "weight_decimals": 3,
+  "money_format": "INR {plain}",
+  "stones_zero": true,
+  "nil_word": "NIL",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Ticket No.",
+    "value": "BH-000932"
+   },
+   {
+    "label": "Bar Serial",
+    "value": "XQ 7781 A"
+   },
+   {
+    "label": "Date of Pledge",
+    "value": "21 Jan 2024"
+   },
+   {
+    "label": "Interest Rate",
+    "value": "9.5% p.a."
+   }
+  ],
+  "trap": "Stones are written as 'NIL', and the purity is a bare three-digit number with no unit."
+ },
+ {
+  "title": "Evening Counter Pawn Ticket – Customer Half",
+  "layout": "E",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Gross Wt.",
+   "stones": "Stone & Wax",
+   "net": "Net Wt.",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{k}K",
+  "unit": "GMS",
+  "weight_decimals": 1,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "net",
+  "noise": [
+   {
+    "label": "Pawn No.",
+    "value": "EC/48/116"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "Rs 1,12,000"
+   },
+   {
+    "label": "Due Date",
+    "value": "30-09-2024"
+   },
+   {
+    "label": "No. of Items",
+    "value": "4"
+   }
+  ],
+  "trap": "The net value is missing and must not be guessed, and the eligible amount competes with the real amount."
+ },
+ {
+  "title": "Mahila Self-Help Group Jewel Pledge Card",
+  "layout": "B",
+  "labels": {
+   "carat": "Purity %",
+   "gross": "Wt. of Ornaments",
+   "stones": "Less: Stones & Dirt",
+   "net": "Weight of Gold",
+   "loan": "Sanctioned Amt"
+  },
+  "carat_format": "{pct}%",
+  "unit": "Grams",
+  "weight_decimals": 2,
+  "money_format": "Rs.{indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "carat",
+  "noise": [
+   {
+    "label": "Member Name",
+    "value": "Lakshmi Devaraj Pillai"
+   },
+   {
+    "label": "SHG Code",
+    "value": "MSG-213"
+   },
+   {
+    "label": "Processing fee",
+    "value": "Rs 350"
+   },
+   {
+    "label": "Repayment Period",
+    "value": "6 months"
+   }
+  ],
+  "trap": "The purity line is absent, and wordy weight labels make the gross and net lines look alike."
+ },
+ {
+  "title": "Urban Co-op Ornament Hypothecation Deed – Schedule",
+  "layout": "C",
+  "labels": {
+   "carat": "Ct.",
+   "gross": "Gross",
+   "stones": "Stone Ded.",
+   "net": "Net",
+   "loan": "Advance"
+  },
+  "carat_format": "{k} Carat",
+  "unit": "Gm",
+  "weight_decimals": 2,
+  "money_format": "Rs {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Deed No.",
+    "value": "UCD/2024/0771"
+   },
+   {
+    "label": "Member No.",
+    "value": "M-30992"
+   },
+   {
+    "label": "Valuer",
+    "value": "Prakash Hegdekar"
+   },
+   {
+    "label": "Date",
+    "value": "09.07.2024"
+   }
+  ],
+  "trap": "Very short table headers like 'Gross' and 'Net' can merge with each other in OCR."
+ },
+ {
+  "title": "Hundi-style Jewel Advance Note",
+  "layout": "A",
+  "labels": {
+   "carat": "Kas (Purity)",
+   "gross": "Full Wt",
+   "stones": "Minus Kundan",
+   "net": "Pure Wt",
+   "loan": "Cash Paid"
+  },
+  "carat_format": "{fine} Touch",
+  "unit": "g",
+  "weight_decimals": 1,
+  "money_format": "Rs. {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Note No.",
+    "value": "HN-58"
+   },
+   {
+    "label": "Date",
+    "value": "5/12/23"
+   },
+   {
+    "label": "Interest",
+    "value": "Rs 2 per 100 per month"
+   },
+   {
+    "label": "Return By",
+    "value": "5/6/24"
+   }
+  ],
+  "trap": "Non-standard moneylender labels, and the interest line contains small rupee figures."
+ },
+ {
+  "title": "Jewel Pawn Token – Pawnbroker's Counterfoil",
+  "layout": "B",
+  "labels": {
+   "carat": "Touch",
+   "gross": "Total Wt",
+   "stones": "Less Stones",
+   "net": "Clear Gold Wt",
+   "loan": "Advance Given"
+  },
+  "carat_format": "{pct}%",
+  "unit": "gms",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Token No.",
+    "value": "PT-04417"
+   },
+   {
+    "label": "Date",
+    "value": "14/03/2024"
+   },
+   {
+    "label": "Customer Name",
+    "value": "Sunil Pathakar"
+   },
+   {
+    "label": "Interest p.m.",
+    "value": "2%"
+   },
+   {
+    "label": "Market Value",
+    "value": "Rs 1,85,000"
+   }
+  ],
+  "trap": "A Market Value line in rupees sits right beside the real advance amount and could be read as the loan."
+ },
+ {
+  "title": "Ornament Valuation & Credit Memo – Loan Desk",
+  "layout": "A",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Gross Wt.",
+   "stones": "Stone Wt",
+   "net": "Net Wt (Gold)",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{fine}",
+  "unit": "g",
+  "weight_decimals": 3,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Memo Ref",
+    "value": "UFD/2024/2291"
+   },
+   {
+    "label": "Branch Code",
+    "value": "BR-0312"
+   },
+   {
+    "label": "Scheme",
+    "value": "Swarna Suvidha Plus"
+   },
+   {
+    "label": "Tenure",
+    "value": "6 months"
+   },
+   {
+    "label": "Processing fee",
+    "value": "Rs 750"
+   }
+  ],
+  "trap": "A small processing fee in rupees appears on the same left-right layout as the sanctioned amount."
+ },
+ {
+  "title": "Lender Jewel Security Register Extract",
+  "layout": "C",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Deduction",
+   "net": "Net Wt / शुद्ध वजन",
+   "loan": "Principal"
+  },
+  "carat_format": "{k}K",
+  "unit": "gm",
+  "weight_decimals": 2,
+  "money_format": "Rs {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Member No.",
+    "value": "M-1186"
+   },
+   {
+    "label": "Date of Pledge",
+    "value": "02-11-2023"
+   },
+   {
+    "label": "No. of Items",
+    "value": "3"
+   },
+   {
+    "label": "Society Secretary",
+    "value": "Harish Dongarwal"
+   }
+  ],
+  "trap": "Bilingual header cells may wrap onto two lines, which can shift the column alignment with the value row."
+ },
+ {
+  "title": "Mobile Van Jewellery Appraisal Card",
+  "layout": "D",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Total Weight",
+   "stones": "Stones & Wax",
+   "net": "Pure Gold Wt",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{k} KT",
+  "unit": "grams",
+  "weight_decimals": 1,
+  "money_format": "₹ {indian}",
+  "stones_zero": true,
+  "nil_word": "Nil",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Card No.",
+    "value": "MV-7720"
+   },
+   {
+    "label": "Valuer",
+    "value": "Prakash Ilavarthi"
+   },
+   {
+    "label": "Rate per gram",
+    "value": "Rs 6,420"
+   }
+  ],
+  "trap": "Stones are written as 'Nil' instead of a number, and a rate per gram in rupees can be mistaken for the loan amount."
+ },
+ {
+  "title": "Ornament Safekeeping Receipt – Borrower Half",
+  "layout": "E",
+  "labels": {
+   "carat": "Purity",
+   "gross": "Gross Wt.",
+   "stones": "Less: Stones & Dirt",
+   "net": "Net Wt",
+   "loan": "Loan Amount"
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "Gm",
+  "weight_decimals": 2,
+  "money_format": "INR {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "net",
+  "noise": [
+   {
+    "label": "Receipt No.",
+    "value": "SR-55031"
+   },
+   {
+    "label": "Date",
+    "value": "21/06/2024"
+   },
+   {
+    "label": "Item Details",
+    "value": "2 bangles, 1 chain"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "Rs 1,40,000"
+   },
+   {
+    "label": "Due Date",
+    "value": "20/12/2024"
+   }
+  ],
+  "trap": "The net figure is absent, and an Eligible Amount in the other column looks like the sanctioned money."
+ },
+ {
+  "title": "Jewel Advance Docket – Night Branch",
+  "layout": "B",
+  "labels": {
+   "carat": "Kt",
+   "gross": "Gr. Wt",
+   "stones": "Stn Wt",
+   "net": "Nt Wt",
+   "loan": "Amt Disbursed"
+  },
+  "carat_format": "{k}ct",
+  "unit": "GMS",
+  "weight_decimals": 3,
+  "money_format": "Rs.{plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "carat",
+  "noise": [
+   {
+    "label": "Docket No.",
+    "value": "NB/0098"
+   },
+   {
+    "label": "Tenure",
+    "value": "12 months"
+   },
+   {
+    "label": "Interest Rate",
+    "value": "1.25% p.m."
+   },
+   {
+    "label": "Customer",
+    "value": "Lalita Varmeshwar"
+   }
+  ],
+  "trap": "Heavily abbreviated labels and a missing purity line make field matching unreliable."
+ },
+ {
+  "title": "Hallmark Verification & Advance Statement",
+  "layout": "A",
+  "labels": {
+   "carat": "Carat",
+   "gross": "Weight (Gross)",
+   "stones": "Wastage/Stones",
+   "net": "Weight (Net)",
+   "loan": "Sanctioned Sum"
+  },
+  "carat_format": "{k}K",
+  "unit": "Grams",
+  "weight_decimals": 1,
+  "money_format": "₹{indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Statement No.",
+    "value": "HVS-3307"
+   },
+   {
+    "label": "Branch",
+    "value": "Kesarpur East"
+   },
+   {
+    "label": "Number of Items",
+    "value": "4"
+   },
+   {
+    "label": "HUID Count",
+    "value": "4"
+   }
+  ],
+  "trap": "Both weight labels begin with 'Weight', so only the bracketed word tells them apart."
+ }
+]
