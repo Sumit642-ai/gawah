@@ -1,0 +1,1802 @@
+[
+ {
+  "file": "big001.jpg",
+  "carat": 14,
+  "grossMg": 30170,
+  "stonesMg": 2590,
+  "netMg": 27580,
+  "loanRupees": 534000,
+  "photo": true,
+  "note": "layout A, tilt -6, blur 1.0, shadow True. Trap: The market value uses the same Rs. format as the sanctioned amount and is larger, so a reader picking the biggest rupee figure gets the wrong loan."
+ },
+ {
+  "file": "big002.jpg",
+  "carat": 14,
+  "grossMg": 74100,
+  "stonesMg": 0,
+  "netMg": 74100,
+  "loanRupees": 512000,
+  "photo": true,
+  "note": "layout B, tilt -6, blur 1.4, shadow False, stones written as Nil. Trap: Stone deduction is written as the word Nil instead of a number, and the loan is labelled only Principal."
+ },
+ {
+  "file": "big003.jpg",
+  "carat": 20,
+  "grossMg": 63958,
+  "stonesMg": 579,
+  "netMg": 63379,
+  "loanRupees": 670000,
+  "photo": null,
+  "note": "layout C, tilt -1, blur 0.6, shadow True. Trap: Bilingual headers wrap across two lines in the table, purity appears as a bare 916 with no K, and the per-gram rate looks like a money value."
+ },
+ {
+  "file": "big004.jpg",
+  "carat": 22,
+  "grossMg": 45480,
+  "stonesMg": 3860,
+  "netMg": null,
+  "loanRupees": 624500,
+  "photo": false,
+  "note": "layout D, tilt 7, blur 1.0, shadow False, net missing. Trap: The net weight box is absent, so it must not be guessed, and the eligible amount sits in a box beside the sanctioned limit in the same INR plain format."
+ },
+ {
+  "file": "big005.jpg",
+  "carat": 24,
+  "grossMg": 20908,
+  "stonesMg": 3353,
+  "netMg": 17555,
+  "loanRupees": 60000,
+  "photo": null,
+  "note": "layout E, tilt 0, blur 0, shadow False. Trap: The two side-by-side columns mean a line read straight across joins a weight label from the left column with a value from the right column."
+ },
+ {
+  "file": "big006.jpg",
+  "carat": 22,
+  "grossMg": 42450,
+  "stonesMg": 3670,
+  "netMg": 38780,
+  "loanRupees": 568500,
+  "photo": true,
+  "note": "layout A, tilt -7, blur 0, shadow True. Trap: Market Value sits directly under the loan line in the same Rs. format and is larger, so a reader could take it as the loan."
+ },
+ {
+  "file": "big007.jpg",
+  "carat": 20,
+  "grossMg": 79490,
+  "stonesMg": 1040,
+  "netMg": 78450,
+  "loanRupees": 276000,
+  "photo": false,
+  "note": "layout C, tilt 3, blur 1.0, shadow False. Trap: The processing fee is printed in the same ₹ format on a line next to the disbursed amount."
+ },
+ {
+  "file": "big008.jpg",
+  "carat": null,
+  "grossMg": 16894,
+  "stonesMg": 1797,
+  "netMg": 15097,
+  "loanRupees": 537500,
+  "photo": true,
+  "note": "layout D, tilt 3, blur 0, shadow True, carat missing. Trap: There is no purity box, and the item count box looks like a small numeric value that could be misread as purity."
+ },
+ {
+  "file": "big009.jpg",
+  "carat": 14,
+  "grossMg": 23900,
+  "stonesMg": 2800,
+  "netMg": 21100,
+  "loanRupees": 159500,
+  "photo": false,
+  "note": "layout B, tilt -6, blur 0, shadow False. Trap: Purity appears as a percentage under the pawnbroker word 'Tunch', and the monthly interest is also a percentage."
+ },
+ {
+  "file": "big010.jpg",
+  "carat": 18,
+  "grossMg": 4420,
+  "stonesMg": 820,
+  "netMg": 3600,
+  "loanRupees": 690500,
+  "photo": null,
+  "note": "layout E, tilt 2, blur 0.6, shadow True. Trap: Rate per gram sits in the right column beside the weights and carries a gram reference, so it could be mistaken for a weight or for the limit."
+ },
+ {
+  "file": "big011.jpg",
+  "carat": 22,
+  "grossMg": 24987,
+  "stonesMg": 3831,
+  "netMg": 21156,
+  "loanRupees": 148500,
+  "photo": null,
+  "note": "layout B, tilt -6, blur 0, shadow False. Trap: Eligible Amount is printed just above the Principal in the same ₹ format and is higher than the amount actually given."
+ },
+ {
+  "file": "big012.jpg",
+  "carat": 24,
+  "grossMg": 32420,
+  "stonesMg": 3320,
+  "netMg": 29100,
+  "loanRupees": null,
+  "photo": true,
+  "note": "layout A, tilt 0, blur 0.6, shadow False, loan missing. Trap: The note has no loan figure at all, so the reader must report it missing rather than borrow a number from the reference or date."
+ },
+ {
+  "file": "big013.jpg",
+  "carat": 22,
+  "grossMg": 57200,
+  "stonesMg": 0,
+  "netMg": 57200,
+  "loanRupees": 221500,
+  "photo": false,
+  "note": "layout C, tilt 4, blur 1.4, shadow True, stones written as NIL. Trap: The stones cell reads NIL instead of a number, and the very short one-word headers give little context."
+ },
+ {
+  "file": "big014.jpg",
+  "carat": 18,
+  "grossMg": 57020,
+  "stonesMg": 900,
+  "netMg": 56120,
+  "loanRupees": 56000,
+  "photo": null,
+  "note": "layout B, tilt 1, blur 1.4, shadow True. Trap: A Market Value line in the same Rs format sits directly below the real loan amount."
+ },
+ {
+  "file": "big015.jpg",
+  "carat": 22,
+  "grossMg": 28380,
+  "stonesMg": 1599,
+  "netMg": 26781,
+  "loanRupees": 289000,
+  "photo": false,
+  "note": "layout A, tilt 0, blur 0, shadow False. Trap: Purity is a bare three-digit number, and the rate per gram uses the same ₹ format as the sanctioned amount."
+ },
+ {
+  "file": "big016.jpg",
+  "carat": 22,
+  "grossMg": 18490,
+  "stonesMg": 1680,
+  "netMg": 16810,
+  "loanRupees": 541500,
+  "photo": false,
+  "note": "layout D, tilt -4, blur 0, shadow True. Trap: Bilingual Hindi-English box labels may be split or partly misread by OCR."
+ },
+ {
+  "file": "big017.jpg",
+  "carat": 22,
+  "grossMg": 31060,
+  "stonesMg": null,
+  "netMg": 28960,
+  "loanRupees": 568000,
+  "photo": true,
+  "note": "layout C, tilt 3, blur 1.0, shadow False, stones missing. Trap: The stones column is absent, so gross and net appear side by side, and an eligible amount line appears in the same INR format as the loan."
+ },
+ {
+  "file": "big018.jpg",
+  "carat": 22,
+  "grossMg": 77300,
+  "stonesMg": 0,
+  "netMg": 77300,
+  "loanRupees": 297000,
+  "photo": null,
+  "note": "layout E, tilt -3, blur 1.0, shadow False, stones written as NIL. Trap: Two side-by-side columns can interleave during OCR, and stones are written as NIL instead of a number."
+ },
+ {
+  "file": "big019.jpg",
+  "carat": 24,
+  "grossMg": 38565,
+  "stonesMg": 396,
+  "netMg": 38169,
+  "loanRupees": 456500,
+  "photo": true,
+  "note": "layout A, tilt -2, blur 1.0, shadow True. Trap: Local pawnbroker words such as Touch and Fine Wt replace the usual labels, and purity is written as a percent."
+ },
+ {
+  "file": "big020.jpg",
+  "carat": 20,
+  "grossMg": 17220,
+  "stonesMg": 1350,
+  "netMg": null,
+  "loanRupees": 272000,
+  "photo": true,
+  "note": "layout D, tilt -6, blur 0, shadow True, net missing. Trap: The net box is missing, and a processing fee box in ₹ format sits next to the disbursed amount."
+ },
+ {
+  "file": "big021.jpg",
+  "carat": 14,
+  "grossMg": 60180,
+  "stonesMg": 2890,
+  "netMg": 57290,
+  "loanRupees": 600000,
+  "photo": true,
+  "note": "layout B, tilt 3, blur 0.6, shadow False. Trap: The purity value carries two numbers separated by a slash, and one label is bilingual."
+ },
+ {
+  "file": "big022.jpg",
+  "carat": 22,
+  "grossMg": 27910,
+  "stonesMg": 1840,
+  "netMg": 26070,
+  "loanRupees": 69000,
+  "photo": false,
+  "note": "layout A, tilt -2, blur 0.6, shadow False. Trap: The Market Value sits in the same right-aligned money column as the real loan figure."
+ },
+ {
+  "file": "big023.jpg",
+  "carat": 18,
+  "grossMg": 77513,
+  "stonesMg": 231,
+  "netMg": 77282,
+  "loanRupees": 125000,
+  "photo": true,
+  "note": "layout B, tilt -1, blur 0, shadow False. Trap: The Devanagari text after the slash in the bilingual labels can split or garble the line during OCR."
+ },
+ {
+  "file": "big024.jpg",
+  "carat": 22,
+  "grossMg": 34890,
+  "stonesMg": 1240,
+  "netMg": 33650,
+  "loanRupees": 441000,
+  "photo": true,
+  "note": "layout C, tilt 5, blur 0, shadow True. Trap: Fineness appears as a bare 916 with no K, and the rate per gram is another money figure that could be taken for the principal."
+ },
+ {
+  "file": "big025.jpg",
+  "carat": 20,
+  "grossMg": 59400,
+  "stonesMg": 3200,
+  "netMg": 56200,
+  "loanRupees": null,
+  "photo": true,
+  "note": "layout D, tilt -7, blur 1.0, shadow False, loan missing. Trap: The loan box is missing, so the Eligible Amount box could be wrongly read as the loan."
+ },
+ {
+  "file": "big026.jpg",
+  "carat": 22,
+  "grossMg": 72216,
+  "stonesMg": 0,
+  "netMg": 72216,
+  "loanRupees": 335000,
+  "photo": true,
+  "note": "layout E, tilt -4, blur 0, shadow False, stones written as NIL. Trap: The two columns interleave the fields, and the processing fee uses the same money format as the disbursed amount."
+ },
+ {
+  "file": "big027.jpg",
+  "carat": 22,
+  "grossMg": 33480,
+  "stonesMg": 1210,
+  "netMg": null,
+  "loanRupees": 585000,
+  "photo": true,
+  "note": "layout B, tilt 2, blur 1.4, shadow False, net missing. Trap: The net figure is absent, so the reader must not borrow the total weight or calculate a value for it."
+ },
+ {
+  "file": "big028.jpg",
+  "carat": 18,
+  "grossMg": 43710,
+  "stonesMg": 40,
+  "netMg": 43670,
+  "loanRupees": 372500,
+  "photo": null,
+  "note": "layout A, tilt -3, blur 1.4, shadow True. Trap: The previous outstanding is a plain-format money value printed just above the total loan."
+ },
+ {
+  "file": "big029.jpg",
+  "carat": 22,
+  "grossMg": 26200,
+  "stonesMg": 3900,
+  "netMg": 22300,
+  "loanRupees": 324000,
+  "photo": null,
+  "note": "layout C, tilt -6, blur 1.0, shadow True. Trap: The short, abbreviated header labels sit close together in the table, making it easy to misalign values to columns."
+ },
+ {
+  "file": "big030.jpg",
+  "carat": 22,
+  "grossMg": 25410,
+  "stonesMg": 1600,
+  "netMg": 23810,
+  "loanRupees": 52500,
+  "photo": null,
+  "note": "layout A, tilt -1, blur 0, shadow True. Trap: Label and value sit far apart on the same line, so the value can be read against the line above or below it."
+ },
+ {
+  "file": "big031.jpg",
+  "carat": 22,
+  "grossMg": 50616,
+  "stonesMg": 3328,
+  "netMg": 47288,
+  "loanRupees": 560000,
+  "photo": true,
+  "note": "layout B, tilt 7, blur 0, shadow True. Trap: The rate per gram is a rupee figure that could be taken for the sanctioned amount."
+ },
+ {
+  "file": "big032.jpg",
+  "carat": 14,
+  "grossMg": 41600,
+  "stonesMg": null,
+  "netMg": 39500,
+  "loanRupees": 231000,
+  "photo": null,
+  "note": "layout C, tilt -2, blur 0, shadow False, stones missing. Trap: The deduction column is left off the table, so the reader must not borrow a neighbouring column's value."
+ },
+ {
+  "file": "big033.jpg",
+  "carat": 20,
+  "grossMg": 54540,
+  "stonesMg": 1560,
+  "netMg": 52980,
+  "loanRupees": 673000,
+  "photo": true,
+  "note": "layout D, tilt 3, blur 0, shadow False. Trap: The bilingual box labels wrap across lines, and the market value box looks just like the loan amount box."
+ },
+ {
+  "file": "big034.jpg",
+  "carat": 14,
+  "grossMg": 15516,
+  "stonesMg": 0,
+  "netMg": 15516,
+  "loanRupees": 516500,
+  "photo": true,
+  "note": "layout E, tilt -1, blur 0, shadow False, stones written as Nil. Trap: In two columns side by side, a line from the left column can run into the right one, and the stones value is the word Nil instead of a number."
+ },
+ {
+  "file": "big035.jpg",
+  "carat": null,
+  "grossMg": 57820,
+  "stonesMg": 2540,
+  "netMg": 55280,
+  "loanRupees": 422500,
+  "photo": true,
+  "note": "layout A, tilt -5, blur 0, shadow False, carat missing. Trap: The purity line is absent, and the small processing fee is printed in the same money style as the disbursed amount."
+ },
+ {
+  "file": "big036.jpg",
+  "carat": 20,
+  "grossMg": 47119,
+  "stonesMg": 3424,
+  "netMg": 43695,
+  "loanRupees": 130500,
+  "photo": true,
+  "note": "layout B, tilt -5, blur 0, shadow False. Trap: Regional labels such as 'Touch' and 'Nett' must be matched to purity and net weight."
+ },
+ {
+  "file": "big037.jpg",
+  "carat": 20,
+  "grossMg": 62800,
+  "stonesMg": 3100,
+  "netMg": 59700,
+  "loanRupees": 658000,
+  "photo": false,
+  "note": "layout C, tilt -6, blur 0, shadow False. Trap: The eligible amount sits near the sanctioned limit line and uses the same rupee format."
+ },
+ {
+  "file": "big038.jpg",
+  "carat": 22,
+  "grossMg": 32840,
+  "stonesMg": 3330,
+  "netMg": 29510,
+  "loanRupees": 348000,
+  "photo": true,
+  "note": "layout A, tilt 2, blur 0, shadow False. Trap: The Market Value line uses the same Rs. format as the loan amount and sits just above it."
+ },
+ {
+  "file": "big039.jpg",
+  "carat": 24,
+  "grossMg": 67296,
+  "stonesMg": 1389,
+  "netMg": 65907,
+  "loanRupees": 22000,
+  "photo": true,
+  "note": "layout B, tilt 2, blur 0, shadow False. Trap: Fineness is a bare three-digit number like 916 that can be mistaken for a weight."
+ },
+ {
+  "file": "big040.jpg",
+  "carat": 22,
+  "grossMg": 5100,
+  "stonesMg": 300,
+  "netMg": 4800,
+  "loanRupees": 169500,
+  "photo": true,
+  "note": "layout C, tilt -3, blur 1.4, shadow True. Trap: Bilingual header cells wrap onto two lines, so the table columns are hard to align."
+ },
+ {
+  "file": "big041.jpg",
+  "carat": null,
+  "grossMg": 6310,
+  "stonesMg": 710,
+  "netMg": 5600,
+  "loanRupees": 439500,
+  "photo": true,
+  "note": "layout D, tilt 3, blur 1.4, shadow False, carat missing. Trap: There is no purity box at all, and the reader must not guess one from the other figures."
+ },
+ {
+  "file": "big042.jpg",
+  "carat": 22,
+  "grossMg": 66874,
+  "stonesMg": 1047,
+  "netMg": 65827,
+  "loanRupees": 510000,
+  "photo": true,
+  "note": "layout E, tilt 0, blur 0, shadow False. Trap: Eligible Amount appears in the opposite column in the same INR format, level with the sanctioned figure."
+ },
+ {
+  "file": "big043.jpg",
+  "carat": 18,
+  "grossMg": 41600,
+  "stonesMg": 0,
+  "netMg": 41600,
+  "loanRupees": 290000,
+  "photo": null,
+  "note": "layout A, tilt 4, blur 1.4, shadow False, stones written as Nil. Trap: The labels are terse shop shorthand, stones are written as Nil, and the rate per gram looks like a plain-number amount."
+ },
+ {
+  "file": "big044.jpg",
+  "carat": 22,
+  "grossMg": 11430,
+  "stonesMg": 2620,
+  "netMg": 8810,
+  "loanRupees": null,
+  "photo": null,
+  "note": "layout C, tilt -5, blur 0, shadow True, loan missing. Trap: The advance figure is absent, so Share Capital is the only rupee amount on the paper."
+ },
+ {
+  "file": "big045.jpg",
+  "carat": 24,
+  "grossMg": 47250,
+  "stonesMg": 2680,
+  "netMg": 44570,
+  "loanRupees": 402000,
+  "photo": true,
+  "note": "layout D, tilt -4, blur 0, shadow False"
+ },
+ {
+  "file": "big046.jpg",
+  "carat": 24,
+  "grossMg": 74550,
+  "stonesMg": 1400,
+  "netMg": 73150,
+  "loanRupees": 510000,
+  "photo": true,
+  "note": "layout A, tilt 1, blur 1.0, shadow False. Trap: The market value is written in the same rupee format as the sanctioned amount and is a larger figure."
+ },
+ {
+  "file": "big047.jpg",
+  "carat": 18,
+  "grossMg": 71200,
+  "stonesMg": 3800,
+  "netMg": 67400,
+  "loanRupees": 72500,
+  "photo": true,
+  "note": "layout B, tilt 0, blur 0, shadow True. Trap: Devanagari text follows two of the labels, and the weights have only one decimal place."
+ },
+ {
+  "file": "big048.jpg",
+  "carat": 22,
+  "grossMg": 24171,
+  "stonesMg": 1697,
+  "netMg": 22474,
+  "loanRupees": 666500,
+  "photo": false,
+  "note": "layout C, tilt -2, blur 1.0, shadow False. Trap: Purity is a bare three-digit number in a table cell, and the rate per gram looks like a money amount."
+ },
+ {
+  "file": "big049.jpg",
+  "carat": 22,
+  "grossMg": 65200,
+  "stonesMg": 0,
+  "netMg": 65200,
+  "loanRupees": 426500,
+  "photo": true,
+  "note": "layout D, tilt -7, blur 0, shadow True, stones written as NIL. Trap: The stones box shows the word NIL instead of a number."
+ },
+ {
+  "file": "big050.jpg",
+  "carat": 24,
+  "grossMg": 6300,
+  "stonesMg": 430,
+  "netMg": null,
+  "loanRupees": 525000,
+  "photo": true,
+  "note": "layout E, tilt -4, blur 0, shadow True, net missing. Trap: Net weight is absent, purity is a percentage beside an interest-rate percentage, and the interest paid is another rupee figure."
+ },
+ {
+  "file": "big051.jpg",
+  "carat": 20,
+  "grossMg": 24776,
+  "stonesMg": 2196,
+  "netMg": 22580,
+  "loanRupees": null,
+  "photo": false,
+  "note": "layout B, tilt 7, blur 0, shadow False, loan missing. Trap: There is no loan amount on the slip, and the weight labels use uncommon wording."
+ },
+ {
+  "file": "big052.jpg",
+  "carat": 24,
+  "grossMg": 10450,
+  "stonesMg": 1830,
+  "netMg": 8620,
+  "loanRupees": 647000,
+  "photo": true,
+  "note": "layout D, tilt 7, blur 0, shadow False. Trap: The reserve price box is the same size as the principal box and carries a bigger rupee figure."
+ },
+ {
+  "file": "big053.jpg",
+  "carat": 22,
+  "grossMg": 15860,
+  "stonesMg": 3330,
+  "netMg": 12530,
+  "loanRupees": 659000,
+  "photo": true,
+  "note": "layout C, tilt 0, blur 0, shadow False. Trap: Purity is labelled with the trade word 'Touch', and the amount line below the table has no Indian commas."
+ },
+ {
+  "file": "big054.jpg",
+  "carat": 22,
+  "grossMg": 15300,
+  "stonesMg": 570,
+  "netMg": 14730,
+  "loanRupees": 157000,
+  "photo": null,
+  "note": "layout A, tilt 5, blur 0, shadow True. Trap: A Market Value line in the same rupee style as the loan amount sits right below it."
+ },
+ {
+  "file": "big055.jpg",
+  "carat": 22,
+  "grossMg": 49343,
+  "stonesMg": 2238,
+  "netMg": 47105,
+  "loanRupees": 548000,
+  "photo": null,
+  "note": "layout B, tilt 7, blur 1.0, shadow False. Trap: Purity is printed as a bare fineness number (e.g. 916) with no K or % to mark it."
+ },
+ {
+  "file": "big056.jpg",
+  "carat": 24,
+  "grossMg": 56870,
+  "stonesMg": 2960,
+  "netMg": 53910,
+  "loanRupees": 477500,
+  "photo": false,
+  "note": "layout C, tilt -7, blur 0, shadow True. Trap: A per-gram rate is printed beside the table and the principal has no Indian commas."
+ },
+ {
+  "file": "big057.jpg",
+  "carat": 22,
+  "grossMg": 30100,
+  "stonesMg": 300,
+  "netMg": 29800,
+  "loanRupees": 57000,
+  "photo": true,
+  "note": "layout D, tilt -5, blur 1.4, shadow False. Trap: Mixed English and Devanagari labels in boxes, with a small processing fee shown in rupees."
+ },
+ {
+  "file": "big058.jpg",
+  "carat": 20,
+  "grossMg": 62730,
+  "stonesMg": 0,
+  "netMg": 62730,
+  "loanRupees": 489500,
+  "photo": true,
+  "note": "layout E, tilt 0, blur 0, shadow True, stones written as NIL. Trap: Two columns put Eligible Amount level with the real loan amount, and stones read NIL."
+ },
+ {
+  "file": "big059.jpg",
+  "carat": null,
+  "grossMg": 15600,
+  "stonesMg": 3900,
+  "netMg": 11700,
+  "loanRupees": 497500,
+  "photo": null,
+  "note": "layout B, tilt 0, blur 1.0, shadow False, carat missing. Trap: Purity is left off entirely, and labels are cramped abbreviations from a small pawn shop."
+ },
+ {
+  "file": "big060.jpg",
+  "carat": 24,
+  "grossMg": 72334,
+  "stonesMg": null,
+  "netMg": 71047,
+  "loanRupees": 283500,
+  "photo": false,
+  "note": "layout A, tilt -6, blur 1.0, shadow False, stones missing. Trap: The deduction line is missing, so net must not be mistaken for gross or vice versa."
+ },
+ {
+  "file": "big061.jpg",
+  "carat": 22,
+  "grossMg": 17930,
+  "stonesMg": 2360,
+  "netMg": 15570,
+  "loanRupees": 425000,
+  "photo": true,
+  "note": "layout D, tilt -4, blur 0, shadow True"
+ },
+ {
+  "file": "big062.jpg",
+  "carat": 20,
+  "grossMg": 10920,
+  "stonesMg": 1320,
+  "netMg": 9600,
+  "loanRupees": 181500,
+  "photo": true,
+  "note": "layout B, tilt 0, blur 1.4, shadow False. Trap: The Hindi part of the label follows the English part on the same line, so the reader has to skip past it before it reaches the value."
+ },
+ {
+  "file": "big063.jpg",
+  "carat": 22,
+  "grossMg": 67105,
+  "stonesMg": 194,
+  "netMg": 66911,
+  "loanRupees": 308000,
+  "photo": true,
+  "note": "layout A, tilt 7, blur 0.6, shadow True. Trap: The Eligible Amount uses the same rupee format as the sanctioned amount, and the fineness is printed as a bare number."
+ },
+ {
+  "file": "big064.jpg",
+  "carat": 22,
+  "grossMg": 71190,
+  "stonesMg": 290,
+  "netMg": 70900,
+  "loanRupees": 564500,
+  "photo": true,
+  "note": "layout C, tilt -7, blur 0, shadow True. Trap: The per-gram rate is a plain INR number printed close to the principal line, and the weights sit in table cells."
+ },
+ {
+  "file": "big065.jpg",
+  "carat": 22,
+  "grossMg": 73100,
+  "stonesMg": 1300,
+  "netMg": 71800,
+  "loanRupees": 185500,
+  "photo": true,
+  "note": "layout D, tilt -3, blur 0.6, shadow False. Trap: Purity holds two numbers, with the fineness in brackets, and the form boxes place small labels above large values."
+ },
+ {
+  "file": "big066.jpg",
+  "carat": 14,
+  "grossMg": 5550,
+  "stonesMg": 900,
+  "netMg": 4650,
+  "loanRupees": 86000,
+  "photo": true,
+  "note": "layout E, tilt -5, blur 1.4, shadow False. Trap: The labels are heavily abbreviated, and the Market Value in the second column is easy to mistake for the advance."
+ },
+ {
+  "file": "big067.jpg",
+  "carat": 22,
+  "grossMg": 49060,
+  "stonesMg": 0,
+  "netMg": 49060,
+  "loanRupees": 128000,
+  "photo": true,
+  "note": "layout A, tilt -6, blur 0, shadow False, stones written as Nil. Trap: Stones are written as the word Nil instead of a number, and purity is shown as a percentage."
+ },
+ {
+  "file": "big068.jpg",
+  "carat": null,
+  "grossMg": 19149,
+  "stonesMg": 1547,
+  "netMg": 17602,
+  "loanRupees": 260500,
+  "photo": true,
+  "note": "layout B, tilt 7, blur 0, shadow False, carat missing. Trap: Purity is missing and the one-word labels are terse, so the reader must not invent a carat value."
+ },
+ {
+  "file": "big069.jpg",
+  "carat": 18,
+  "grossMg": 58430,
+  "stonesMg": null,
+  "netMg": 56000,
+  "loanRupees": 172500,
+  "photo": null,
+  "note": "layout D, tilt -5, blur 0, shadow True, stones missing. Trap: The stones box is absent even though gross and net weights differ, and the processing fee shares the INR format with the facility amount."
+ },
+ {
+  "file": "big070.jpg",
+  "carat": 22,
+  "grossMg": 24640,
+  "stonesMg": 120,
+  "netMg": 24520,
+  "loanRupees": 464500,
+  "photo": null,
+  "note": "layout A, tilt 0, blur 0, shadow False. Trap: Market Value sits directly above Amount Advanced and uses the same rupee formatting."
+ },
+ {
+  "file": "big071.jpg",
+  "carat": 22,
+  "grossMg": 62196,
+  "stonesMg": 2983,
+  "netMg": 59213,
+  "loanRupees": 314500,
+  "photo": true,
+  "note": "layout B, tilt 2, blur 0, shadow False. Trap: Hindi text after the slash in two labels can break simple label matching."
+ },
+ {
+  "file": "big072.jpg",
+  "carat": 22,
+  "grossMg": 28120,
+  "stonesMg": 3660,
+  "netMg": null,
+  "loanRupees": 423000,
+  "photo": true,
+  "note": "layout C, tilt 2, blur 0, shadow False, net missing. Trap: The table has no net column, so the reader must not compute one or pick up the rate per gram instead."
+ },
+ {
+  "file": "big073.jpg",
+  "carat": 22,
+  "grossMg": 60200,
+  "stonesMg": 0,
+  "netMg": 60200,
+  "loanRupees": 320000,
+  "photo": null,
+  "note": "layout D, tilt -4, blur 0.6, shadow True, stones written as Nil. Trap: The stones box says Nil instead of a number, and gross equals net."
+ },
+ {
+  "file": "big074.jpg",
+  "carat": 22,
+  "grossMg": 29610,
+  "stonesMg": 1232,
+  "netMg": 28378,
+  "loanRupees": 183500,
+  "photo": false,
+  "note": "layout E, tilt 3, blur 0.6, shadow False. Trap: Eligible Amount in the left column lines up horizontally with Loan Amt. in the right column."
+ },
+ {
+  "file": "big075.jpg",
+  "carat": 22,
+  "grossMg": 6960,
+  "stonesMg": 2060,
+  "netMg": 4900,
+  "loanRupees": 620500,
+  "photo": null,
+  "note": "layout C, tilt 4, blur 0, shadow False"
+ },
+ {
+  "file": "big076.jpg",
+  "carat": null,
+  "grossMg": 32730,
+  "stonesMg": 3860,
+  "netMg": 28870,
+  "loanRupees": 408500,
+  "photo": null,
+  "note": "layout B, tilt -1, blur 1.0, shadow False, carat missing. Trap: Purity is absent, and the processing fee is the only other rupee figure that could be mistaken for the disbursed amount."
+ },
+ {
+  "file": "big077.jpg",
+  "carat": 18,
+  "grossMg": 26000,
+  "stonesMg": 1300,
+  "netMg": 24700,
+  "loanRupees": 512000,
+  "photo": null,
+  "note": "layout D, tilt -4, blur 1.0, shadow False. Trap: The tiny 'Kt.' label above its box is easily lost or misread by OCR."
+ },
+ {
+  "file": "big078.jpg",
+  "carat": 14,
+  "grossMg": 21800,
+  "stonesMg": 2050,
+  "netMg": 19750,
+  "loanRupees": 136000,
+  "photo": false,
+  "note": "layout A, tilt 7, blur 0, shadow True. Trap: The market value is a larger rupee figure printed on the same right-aligned column as the loan amount."
+ },
+ {
+  "file": "big079.jpg",
+  "carat": 22,
+  "grossMg": 68200,
+  "stonesMg": 2800,
+  "netMg": 65400,
+  "loanRupees": 111500,
+  "photo": true,
+  "note": "layout B, tilt -4, blur 0, shadow True"
+ },
+ {
+  "file": "big080.jpg",
+  "carat": 22,
+  "grossMg": 59520,
+  "stonesMg": 3088,
+  "netMg": 56432,
+  "loanRupees": 144000,
+  "photo": true,
+  "note": "layout C, tilt 0, blur 0.6, shadow True. Trap: Bilingual header cells wrap onto two lines, and the per-gram rate looks like a small loan amount."
+ },
+ {
+  "file": "big081.jpg",
+  "carat": 22,
+  "grossMg": 16916,
+  "stonesMg": 0,
+  "netMg": 16916,
+  "loanRupees": 58000,
+  "photo": false,
+  "note": "layout D, tilt 1, blur 1.4, shadow False, stones written as NIL. Trap: The stones box says NIL instead of a number, so it can be mistaken for a missing field."
+ },
+ {
+  "file": "big082.jpg",
+  "carat": 20,
+  "grossMg": 17830,
+  "stonesMg": null,
+  "netMg": 17760,
+  "loanRupees": 155000,
+  "photo": null,
+  "note": "layout E, tilt 4, blur 0, shadow True, stones missing. Trap: There is no deduction line at all, and the reader must not invent one from gross minus net."
+ },
+ {
+  "file": "big083.jpg",
+  "carat": 22,
+  "grossMg": 10780,
+  "stonesMg": 2970,
+  "netMg": 7810,
+  "loanRupees": 642500,
+  "photo": true,
+  "note": "layout A, tilt -3, blur 0.6, shadow True. Trap: The eligible amount sits just above the sanctioned limit and is a close, plausible figure."
+ },
+ {
+  "file": "big084.jpg",
+  "carat": null,
+  "grossMg": 46300,
+  "stonesMg": 1800,
+  "netMg": 44500,
+  "loanRupees": 222500,
+  "photo": null,
+  "note": "layout B, tilt 7, blur 0, shadow True, carat missing. Trap: Purity is absent, and the weight labels use before/after wording instead of gross/net."
+ },
+ {
+  "file": "big085.jpg",
+  "carat": 22,
+  "grossMg": 79450,
+  "stonesMg": 3280,
+  "netMg": 76170,
+  "loanRupees": 135500,
+  "photo": true,
+  "note": "layout C, tilt -1, blur 1.0, shadow False. Trap: A market value line in the same ₹ format is printed near the loan line below the table."
+ },
+ {
+  "file": "big086.jpg",
+  "carat": 24,
+  "grossMg": 59690,
+  "stonesMg": 2330,
+  "netMg": 57360,
+  "loanRupees": 608000,
+  "photo": true,
+  "note": "layout A, tilt -7, blur 0.6, shadow False. Trap: A per-gram rate in rupees sits on its own right-aligned line, looking just like the sanctioned amount."
+ },
+ {
+  "file": "big087.jpg",
+  "carat": 22,
+  "grossMg": 6300,
+  "stonesMg": 1100,
+  "netMg": 5200,
+  "loanRupees": 563000,
+  "photo": null,
+  "note": "layout B, tilt -4, blur 0, shadow True"
+ },
+ {
+  "file": "big088.jpg",
+  "carat": 18,
+  "grossMg": 10517,
+  "stonesMg": 2904,
+  "netMg": 7613,
+  "loanRupees": 385500,
+  "photo": null,
+  "note": "layout C, tilt -5, blur 0, shadow True. Trap: An eligible amount in the same plain INR format appears just above the principal line under the table."
+ },
+ {
+  "file": "big089.jpg",
+  "carat": 14,
+  "grossMg": 60910,
+  "stonesMg": 0,
+  "netMg": 60910,
+  "loanRupees": 78000,
+  "photo": true,
+  "note": "layout D, tilt 0, blur 0, shadow False, stones written as NIL. Trap: The stones box holds the word NIL instead of a number, so gross and net are equal."
+ },
+ {
+  "file": "big090.jpg",
+  "carat": null,
+  "grossMg": 52628,
+  "stonesMg": 2282,
+  "netMg": 50346,
+  "loanRupees": 461500,
+  "photo": true,
+  "note": "layout B, tilt -1, blur 1.0, shadow False, carat missing. Trap: Purity is not printed at all, and a larger market value in rupees could be mistaken for the amount given."
+ },
+ {
+  "file": "big091.jpg",
+  "carat": 22,
+  "grossMg": 37790,
+  "stonesMg": null,
+  "netMg": 35330,
+  "loanRupees": 461500,
+  "photo": true,
+  "note": "layout E, tilt -4, blur 0.6, shadow True, stones missing. Trap: With two columns side by side, the processing fee in the right column lines up next to the disbursed amount, and the stone line is missing."
+ },
+ {
+  "file": "big092.jpg",
+  "carat": 18,
+  "grossMg": 36900,
+  "stonesMg": 1200,
+  "netMg": 35700,
+  "loanRupees": 312000,
+  "photo": true,
+  "note": "layout A, tilt -2, blur 0, shadow False. Trap: The amount is labelled as a recommended advance rather than with any usual loan wording."
+ },
+ {
+  "file": "big093.jpg",
+  "carat": 22,
+  "grossMg": 32685,
+  "stonesMg": 798,
+  "netMg": 31887,
+  "loanRupees": 358000,
+  "photo": true,
+  "note": "layout D, tilt -4, blur 1.4, shadow False"
+ },
+ {
+  "file": "big094.jpg",
+  "carat": 18,
+  "grossMg": 16260,
+  "stonesMg": 1010,
+  "netMg": 15250,
+  "loanRupees": 575500,
+  "photo": true,
+  "note": "layout B, tilt -4, blur 0, shadow False. Trap: The rate per gram is written in rupees with Indian commas and sits just above the amount advanced."
+ },
+ {
+  "file": "big095.jpg",
+  "carat": 14,
+  "grossMg": 69500,
+  "stonesMg": 1000,
+  "netMg": 68500,
+  "loanRupees": 648000,
+  "photo": true,
+  "note": "layout D, tilt -3, blur 1.4, shadow False. Trap: Bilingual labels in boxes put Hindi text between the English label and the value."
+ },
+ {
+  "file": "big096.jpg",
+  "carat": 18,
+  "grossMg": 39159,
+  "stonesMg": 1862,
+  "netMg": 37297,
+  "loanRupees": 412000,
+  "photo": true,
+  "note": "layout C, tilt 6, blur 1.4, shadow False. Trap: Fineness shown as a bare 916 in a table cell can be mistaken for a weight, and market value is larger than the sanctioned amount."
+ },
+ {
+  "file": "big097.jpg",
+  "carat": 20,
+  "grossMg": 28460,
+  "stonesMg": 0,
+  "netMg": 28460,
+  "loanRupees": 144000,
+  "photo": true,
+  "note": "layout A, tilt -7, blur 1.0, shadow True, stones written as NIL. Trap: Stones are written as NIL instead of a number, so the reader must output zero."
+ },
+ {
+  "file": "big098.jpg",
+  "carat": 14,
+  "grossMg": 45732,
+  "stonesMg": 386,
+  "netMg": 45346,
+  "loanRupees": 269000,
+  "photo": null,
+  "note": "layout E, tilt -2, blur 0, shadow False. Trap: In two side-by-side columns the eligible amount can be read as the sanctioned amount, and purity is given as a percent."
+ },
+ {
+  "file": "big099.jpg",
+  "carat": 22,
+  "grossMg": 47900,
+  "stonesMg": 500,
+  "netMg": 47400,
+  "loanRupees": null,
+  "photo": true,
+  "note": "layout B, tilt 3, blur 1.4, shadow False, loan missing. Trap: The amount is torn off with the counterfoil, so the reader must report the loan as absent."
+ },
+ {
+  "file": "big100.jpg",
+  "carat": 22,
+  "grossMg": 59880,
+  "stonesMg": 280,
+  "netMg": null,
+  "loanRupees": 668000,
+  "photo": null,
+  "note": "layout D, tilt -6, blur 0.6, shadow False, net missing. Trap: There is no net weight box, so the reader must not invent one from the other boxes. Purity is also a bare number."
+ },
+ {
+  "file": "big101.jpg",
+  "carat": 20,
+  "grossMg": 19445,
+  "stonesMg": 997,
+  "netMg": 18448,
+  "loanRupees": 442500,
+  "photo": true,
+  "note": "layout C, tilt 3, blur 0.6, shadow True. Trap: Short, unusual labels such as Std. and Final Wt do not look like the usual purity and net weight words."
+ },
+ {
+  "file": "big102.jpg",
+  "carat": 20,
+  "grossMg": 18140,
+  "stonesMg": 2030,
+  "netMg": 16110,
+  "loanRupees": 668000,
+  "photo": true,
+  "note": "layout B, tilt 1, blur 0.6, shadow False. Trap: The Rate per gram line is formatted exactly like the principal and appears just above it."
+ },
+ {
+  "file": "big103.jpg",
+  "carat": null,
+  "grossMg": 52236,
+  "stonesMg": 3582,
+  "netMg": 48654,
+  "loanRupees": 230000,
+  "photo": null,
+  "note": "layout C, tilt 4, blur 0, shadow True, carat missing. Trap: The purity column is absent, so the table has one column fewer than the reader may expect."
+ },
+ {
+  "file": "big104.jpg",
+  "carat": 24,
+  "grossMg": 19930,
+  "stonesMg": 3800,
+  "netMg": 16130,
+  "loanRupees": 284000,
+  "photo": true,
+  "note": "layout A, tilt 0, blur 0.6, shadow False. Trap: Mixed Devanagari and English labels, plus a Market Value figure larger than the real amount."
+ },
+ {
+  "file": "big105.jpg",
+  "carat": 24,
+  "grossMg": 77700,
+  "stonesMg": 2000,
+  "netMg": 75700,
+  "loanRupees": 103500,
+  "photo": true,
+  "note": "layout D, tilt 7, blur 0.6, shadow False. Trap: Purity is printed as a percentage that can be misread as a weight inside the box layout."
+ },
+ {
+  "file": "big106.jpg",
+  "carat": 22,
+  "grossMg": 11490,
+  "stonesMg": 630,
+  "netMg": 10860,
+  "loanRupees": 296500,
+  "photo": true,
+  "note": "layout E, tilt 5, blur 0, shadow False. Trap: Eligible Amount sits in the opposite column at the same height as the real amount and uses the same INR format."
+ },
+ {
+  "file": "big107.jpg",
+  "carat": 20,
+  "grossMg": 39415,
+  "stonesMg": 0,
+  "netMg": 39415,
+  "loanRupees": 23500,
+  "photo": true,
+  "note": "layout B, tilt -5, blur 1.0, shadow True, stones written as NIL. Trap: Stones are written as the word NIL rather than a number."
+ },
+ {
+  "file": "big108.jpg",
+  "carat": 14,
+  "grossMg": 18690,
+  "stonesMg": 2020,
+  "netMg": null,
+  "loanRupees": 105000,
+  "photo": null,
+  "note": "layout A, tilt -5, blur 1.4, shadow True, net missing. Trap: The net figure is missing, and Rate per gram uses the same rupee style as the sanctioned sum."
+ },
+ {
+  "file": "big109.jpg",
+  "carat": 24,
+  "grossMg": 5440,
+  "stonesMg": 1530,
+  "netMg": 3910,
+  "loanRupees": 120500,
+  "photo": false,
+  "note": "layout E, tilt -4, blur 0, shadow True. Trap: Heavily abbreviated labels (G.Wt, S.Wt, N.Wt) in a cramped two-column thermal print."
+ },
+ {
+  "file": "big110.jpg",
+  "carat": 18,
+  "grossMg": 6960,
+  "stonesMg": 810,
+  "netMg": 6150,
+  "loanRupees": 547500,
+  "photo": null,
+  "note": "layout A, tilt -1, blur 0, shadow True. Trap: Market Value uses the same Rs. format as the sanctioned amount and appears just above it on the right."
+ },
+ {
+  "file": "big111.jpg",
+  "carat": 14,
+  "grossMg": 28348,
+  "stonesMg": 0,
+  "netMg": 28348,
+  "loanRupees": 39000,
+  "photo": true,
+  "note": "layout B, tilt -3, blur 0, shadow True, stones written as Nil. Trap: Purity is labelled with the pawnbroker term 'Touch' and given as a percent, and the stone deduction is the word 'Nil'."
+ },
+ {
+  "file": "big112.jpg",
+  "carat": 14,
+  "grossMg": 48100,
+  "stonesMg": 3300,
+  "netMg": 44800,
+  "loanRupees": 110500,
+  "photo": true,
+  "note": "layout C, tilt 7, blur 0, shadow False. Trap: Rate per gram is a plain INR number like the loan line, and weights with one decimal sit in a table row."
+ },
+ {
+  "file": "big113.jpg",
+  "carat": null,
+  "grossMg": 45870,
+  "stonesMg": 3620,
+  "netMg": 42250,
+  "loanRupees": 105500,
+  "photo": true,
+  "note": "layout D, tilt 5, blur 0, shadow False, carat missing. Trap: There is no purity box, and an Eligible Amount box in the same ₹ format sits beside the real advance."
+ },
+ {
+  "file": "big114.jpg",
+  "carat": 18,
+  "grossMg": 70629,
+  "stonesMg": 278,
+  "netMg": 70351,
+  "loanRupees": 204500,
+  "photo": false,
+  "note": "layout E, tilt -1, blur 1.0, shadow True. Trap: Two side-by-side columns mean a line-by-line reader can pair a left label with a right-column value."
+ },
+ {
+  "file": "big115.jpg",
+  "carat": 24,
+  "grossMg": 51830,
+  "stonesMg": 3060,
+  "netMg": 48770,
+  "loanRupees": 623000,
+  "photo": true,
+  "note": "layout B, tilt 1, blur 0, shadow False. Trap: Bilingual English-Hindi labels may break OCR line matching, and a small processing fee uses the same Rs. format."
+ },
+ {
+  "file": "big116.jpg",
+  "carat": 22,
+  "grossMg": 22820,
+  "stonesMg": null,
+  "netMg": 21120,
+  "loanRupees": 108500,
+  "photo": false,
+  "note": "layout C, tilt 0, blur 1.0, shadow True, stones missing. Trap: The table has no stones column, and the purity cell holds two numbers (karat and fineness)."
+ },
+ {
+  "file": "big117.jpg",
+  "carat": 20,
+  "grossMg": 16100,
+  "stonesMg": 3100,
+  "netMg": 13000,
+  "loanRupees": 174500,
+  "photo": false,
+  "note": "layout A, tilt 6, blur 1.4, shadow False. Trap: Very short abbreviated labels (G.Wt, S.Wt, N.Wt) differ by a single letter and are easy for OCR to confuse."
+ },
+ {
+  "file": "big118.jpg",
+  "carat": 22,
+  "grossMg": 63860,
+  "stonesMg": 3680,
+  "netMg": 60180,
+  "loanRupees": 147000,
+  "photo": true,
+  "note": "layout A, tilt -4, blur 1.0, shadow False. Trap: The rate per gram uses the same 'Rs. .../-' style as the advance and sits on the line right below it."
+ },
+ {
+  "file": "big119.jpg",
+  "carat": 14,
+  "grossMg": 43100,
+  "stonesMg": 500,
+  "netMg": 42600,
+  "loanRupees": 672500,
+  "photo": true,
+  "note": "layout B, tilt 7, blur 0.6, shadow False. Trap: Two labels mix English and Devanagari on one line, which can break the label match."
+ },
+ {
+  "file": "big120.jpg",
+  "carat": 18,
+  "grossMg": 22770,
+  "stonesMg": 1406,
+  "netMg": 21364,
+  "loanRupees": 192000,
+  "photo": null,
+  "note": "layout C, tilt 0, blur 1.4, shadow False. Trap: The market value is printed under the table in the same ₹ format as the sanctioned amount and is larger."
+ },
+ {
+  "file": "big121.jpg",
+  "carat": null,
+  "grossMg": 60930,
+  "stonesMg": 180,
+  "netMg": 60750,
+  "loanRupees": 668000,
+  "photo": null,
+  "note": "layout D, tilt -6, blur 0, shadow True, carat missing. Trap: There is no purity box, so the reader must report it as missing and not take the item count as purity."
+ },
+ {
+  "file": "big122.jpg",
+  "carat": 14,
+  "grossMg": 41350,
+  "stonesMg": 0,
+  "netMg": 41350,
+  "loanRupees": 52500,
+  "photo": true,
+  "note": "layout E, tilt 2, blur 1.4, shadow False, stones written as NIL. Trap: Stones are written as NIL, and the eligible amount appears in the opposite column in the same plain INR format as the principal."
+ },
+ {
+  "file": "big123.jpg",
+  "carat": 20,
+  "grossMg": 22140,
+  "stonesMg": 660,
+  "netMg": 21480,
+  "loanRupees": 512000,
+  "photo": true,
+  "note": "layout A, tilt 4, blur 0, shadow False. Trap: Purity is written as a percentage like 91.6%, which looks like a decimal weight, and the weight labels avoid the usual words."
+ },
+ {
+  "file": "big124.jpg",
+  "carat": 18,
+  "grossMg": 77600,
+  "stonesMg": 3300,
+  "netMg": 74300,
+  "loanRupees": null,
+  "photo": false,
+  "note": "layout B, tilt -2, blur 1.4, shadow True, loan missing. Trap: The labels are single bare words, and there is no loan line at all."
+ },
+ {
+  "file": "big125.jpg",
+  "carat": 14,
+  "grossMg": 76899,
+  "stonesMg": 2686,
+  "netMg": 74213,
+  "loanRupees": 426000,
+  "photo": null,
+  "note": "layout D, tilt -6, blur 0, shadow False. Trap: The earlier outstanding box has the same ₹ .../- format as the top-up amount, and the gross label itself mentions stones."
+ },
+ {
+  "file": "big126.jpg",
+  "carat": 22,
+  "grossMg": 7281,
+  "stonesMg": 594,
+  "netMg": 6687,
+  "loanRupees": 191000,
+  "photo": true,
+  "note": "layout A, tilt 1, blur 0, shadow False. Trap: Purity is labelled with the pawnbroker's term 'Touch' and net weight as 'Clear Wt', so neither looks like a standard label."
+ },
+ {
+  "file": "big127.jpg",
+  "carat": 24,
+  "grossMg": 45790,
+  "stonesMg": 1100,
+  "netMg": 44690,
+  "loanRupees": 305500,
+  "photo": true,
+  "note": "layout B, tilt 5, blur 0, shadow True. Trap: Hindi text is mixed into the weight labels, and a Market Value in rupees is formatted exactly like the loan amount."
+ },
+ {
+  "file": "big128.jpg",
+  "carat": 18,
+  "grossMg": 21900,
+  "stonesMg": 0,
+  "netMg": 21900,
+  "loanRupees": 231000,
+  "photo": null,
+  "note": "layout C, tilt 5, blur 0.6, shadow False, stones written as Nil. Trap: The Deduction column says 'Nil' instead of a number, and fineness appears as a bare three-digit number with no K."
+ },
+ {
+  "file": "big129.jpg",
+  "carat": 22,
+  "grossMg": 7770,
+  "stonesMg": null,
+  "netMg": 6270,
+  "loanRupees": 22000,
+  "photo": true,
+  "note": "layout D, tilt 3, blur 0, shadow True, stones missing. Trap: There is no stone box at all, and an Eligible Amount box sits beside the Principal box in the same money format."
+ },
+ {
+  "file": "big130.jpg",
+  "carat": 22,
+  "grossMg": 39251,
+  "stonesMg": 3420,
+  "netMg": 35831,
+  "loanRupees": 82000,
+  "photo": true,
+  "note": "layout E, tilt 4, blur 0, shadow False. Trap: Two side-by-side columns can be read across the line, and Rate per gram looks like a rupee amount."
+ },
+ {
+  "file": "big131.jpg",
+  "carat": 14,
+  "grossMg": 32200,
+  "stonesMg": 3100,
+  "netMg": null,
+  "loanRupees": 100000,
+  "photo": true,
+  "note": "layout B, tilt -1, blur 1.0, shadow False, net missing. Trap: Colloquial Hinglish labels are used throughout, purity is a percentage, and no net weight is written at all."
+ },
+ {
+  "file": "big132.jpg",
+  "carat": 22,
+  "grossMg": 37830,
+  "stonesMg": 260,
+  "netMg": 37570,
+  "loanRupees": 355500,
+  "photo": false,
+  "note": "layout A, tilt 1, blur 0.6, shadow False. Trap: The processing fee uses the same ₹…/- style as the disbursed amount."
+ },
+ {
+  "file": "big133.jpg",
+  "carat": 14,
+  "grossMg": 55100,
+  "stonesMg": 3890,
+  "netMg": 51210,
+  "loanRupees": 624500,
+  "photo": true,
+  "note": "layout C, tilt 7, blur 0, shadow True. Trap: Purity is headed only by the abbreviation 'Std.' and is written with a slash between karat and fineness."
+ },
+ {
+  "file": "big134.jpg",
+  "carat": 20,
+  "grossMg": 38170,
+  "stonesMg": 2780,
+  "netMg": 35390,
+  "loanRupees": 260000,
+  "photo": true,
+  "note": "layout A, tilt 4, blur 0.6, shadow False. Trap: Purity is labelled 'Touch' and written as a percentage rather than a carat value."
+ },
+ {
+  "file": "big135.jpg",
+  "carat": 22,
+  "grossMg": 72681,
+  "stonesMg": 718,
+  "netMg": 71963,
+  "loanRupees": 55500,
+  "photo": true,
+  "note": "layout B, tilt -4, blur 0, shadow False. Trap: The Market Value line is a larger rupee amount that sits close to the real loan amount."
+ },
+ {
+  "file": "big136.jpg",
+  "carat": 14,
+  "grossMg": 4600,
+  "stonesMg": 0,
+  "netMg": 4600,
+  "loanRupees": 36500,
+  "photo": null,
+  "note": "layout C, tilt -7, blur 1.4, shadow True, stones written as Nil. Trap: A bare 916 in the table can be mistaken for a weight, and the deduction column reads Nil."
+ },
+ {
+  "file": "big137.jpg",
+  "carat": 24,
+  "grossMg": 5020,
+  "stonesMg": 1280,
+  "netMg": 3740,
+  "loanRupees": null,
+  "photo": true,
+  "note": "layout D, tilt -5, blur 0, shadow False, loan missing. Trap: No loan amount is printed, so the only rupee figure is the rate per gram."
+ },
+ {
+  "file": "big138.jpg",
+  "carat": 22,
+  "grossMg": 35070,
+  "stonesMg": 3770,
+  "netMg": 31300,
+  "loanRupees": 166500,
+  "photo": true,
+  "note": "layout E, tilt -3, blur 0.6, shadow False. Trap: In the two-column layout, Eligible Amount sits beside Loan Amt and is easy to pick by mistake."
+ },
+ {
+  "file": "big139.jpg",
+  "carat": 18,
+  "grossMg": 25706,
+  "stonesMg": 2574,
+  "netMg": null,
+  "loanRupees": 222500,
+  "photo": true,
+  "note": "layout A, tilt -6, blur 0, shadow False, net missing. Trap: The net weight line is missing, and a small processing fee is the only other money value."
+ },
+ {
+  "file": "big140.jpg",
+  "carat": 20,
+  "grossMg": 40210,
+  "stonesMg": 3300,
+  "netMg": 36910,
+  "loanRupees": 628500,
+  "photo": false,
+  "note": "layout B, tilt -5, blur 0, shadow True. Trap: The rupee sign appears only in the label, so the amount is a bare number with Indian commas."
+ },
+ {
+  "file": "big141.jpg",
+  "carat": null,
+  "grossMg": 46600,
+  "stonesMg": 3900,
+  "netMg": 42700,
+  "loanRupees": 170500,
+  "photo": true,
+  "note": "layout C, tilt -5, blur 0, shadow False, carat missing. Trap: The abbreviated headers G.Wt, S.Wt and N.Wt look alike, and the assessed value uses the same plain number style as the amount paid."
+ },
+ {
+  "file": "big142.jpg",
+  "carat": 14,
+  "grossMg": 34420,
+  "stonesMg": 3420,
+  "netMg": 31000,
+  "loanRupees": 38000,
+  "photo": true,
+  "note": "layout A, tilt -5, blur 0, shadow False. Trap: Market Value is printed in the same Rs. style and is larger than the sanctioned amount, so a reader may take it as the loan."
+ },
+ {
+  "file": "big143.jpg",
+  "carat": 22,
+  "grossMg": 55200,
+  "stonesMg": 0,
+  "netMg": 55200,
+  "loanRupees": 203500,
+  "photo": false,
+  "note": "layout B, tilt 4, blur 0, shadow False, stones written as Nil. Trap: Stones are written as the word 'Nil', and the amount is labelled 'Principal' instead of a usual loan label."
+ },
+ {
+  "file": "big144.jpg",
+  "carat": 14,
+  "grossMg": 13269,
+  "stonesMg": 320,
+  "netMg": 12949,
+  "loanRupees": 309500,
+  "photo": null,
+  "note": "layout C, tilt 6, blur 0, shadow False. Trap: The bilingual header cells wrap onto two lines, and the rate per gram is another rupee figure close to the table."
+ },
+ {
+  "file": "big145.jpg",
+  "carat": 22,
+  "grossMg": 66450,
+  "stonesMg": null,
+  "netMg": 66200,
+  "loanRupees": 38500,
+  "photo": false,
+  "note": "layout D, tilt 1, blur 0, shadow True, stones missing. Trap: The stones box is missing, and the Eligible Amount box sits beside the Disbursed Amount box in the same large type."
+ },
+ {
+  "file": "big146.jpg",
+  "carat": 18,
+  "grossMg": 35208,
+  "stonesMg": 264,
+  "netMg": 34944,
+  "loanRupees": 391500,
+  "photo": false,
+  "note": "layout E, tilt 1, blur 0.6, shadow False. Trap: The two columns sit close together and the labels are short abbreviations, so values can be paired with labels from the wrong column."
+ },
+ {
+  "file": "big147.jpg",
+  "carat": 24,
+  "grossMg": 56660,
+  "stonesMg": 3610,
+  "netMg": 53050,
+  "loanRupees": null,
+  "photo": false,
+  "note": "layout A, tilt 7, blur 1.4, shadow False, loan missing. Trap: The amount paid line is missing, but a Redemption Amount in the same Rs. style is printed and could be misread as the amount paid."
+ },
+ {
+  "file": "big148.jpg",
+  "carat": 22,
+  "grossMg": 12465,
+  "stonesMg": 1503,
+  "netMg": 10962,
+  "loanRupees": 114000,
+  "photo": true,
+  "note": "layout B, tilt 2, blur 0, shadow False. Trap: The Devanagari text in the bilingual labels can break OCR between the colon and the value."
+ },
+ {
+  "file": "big149.jpg",
+  "carat": 22,
+  "grossMg": 72960,
+  "stonesMg": 350,
+  "netMg": 72610,
+  "loanRupees": 573000,
+  "photo": null,
+  "note": "layout E, tilt 2, blur 1.0, shadow False. Trap: The amount is written without commas, and the purity value holds two numbers separated by a slash."
+ },
+ {
+  "file": "big150.jpg",
+  "carat": 18,
+  "grossMg": 22100,
+  "stonesMg": 2500,
+  "netMg": 19600,
+  "loanRupees": 651000,
+  "photo": true,
+  "note": "layout B, tilt -2, blur 1.0, shadow False. Trap: Market Value sits directly above the sanctioned amount and uses the same Rs format."
+ },
+ {
+  "file": "big151.jpg",
+  "carat": 20,
+  "grossMg": 64489,
+  "stonesMg": 1245,
+  "netMg": 63244,
+  "loanRupees": 281500,
+  "photo": null,
+  "note": "layout A, tilt 6, blur 1.0, shadow False. Trap: The purity line carries two numbers, the karat and the fineness in brackets."
+ },
+ {
+  "file": "big152.jpg",
+  "carat": 24,
+  "grossMg": 30860,
+  "stonesMg": 940,
+  "netMg": 29920,
+  "loanRupees": 556000,
+  "photo": true,
+  "note": "layout D, tilt -7, blur 0, shadow False. Trap: The labels mix Devanagari and English, and Rate per gram looks like a money value."
+ },
+ {
+  "file": "big153.jpg",
+  "carat": null,
+  "grossMg": 42000,
+  "stonesMg": 3300,
+  "netMg": 38700,
+  "loanRupees": 380000,
+  "photo": true,
+  "note": "layout E, tilt 3, blur 0.6, shadow False, carat missing. Trap: Eligible Amount in the left column sits level with Credit Given in the right column."
+ },
+ {
+  "file": "big154.jpg",
+  "carat": 22,
+  "grossMg": 21120,
+  "stonesMg": 1280,
+  "netMg": 19840,
+  "loanRupees": 86000,
+  "photo": false,
+  "note": "layout C, tilt -7, blur 1.4, shadow False. Trap: The header labels are heavily abbreviated, and purity is a percentage that looks like a weight."
+ },
+ {
+  "file": "big155.jpg",
+  "carat": 22,
+  "grossMg": 43500,
+  "stonesMg": 0,
+  "netMg": 43500,
+  "loanRupees": 209000,
+  "photo": null,
+  "note": "layout B, tilt 1, blur 0, shadow False, stones written as Nil. Trap: Stones is written as the word Nil rather than a number."
+ },
+ {
+  "file": "big156.jpg",
+  "carat": 22,
+  "grossMg": 57350,
+  "stonesMg": 1310,
+  "netMg": 56040,
+  "loanRupees": null,
+  "photo": false,
+  "note": "layout D, tilt -6, blur 0, shadow False, loan missing. Trap: There is no disbursed amount, so the processing fee is the only money value on the slip."
+ },
+ {
+  "file": "big157.jpg",
+  "carat": 20,
+  "grossMg": 56842,
+  "stonesMg": 3113,
+  "netMg": 53729,
+  "loanRupees": 123000,
+  "photo": null,
+  "note": "layout E, tilt 0, blur 0.6, shadow False"
+ },
+ {
+  "file": "big158.jpg",
+  "carat": 22,
+  "grossMg": 26880,
+  "stonesMg": 3590,
+  "netMg": 23290,
+  "loanRupees": 407000,
+  "photo": false,
+  "note": "layout A, tilt 3, blur 0, shadow False. Trap: The rate per gram is a rupee figure printed in the same right-hand column as the real advance amount."
+ },
+ {
+  "file": "big159.jpg",
+  "carat": 22,
+  "grossMg": 52130,
+  "stonesMg": 3650,
+  "netMg": 48480,
+  "loanRupees": 650000,
+  "photo": null,
+  "note": "layout B, tilt 2, blur 1.0, shadow False. Trap: The bilingual labels break into two script runs, and the eligible amount sits just above the sanctioned amount."
+ },
+ {
+  "file": "big160.jpg",
+  "carat": 22,
+  "grossMg": 52650,
+  "stonesMg": null,
+  "netMg": 50290,
+  "loanRupees": 563500,
+  "photo": true,
+  "note": "layout C, tilt -7, blur 0.6, shadow False, stones missing. Trap: With the stones column absent, the value row can shift so that the net figure appears to sit under the wrong header."
+ },
+ {
+  "file": "big161.jpg",
+  "carat": 22,
+  "grossMg": 58100,
+  "stonesMg": 0,
+  "netMg": 58100,
+  "loanRupees": 205500,
+  "photo": false,
+  "note": "layout D, tilt -6, blur 0, shadow False, stones written as NIL. Trap: The stones box reads NIL instead of a number, and the market value box is larger than the box holding the real amount."
+ },
+ {
+  "file": "big162.jpg",
+  "carat": 24,
+  "grossMg": 43855,
+  "stonesMg": 3603,
+  "netMg": 40252,
+  "loanRupees": 541000,
+  "photo": false,
+  "note": "layout E, tilt 7, blur 1.0, shadow False. Trap: Two columns of label-value pairs sit side by side, so a line-by-line reader may join a left value to a right label."
+ },
+ {
+  "file": "big163.jpg",
+  "carat": 14,
+  "grossMg": 71230,
+  "stonesMg": 1040,
+  "netMg": 70190,
+  "loanRupees": 152000,
+  "photo": true,
+  "note": "layout B, tilt 5, blur 0, shadow False. Trap: The processing fee uses the same Rs. format as the disbursed amount and is printed right after it."
+ },
+ {
+  "file": "big164.jpg",
+  "carat": null,
+  "grossMg": 73601,
+  "stonesMg": 175,
+  "netMg": 73426,
+  "loanRupees": 496500,
+  "photo": false,
+  "note": "layout C, tilt 0, blur 0, shadow False, carat missing. Trap: The purity column is missing, so the reader must report it as absent instead of guessing it from other numbers."
+ },
+ {
+  "file": "big165.jpg",
+  "carat": 24,
+  "grossMg": 43400,
+  "stonesMg": 3900,
+  "netMg": 39500,
+  "loanRupees": 599500,
+  "photo": true,
+  "note": "layout D, tilt -6, blur 0.6, shadow False. Trap: The gross and net labels differ only by a word in brackets, and the very short KT label is easy to miss."
+ },
+ {
+  "file": "big166.jpg",
+  "carat": 24,
+  "grossMg": 14150,
+  "stonesMg": 3760,
+  "netMg": 10390,
+  "loanRupees": 291500,
+  "photo": true,
+  "note": "layout B, tilt -1, blur 0, shadow False. Trap: Uses local trade terms 'Touch' and 'Clear Wt' instead of the usual purity and net words."
+ },
+ {
+  "file": "big167.jpg",
+  "carat": 14,
+  "grossMg": 44220,
+  "stonesMg": 3984,
+  "netMg": 40236,
+  "loanRupees": 488500,
+  "photo": true,
+  "note": "layout C, tilt -5, blur 0, shadow False. Trap: A larger Market Value figure sits near the table and can be mistaken for the sanctioned amount."
+ },
+ {
+  "file": "big168.jpg",
+  "carat": 14,
+  "grossMg": 22540,
+  "stonesMg": 900,
+  "netMg": 21640,
+  "loanRupees": 468000,
+  "photo": true,
+  "note": "layout A, tilt 1, blur 0, shadow True. Trap: Bilingual labels push the values far to the right, and the rate per gram looks like a money value."
+ },
+ {
+  "file": "big169.jpg",
+  "carat": 20,
+  "grossMg": 31745,
+  "stonesMg": 0,
+  "netMg": 31745,
+  "loanRupees": 211500,
+  "photo": true,
+  "note": "layout D, tilt -3, blur 1.4, shadow False, stones written as NIL. Trap: Stones are written as 'NIL', and the purity is a bare three-digit number with no unit."
+ },
+ {
+  "file": "big170.jpg",
+  "carat": 20,
+  "grossMg": 33900,
+  "stonesMg": 600,
+  "netMg": null,
+  "loanRupees": 344000,
+  "photo": null,
+  "note": "layout E, tilt -5, blur 0, shadow False, net missing. Trap: The net value is missing and must not be guessed, and the eligible amount competes with the real amount."
+ },
+ {
+  "file": "big171.jpg",
+  "carat": null,
+  "grossMg": 63030,
+  "stonesMg": 3650,
+  "netMg": 59380,
+  "loanRupees": 315000,
+  "photo": true,
+  "note": "layout B, tilt -4, blur 1.0, shadow False, carat missing. Trap: The purity line is absent, and wordy weight labels make the gross and net lines look alike."
+ },
+ {
+  "file": "big172.jpg",
+  "carat": 22,
+  "grossMg": 70310,
+  "stonesMg": 400,
+  "netMg": 69910,
+  "loanRupees": 59500,
+  "photo": true,
+  "note": "layout C, tilt 2, blur 1.4, shadow False. Trap: Very short table headers like 'Gross' and 'Net' can merge with each other in OCR."
+ },
+ {
+  "file": "big173.jpg",
+  "carat": 20,
+  "grossMg": 13500,
+  "stonesMg": 3400,
+  "netMg": 10100,
+  "loanRupees": 237500,
+  "photo": true,
+  "note": "layout A, tilt -2, blur 0, shadow False. Trap: Non-standard moneylender labels, and the interest line contains small rupee figures."
+ },
+ {
+  "file": "big174.jpg",
+  "carat": 18,
+  "grossMg": 73420,
+  "stonesMg": 1380,
+  "netMg": 72040,
+  "loanRupees": 544000,
+  "photo": null,
+  "note": "layout B, tilt 1, blur 0, shadow False. Trap: A Market Value line in rupees sits right beside the real advance amount and could be read as the loan."
+ },
+ {
+  "file": "big175.jpg",
+  "carat": 18,
+  "grossMg": 69877,
+  "stonesMg": 3291,
+  "netMg": 66586,
+  "loanRupees": 283500,
+  "photo": true,
+  "note": "layout A, tilt -2, blur 0, shadow True. Trap: A small processing fee in rupees appears on the same left-right layout as the sanctioned amount."
+ },
+ {
+  "file": "big176.jpg",
+  "carat": 22,
+  "grossMg": 72410,
+  "stonesMg": 1240,
+  "netMg": 71170,
+  "loanRupees": 279500,
+  "photo": true,
+  "note": "layout C, tilt 2, blur 0, shadow False. Trap: Bilingual header cells may wrap onto two lines, which can shift the column alignment with the value row."
+ },
+ {
+  "file": "big177.jpg",
+  "carat": 22,
+  "grossMg": 69000,
+  "stonesMg": 0,
+  "netMg": 69000,
+  "loanRupees": 204500,
+  "photo": null,
+  "note": "layout D, tilt 5, blur 0, shadow False, stones written as Nil. Trap: Stones are written as 'Nil' instead of a number, and a rate per gram in rupees can be mistaken for the loan amount."
+ },
+ {
+  "file": "big178.jpg",
+  "carat": 22,
+  "grossMg": 19610,
+  "stonesMg": 3550,
+  "netMg": null,
+  "loanRupees": 579000,
+  "photo": false,
+  "note": "layout E, tilt -5, blur 0, shadow False, net missing. Trap: The net figure is absent, and an Eligible Amount in the other column looks like the sanctioned money."
+ },
+ {
+  "file": "big179.jpg",
+  "carat": null,
+  "grossMg": 68759,
+  "stonesMg": 2139,
+  "netMg": 66620,
+  "loanRupees": 426500,
+  "photo": true,
+  "note": "layout B, tilt -4, blur 0, shadow False, carat missing. Trap: Heavily abbreviated labels and a missing purity line make field matching unreliable."
+ },
+ {
+  "file": "big180.jpg",
+  "carat": 22,
+  "grossMg": 37300,
+  "stonesMg": 1700,
+  "netMg": 35600,
+  "loanRupees": 475000,
+  "photo": false,
+  "note": "layout A, tilt -4, blur 0.6, shadow True. Trap: Both weight labels begin with 'Weight', so only the bracketed word tells them apart."
+ }
+]

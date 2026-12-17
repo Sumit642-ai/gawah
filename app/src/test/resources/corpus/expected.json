@@ -1,0 +1,202 @@
+[
+ {
+  "file": "cert01.jpg",
+  "carat": 22,
+  "grossMg": 53900,
+  "stonesMg": 600,
+  "netMg": 53300,
+  "loanRupees": 556500,
+  "photo": true,
+  "note": "layout A, labels std, tilt 0, blur 0.0, shadow False"
+ },
+ {
+  "file": "cert02.jpg",
+  "carat": 22,
+  "grossMg": 13000,
+  "stonesMg": 320,
+  "netMg": 12680,
+  "loanRupees": 136500,
+  "photo": true,
+  "note": "layout A, labels wt, tilt 2, blur 0.0, shadow True"
+ },
+ {
+  "file": "cert03.jpg",
+  "carat": 14,
+  "grossMg": 46790,
+  "stonesMg": 440,
+  "netMg": 46350,
+  "loanRupees": 213500,
+  "photo": true,
+  "note": "layout A, labels karat, tilt -3, blur 0.8, shadow False"
+ },
+ {
+  "file": "cert04.jpg",
+  "carat": 20,
+  "grossMg": 7500,
+  "stonesMg": 660,
+  "netMg": 6840,
+  "loanRupees": 574000,
+  "photo": true,
+  "note": "layout A, labels fine, tilt 4, blur 1.2, shadow True"
+ },
+ {
+  "file": "cert05.jpg",
+  "carat": 24,
+  "grossMg": 42600,
+  "stonesMg": null,
+  "netMg": 42300,
+  "loanRupees": 615000,
+  "photo": true,
+  "note": "layout A, labels std, tilt 1, blur 0.0, shadow False, stones missing"
+ },
+ {
+  "file": "cert06.jpg",
+  "carat": 20,
+  "grossMg": 41590,
+  "stonesMg": 2820,
+  "netMg": 38770,
+  "loanRupees": 482000,
+  "photo": true,
+  "note": "layout B, labels std, tilt 0, blur 0.0, shadow False"
+ },
+ {
+  "file": "cert07.jpg",
+  "carat": 22,
+  "grossMg": 38900,
+  "stonesMg": 2800,
+  "netMg": 36100,
+  "loanRupees": 641000,
+  "photo": true,
+  "note": "layout B, labels std, tilt -2, blur 0.6, shadow False"
+ },
+ {
+  "file": "cert08.jpg",
+  "carat": 24,
+  "grossMg": 32130,
+  "stonesMg": 0,
+  "netMg": 32130,
+  "loanRupees": 316000,
+  "photo": true,
+  "note": "layout B, labels fine, tilt 3, blur 0.0, shadow True, nil written as Nil"
+ },
+ {
+  "file": "cert09.jpg",
+  "carat": 20,
+  "grossMg": 57300,
+  "stonesMg": 850,
+  "netMg": 56450,
+  "loanRupees": 15000,
+  "photo": false,
+  "note": "layout B, labels wt, tilt 5, blur 1.0, shadow False"
+ },
+ {
+  "file": "cert10.jpg",
+  "carat": 22,
+  "grossMg": 36400,
+  "stonesMg": 1900,
+  "netMg": 34500,
+  "loanRupees": 40000,
+  "photo": true,
+  "note": "layout B, labels std, tilt -4, blur 0.0, shadow False"
+ },
+ {
+  "file": "cert11.jpg",
+  "carat": 18,
+  "grossMg": 19600,
+  "stonesMg": 2100,
+  "netMg": 17500,
+  "loanRupees": 469000,
+  "photo": true,
+  "note": "layout C, labels wt, tilt 0, blur 0.0, shadow False"
+ },
+ {
+  "file": "cert12.jpg",
+  "carat": 22,
+  "grossMg": 21000,
+  "stonesMg": 820,
+  "netMg": 20180,
+  "loanRupees": 191000,
+  "photo": true,
+  "note": "layout C, labels karat, tilt 2, blur 0.0, shadow True"
+ },
+ {
+  "file": "cert13.jpg",
+  "carat": 18,
+  "grossMg": 56480,
+  "stonesMg": 1730,
+  "netMg": null,
+  "loanRupees": 387000,
+  "photo": true,
+  "note": "layout C, labels wt, tilt -3, blur 0.8, shadow False, net missing"
+ },
+ {
+  "file": "cert14.jpg",
+  "carat": 14,
+  "grossMg": 17550,
+  "stonesMg": 1330,
+  "netMg": 16220,
+  "loanRupees": 443500,
+  "photo": true,
+  "note": "layout C, labels fine, tilt 5, blur 1.2, shadow True"
+ },
+ {
+  "file": "cert15.jpg",
+  "carat": 22,
+  "grossMg": 31700,
+  "stonesMg": 1430,
+  "netMg": 30270,
+  "loanRupees": 83000,
+  "photo": null,
+  "note": "layout C, labels std, tilt -1, blur 0.0, shadow False"
+ },
+ {
+  "file": "cert16.jpg",
+  "carat": 22,
+  "grossMg": 55600,
+  "stonesMg": 2230,
+  "netMg": 53370,
+  "loanRupees": 354000,
+  "photo": true,
+  "note": "layout D, labels std, tilt 0, blur 0.0, shadow False"
+ },
+ {
+  "file": "cert17.jpg",
+  "carat": 24,
+  "grossMg": 39200,
+  "stonesMg": 800,
+  "netMg": 38400,
+  "loanRupees": 166000,
+  "photo": true,
+  "note": "layout D, labels fine, tilt 3, blur 0.6, shadow False"
+ },
+ {
+  "file": "cert18.jpg",
+  "carat": null,
+  "grossMg": 33710,
+  "stonesMg": 400,
+  "netMg": 33310,
+  "loanRupees": 22000,
+  "photo": true,
+  "note": "layout D, labels wt, tilt -2, blur 0.0, shadow True, carat missing"
+ },
+ {
+  "file": "cert19.jpg",
+  "carat": 18,
+  "grossMg": 26440,
+  "stonesMg": 1470,
+  "netMg": 24970,
+  "loanRupees": 212000,
+  "photo": true,
+  "note": "layout D, labels karat, tilt 6, blur 1.4, shadow True"
+ },
+ {
+  "file": "cert20.jpg",
+  "carat": 24,
+  "grossMg": 51010,
+  "stonesMg": 1460,
+  "netMg": 49550,
+  "loanRupees": null,
+  "photo": true,
+  "note": "layout D, labels std, tilt -5, blur 1.0, shadow False, loan missing"
+ }
+]

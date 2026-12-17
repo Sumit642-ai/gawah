@@ -35,6 +35,20 @@ jobs:
           set -o pipefail
           gradle --no-daemon :app:testReleaseUnitTest -PgitSha=${{ github.sha }} -PbuildNumber=${{ github.run_number }} 2>&1 | tee -a build.log
 
+      - name: Reading test on saved recogniser output
+        if: always()
+        run: |
+          # CorpusTest writes the score of the parser on every saved test paper.
+          R=app/build/reports/corpus.txt
+          if [ -f "$R" ]; then
+            # One notice per set (GitHub shows at most 10 per step); %0A is a new line inside it.
+            awk '/^==/{if(m)print m; m=$0; next} /^   /{m=m"%0A"$0} /^$/{if(m)print m; m=""} END{if(m)print m}' "$R" \
+              | head -5 | while IFS= read -r l; do echo "::notice title=Reading test::$l"; done
+            cp "$R" corpus.txt
+          else
+            echo "no corpus report" > corpus.txt
+          fi
+
       - name: Build signed APK
         run: |
           set -o pipefail
@@ -67,6 +81,7 @@ jobs:
           path: |
             gawah.apk
             permissions.txt
+            corpus.txt
 
       - name: Publish to the dev-latest pre-release
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -75,7 +90,7 @@ jobs:
         run: |
           SHORT=$(echo "$GITHUB_SHA" | cut -c1-7)
           gh release delete dev-latest --cleanup-tag --yes || true
-          gh release create dev-latest gawah.apk \
+          gh release create dev-latest gawah.apk corpus.txt \
             --prerelease \
             --target "$GITHUB_SHA" \
             --title "Gawah dev build ($SHORT)" \

@@ -29,13 +29,41 @@ data class ParsedPaper(val found: Map<Field, Found>, val photo: Boolean?) {
  */
 object PaperParser {
 
+    private fun re(s: String) = Regex(s, RegexOption.IGNORE_CASE)
+
+    /**
+     * Label words, tried in this order; the first one found on a line names it. The long phrases
+     * come first: "Wt. after deduction" is the net weight, not the deduction.
+     */
     private val labels: List<Pair<Field, Regex>> = listOf(
-        Field.Gross to Regex("""\bgross\b""", RegexOption.IGNORE_CASE),
-        Field.Net to Regex("""\bnet\b""", RegexOption.IGNORE_CASE),
-        Field.Loan to Regex("""\b(loan|sanction(ed)?)\b""", RegexOption.IGNORE_CASE),
-        Field.Stones to Regex("""\b(stones?|deduction|less)\b""", RegexOption.IGNORE_CASE),
-        Field.Carat to Regex("""\b(purity|karat|carat|fineness|caratage)\b""", RegexOption.IGNORE_CASE),
+        Field.Gross to re("""\bw(eigh)?t\.?\s*(before\s+deduction|\(?as\s+(received|tendered))"""),
+        Field.Net to re("""\bw(eigh)?t\.?\s*after\s+deduction"""),
+        Field.Gross to re("""\bgross\b|\bgr\.?\s*w+n?t\b|\bg\.\s*wt\b|\btotal\s*w+(eigh)?t\b|\bweight\s*\(total\)|\bwt\.?\s*of\s+ornaments?\b|\bwt\.?\s*gross\b"""),
+        Field.Net to re("""\bnett?\b|\bn\.?\s*wt\b|\bnt\.?\s*wt\b|\b(pure|fine)\s*(gold\s*)?(wt|weight)\b|\bwt\.?\s*of\s+pure\s+gold\b|\bbal(ance)?\.?\s*wt\b|\bfinal\s*wt\b|\bwt\.?\s*net\b"""),
+        Field.Loan to re("""\b(loan|sanction(ed)?|principal|advance)\b|\bamount\s*(given|advanced|disbursed|paid|lent|granted)\b|\bdisbursed\s*(amt|amount)\b|\b(sum|amt\.?)\s*lent\b|\bfacility\s*amount\b|\bcredit\s*limit\b"""),
+        Field.Stones to re("""\b(stones?|stn|deductions?|less|wastage|kaat)\b|\bs\.\s*wt\b"""),
+        Field.Carat to re("""\b(purity|karat|carat|fineness|finenes|caratage|karatage|touch|tunch|kt|quality)\b|\bgold\s*st(an)?d(ard)?\b|\bassay\s*result\b|\bhallmark\s*grade\b"""),
     )
+
+    /**
+     * Lines that carry a figure that is not one of the five entries: what the gold could get,
+     * its market value, rates and fees. Never a label, never a value.
+     */
+    private val distractor = re("""\b(eligible|eligibility|market|value|rate|fee|fees|interest|byaj|processing|scheme|tenure|reserve|outstanding|due|charges?|per\s*gram)\b""")
+
+    /** The label part of a line: up to its first colon, or its first digit. */
+    private fun labelPart(text: String): String {
+        val colon = text.indexOf(':')
+        val digit = text.indexOfFirst { it.isDigit() }
+        val end = listOf(colon, digit).filter { it >= 0 }.minOrNull() ?: text.length
+        return text.substring(0, end)
+    }
+
+    /** "Loan A/c No.", "Sanction Date", "Max loan eligible": a label word, but not the entry. */
+    private fun notALabel(text: String): Boolean {
+        val part = labelPart(text)
+        return notAValue.containsMatchIn(part) || distractor.containsMatchIn(part)
+    }
 
     /** Fineness stamps to carat. */
     val FINENESS = mapOf(999 to 24, 995 to 24, 916 to 22, 833 to 20, 750 to 18, 585 to 14)
@@ -87,6 +115,7 @@ object PaperParser {
             val hit = labels.firstNotNullOfOrNull { (f, re) -> re.find(line.text)?.let { f to it } } ?: continue
             val (field, match) = hit
             if (field in found) continue
+            if (notALabel(line.text)) continue
             val after = line.text.substring(match.range.last + 1)
             var value = valueFor(field, after)
             // "22 Carat": the carat word works as a unit after the number.
@@ -97,7 +126,7 @@ object PaperParser {
                     .filter { it !== line && it.left >= line.right - line.height && kotlin.math.abs(it.centerY - line.centerY) <= line.height * 0.6 }
                     .sortedBy { it.left }
                 for (cand in right) {
-                    if (isOtherLabel(cand.text, field)) break
+                    if (isOtherLabel(cand.text, field) || distractor.containsMatchIn(cand.text)) break
                     value = valueFor(field, cand.text)
                     if (value != null) { box = box.union(Box.of(cand)); break }
                 }
@@ -109,7 +138,7 @@ object PaperParser {
                     it !== line && it.top >= line.bottom - line.height / 4 && it.top <= line.bottom + BELOW_REACH * line.height &&
                         it.left < line.right + line.height && it.right > line.left - line.height
                 }.minByOrNull { (it.top - line.bottom) + kotlin.math.abs(it.left - line.left) }
-                    ?.takeIf { !isOtherLabel(it.text, field) }
+                    ?.takeIf { !isOtherLabel(it.text, field) && !distractor.containsMatchIn(it.text) }
                 if (below != null) {
                     value = valueFor(field, below.text)
                     if (value != null) box = box.union(Box.of(below))
@@ -142,7 +171,7 @@ object PaperParser {
             Field.Carat -> carat(t)?.toLong()
             Field.Gross, Field.Net -> milligrams(t)?.toLong()
             Field.Stones -> milligrams(t)?.toLong() ?: if (nil.containsMatchIn(t) && numbers(t).isEmpty()) 0L else null
-            Field.Loan -> rupees(t)
+            Field.Loan -> rupees(t, marked = currency.containsMatchIn(text))
         }
     }
 
@@ -180,12 +209,21 @@ object PaperParser {
         return results.singleOrNull() // two different readings -> not read
     }
 
-    /** The unit "g" / "gm" is often read as "9" / "9m": only after a decimal weight and a space, at the end. */
-    private val gramUnitMisread = Regex("""(\d[.]\d{1,3})\s+9[a-z]{0,4}\s*$""")
+    /** The unit "g" / "gm" is often read as "9" / "9m" or "8": only after a decimal weight and a space, at the end. */
+    private val gramUnitMisread = Regex("""(\d[.]\d{1,3})\s+[89][a-z]{0,4}\s*$""")
+
+    /** A gram unit right after a number. */
+    private val gramUnit = Regex("""^\s*(g|gm|gms|gr|grm|grms|gram|grams)\b""", RegexOption.IGNORE_CASE)
 
     fun milligrams(text: String): Int? {
         val clean = gramUnitMisread.replace(text.trim()) { it.groupValues[1] + " g" }
-        val values = numbers(clean).mapNotNull { t ->
+        // A whole number counts as a weight only with its unit: "43H" or "514" in a garbled
+        // second-language label is not a weight, "12 g" is.
+        val tokens = numberToken.findAll(clean).mapNotNull { m ->
+            val t = fixDigits(m.value)?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
+            if (!t.contains('.') && !t.contains(',') && !gramUnit.containsMatchIn(clean.substring(m.range.last + 1))) null else t
+        }.toList()
+        val values = tokens.mapNotNull { t ->
             val commas = t.count { it == ',' }
             val dots = t.count { it == '.' }
             val normal = when {
@@ -203,10 +241,18 @@ object PaperParser {
         return values.distinct().singleOrNull()
     }
 
-    fun rupees(text: String): Long? {
+    /**
+     * The recogniser has no ₹ sign: it reads "₹6,70,000" as "76,70,000" or "16,70,000". With no
+     * Rs or INR on the line, a 7, 1 or 2 in front of a lakh amount may be that sign, so the
+     * amount is not read (a wrong loan is worse than a missing one).
+     */
+    private val rupeeSignAsDigit = Regex("""^[127]\d,\d\d,\d{3}$|^[127]\d{6,7}$""")
+
+    fun rupees(text: String, marked: Boolean = true): Long? {
         val values = numbers(text).mapNotNull { t ->
             val noPaise = if (Regex("""\.\d{1,2}$""").containsMatchIn(t)) t.substringBeforeLast('.') else t
             if (noPaise.contains('.')) return@mapNotNull null
+            if (!marked && rupeeSignAsDigit.matches(noPaise)) return null
             val digits = noPaise.replace(",", "")
             val v = digits.toLongOrNull() ?: return@mapNotNull null
             if (v < 100) null else v
