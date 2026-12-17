@@ -60,4 +60,21 @@ class CoreBasicsTest {
         assertNull(PaperParser.carat("22K 750")) // two readings -> not read
         assertNull(PaperParser.milligrams("1,2 g")) // 1.2 or 12 -> not read
     }
+
+    /** The exact lines the reader gave on the emulator: "g" came back as "9". */
+    @Test fun gramUnitReadAsNine() {
+        val lines = listOf(
+            OcrLine("Purity", 94, 337, 224, 386), OcrLine("20K", 1017, 340, 1107, 380),
+            OcrLine("Gross weight", 91, 453, 391, 508), OcrLine("21.2 g", 977, 459, 1107, 511),
+            OcrLine("Stones", 93, 578, 245, 619), OcrLine("1.2 9", 1000, 577, 1108, 630),
+            OcrLine("Net weight", 94, 698, 348, 746), OcrLine("20.0 g", 961, 696, 1108, 750),
+            OcrLine("Loan amount", 93, 819, 390, 858), OcrLine("Rs 1,50,000", 840, 816, 1106, 868),
+        )
+        val p = PaperParser.parse(lines)
+        assertEquals(5, p.count)
+        assertEquals(1_200L, p.found.getValue(Field.Stones).value)
+        assertEquals(21_250, PaperParser.milligrams("21.25 9m"))
+        assertNull(PaperParser.milligrams("12 9")) // no decimal point: could be two numbers -> not read
+        assertNull(PaperParser.milligrams("1.2 9 3")) // not at the end -> not read
+    }
 }

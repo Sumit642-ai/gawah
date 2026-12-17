@@ -119,8 +119,12 @@ object PaperParser {
         return results.singleOrNull() // two different readings -> not read
     }
 
+    /** The unit "g" / "gm" is often read as "9" / "9m": only after a decimal weight and a space, at the end. */
+    private val gramUnitMisread = Regex("""(\d[.]\d{1,3})\s+9(m|ms|rn|rns)?\s*$""")
+
     fun milligrams(text: String): Int? {
-        val values = numbers(text).mapNotNull { t ->
+        val clean = gramUnitMisread.replace(text.trim()) { it.groupValues[1] + " g" }
+        val values = numbers(clean).mapNotNull { t ->
             val commas = t.count { it == ',' }
             val dots = t.count { it == '.' }
             val normal = when {
