@@ -1,0 +1,151 @@
+package com.gawah.app.core
+
+/** A line of text the recogniser found, with its box in image pixels. Plain Kotlin. */
+data class OcrLine(val text: String, val left: Int, val top: Int, val right: Int, val bottom: Int) {
+    val height: Int get() = (bottom - top).coerceAtLeast(1)
+    val centerY: Int get() = (top + bottom) / 2
+}
+
+data class Box(val left: Int, val top: Int, val right: Int, val bottom: Int) {
+    fun union(o: Box) = Box(minOf(left, o.left), minOf(top, o.top), maxOf(right, o.right), maxOf(bottom, o.bottom))
+    companion object { fun of(l: OcrLine) = Box(l.left, l.top, l.right, l.bottom) }
+}
+
+/** One entry found on the paper: carat, mg or rupees, and where it sits on the photo. */
+data class Found(val field: Field, val value: Long, val box: Box)
+
+data class ParsedPaper(val found: Map<Field, Found>, val photo: Boolean?) {
+    val count: Int get() = found.size
+}
+
+/**
+ * Reads the five entries by position: each label is paired with the value on the same line,
+ * or to its right (using the boxes), then with a line just below. A wrong value is worse than
+ * a missing one, so anything ambiguous is left out ("not read").
+ */
+object PaperParser {
+
+    private val labels: List<Pair<Field, Regex>> = listOf(
+        Field.Gross to Regex("""\bgross\b""", RegexOption.IGNORE_CASE),
+        Field.Net to Regex("""\bnet\b""", RegexOption.IGNORE_CASE),
+        Field.Loan to Regex("""\b(loan|sanction(ed)?)\b""", RegexOption.IGNORE_CASE),
+        Field.Stones to Regex("""\b(stones?|deduction|less)\b""", RegexOption.IGNORE_CASE),
+        Field.Carat to Regex("""\b(purity|karat|carat|fineness|caratage)\b""", RegexOption.IGNORE_CASE),
+    )
+
+    /** Fineness stamps to carat. */
+    val FINENESS = mapOf(999 to 24, 995 to 24, 916 to 22, 833 to 20, 750 to 18, 585 to 14)
+    val CARATS = setOf(14, 18, 20, 22, 24)
+
+    fun parse(lines: List<OcrLine>): ParsedPaper {
+        val found = LinkedHashMap<Field, Found>()
+        for (line in lines) {
+            val hit = labels.firstNotNullOfOrNull { (f, re) -> re.find(line.text)?.let { f to it } } ?: continue
+            val (field, match) = hit
+            if (field in found) continue
+            val after = line.text.substring(match.range.last + 1)
+            var value = valueFor(field, after)
+            var box = Box.of(line)
+            if (value == null) {
+                val right = lines
+                    .filter { it !== line && it.left >= line.right - line.height && kotlin.math.abs(it.centerY - line.centerY) <= line.height * 0.6 }
+                    .sortedBy { it.left }
+                for (cand in right) {
+                    if (labels.any { (_, re) -> re.containsMatchIn(cand.text) }) break
+                    value = valueFor(field, cand.text)
+                    if (value != null) { box = box.union(Box.of(cand)); break }
+                }
+            }
+            if (value == null) {
+                val below = lines.firstOrNull {
+                    it !== line && it.top >= line.bottom - line.height / 4 && it.top <= line.bottom + line.height &&
+                        it.left < line.right && it.right > line.left &&
+                        labels.none { (_, re) -> re.containsMatchIn(it.text) }
+                }
+                if (below != null) {
+                    value = valueFor(field, below.text)
+                    if (value != null) box = box.union(Box.of(below))
+                }
+            }
+            if (value != null) found[field] = Found(field, value, box)
+        }
+        return ParsedPaper(found, photo(lines))
+    }
+
+    private fun photo(lines: List<OcrLine>): Boolean? {
+        val l = lines.firstOrNull { it.text.contains("photo", ignoreCase = true) } ?: return null
+        val t = l.text.lowercase()
+        return when {
+            Regex("""\b(no|not|nil|absent|none)\b""").containsMatchIn(t) -> false
+            Regex("""\b(yes|attached|affixed|present|pasted)\b""").containsMatchIn(t) -> true
+            else -> null
+        }
+    }
+
+    fun valueFor(field: Field, text: String): Long? = when (field) {
+        Field.Carat -> carat(text)?.toLong()
+        Field.Gross, Field.Stones, Field.Net -> milligrams(text)?.toLong()
+        Field.Loan -> rupees(text)
+    }
+
+    // ---- value readers ----
+
+    private val numberToken = Regex("""[0-9OoIlSs][0-9OoIlSs,.]*""")
+
+    /** Fixes O/0, l/1, S/5 only inside a token that already has a real digit. */
+    fun fixDigits(token: String): String? {
+        if (token.none { it.isDigit() }) return null
+        val fixed = token.map {
+            when (it) { 'O', 'o' -> '0'; 'I', 'l' -> '1'; 'S', 's' -> '5'; else -> it }
+        }.joinToString("")
+        return fixed.trimEnd('.', ',')
+    }
+
+    private fun numbers(text: String): List<String> =
+        numberToken.findAll(text).mapNotNull { m ->
+            // A letter glued to the front (e.g. "Rs1") is fine; a word like "Stones" is not a number.
+            fixDigits(m.value)
+        }.filter { it.isNotEmpty() }.toList()
+
+    fun carat(text: String): Int? {
+        val results = mutableSetOf<Int>()
+        for (n in numbers(text)) {
+            val v = n.replace(",", "").substringBefore('.').toIntOrNull() ?: continue
+            when {
+                v in CARATS -> results += v
+                v in FINENESS -> results += FINENESS.getValue(v)
+            }
+        }
+        return results.singleOrNull() // two different readings -> not read
+    }
+
+    fun milligrams(text: String): Int? {
+        val values = numbers(text).mapNotNull { t ->
+            val commas = t.count { it == ',' }
+            val dots = t.count { it == '.' }
+            val normal = when {
+                dots > 1 -> return@mapNotNull null
+                commas == 1 && dots == 0 -> return@mapNotNull null // "1,2": 1.2 or 12? Not read.
+                commas > 0 -> return@mapNotNull null
+                else -> t
+            }
+            val whole = normal.substringBefore('.')
+            val frac = normal.substringAfter('.', "").take(3).padEnd(3, '0')
+            val g = whole.toIntOrNull() ?: return@mapNotNull null
+            if (g > 5000) return@mapNotNull null
+            g * 1000 + (frac.toIntOrNull() ?: 0)
+        }
+        return values.distinct().singleOrNull()
+    }
+
+    fun rupees(text: String): Long? {
+        val values = numbers(text).mapNotNull { t ->
+            val noPaise = if (Regex("""\.\d{1,2}$""").containsMatchIn(t)) t.substringBeforeLast('.') else t
+            if (noPaise.contains('.')) return@mapNotNull null
+            val digits = noPaise.replace(",", "")
+            val v = digits.toLongOrNull() ?: return@mapNotNull null
+            if (v < 100) null else v
+        }
+        return values.distinct().singleOrNull()
+    }
+}
