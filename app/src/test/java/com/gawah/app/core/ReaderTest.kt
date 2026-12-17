@@ -67,6 +67,60 @@ class ReaderTest {
         assertEquals(191_000L, p.found.getValue(Field.Loan).value)
     }
 
+    /** big003, big045 on the emulator: the reader has no ₹ sign and reads it as 7 or 1. */
+    @Test fun rupeeSignReadAsADigitIsNotRead() {
+        assertNull(PaperParser.valueFor(Field.Loan, "Loan Amt.: 76,70,000.00"))
+        assertNull(PaperParser.valueFor(Field.Loan, "I6,73,000"))
+        assertNull(PaperParser.valueFor(Field.Loan, "7108500"))
+        assertEquals(670_000L, PaperParser.valueFor(Field.Loan, "Rs. 6,70,000"))
+        assertEquals(210_000L, PaperParser.valueFor(Field.Loan, "2,10,000"))
+        assertEquals(1_670_000L, PaperParser.valueFor(Field.Loan, "INR 16,70,000"))
+    }
+
+    /** big084: "before" and "after deduction" are the gross and net weights, not the deduction. */
+    @Test fun weightsBeforeAndAfterDeduction() {
+        val p = PaperParser.parse(listOf(
+            line("Wt. Before Deduction: 46.3 grams", 80, 100, 700, 140),
+            line("Deduction Wt: 1.8 grams", 80, 200, 600, 240),
+            line("Wt. After Deduction: 44.5 grams", 80, 300, 700, 340),
+        ))
+        assertEquals(46_300L, p.found[Field.Gross]?.value)
+        assertEquals(1_800L, p.found[Field.Stones]?.value)
+        assertEquals(44_500L, p.found[Field.Net]?.value)
+    }
+
+    /** big004, big054: a date or account line with a loan word, and what the gold could get, are not the loan. */
+    @Test fun dateAccountAndEligibleAreNotTheLoan() {
+        val p = PaperParser.parse(listOf(
+            line("Sanction Date: 21/06/2024", 80, 100, 600, 140),
+            line("Eligible Amount: INR 182000", 80, 180, 600, 220),
+            line("Loan A/c No.", 80, 300, 400, 340), line("GJC/0047/2291", 800, 300, 1100, 340),
+            line("Loan Amount", 80, 400, 400, 440), line("Rs. 1,57,000/-", 800, 400, 1100, 440),
+        ))
+        assertEquals(157_000L, p.found[Field.Loan]?.value)
+    }
+
+    @Test fun otherLabelWords() {
+        val p = PaperParser.parse(listOf(
+            line("Touch: 91.6", 80, 100, 500, 140),
+            line("Total Wt: 50.616 gms", 80, 200, 600, 240),
+            line("Nett Wt: 47.288 gms", 80, 300, 600, 340),
+            line("Principal: Rs 2,10,000", 80, 400, 600, 440),
+        ))
+        assertEquals(22L, p.found[Field.Carat]?.value)
+        assertEquals(50_616L, p.found[Field.Gross]?.value)
+        assertEquals(47_288L, p.found[Field.Net]?.value)
+        assertEquals(210_000L, p.found[Field.Loan]?.value)
+    }
+
+    /** big016: a garbled Hindi label gave "43H"; a whole number needs its unit to be a weight. */
+    @Test fun wholeNumberWeightNeedsAUnit() {
+        assertNull(PaperParser.milligrams("Gross Wt /HT 43H"))
+        assertNull(PaperParser.milligrams("514"))
+        assertEquals(12_000, PaperParser.milligrams("12 g"))
+        assertEquals(14_730, PaperParser.milligrams("14.73 8"))
+    }
+
     // ---------- columns ----------
 
     @Test fun splitsAtWideGapsOnly() {

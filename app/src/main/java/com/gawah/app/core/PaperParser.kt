@@ -217,12 +217,14 @@ object PaperParser {
 
     fun milligrams(text: String): Int? {
         val clean = gramUnitMisread.replace(text.trim()) { it.groupValues[1] + " g" }
-        // A whole number counts as a weight only with its unit: "43H" or "514" in a garbled
-        // second-language label is not a weight, "12 g" is.
-        val tokens = numberToken.findAll(clean).mapNotNull { m ->
-            val t = fixDigits(m.value)?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
-            if (!t.contains('.') && !t.contains(',') && !gramUnit.containsMatchIn(clean.substring(m.range.last + 1))) null else t
-        }.toList()
+        // A whole number is a weight only with its unit after it: "12 g" is, but "43H" or "514"
+        // in a garbled second-language label is not. Such a number makes the line unclear.
+        val tokens = mutableListOf<String>()
+        for (m in numberToken.findAll(clean)) {
+            val t = fixDigits(m.value)?.takeIf { it.isNotEmpty() } ?: continue
+            if (!t.contains('.') && !t.contains(',') && !gramUnit.containsMatchIn(clean.substring(m.range.last + 1))) return null
+            tokens += t
+        }
         val values = tokens.mapNotNull { t ->
             val commas = t.count { it == ',' }
             val dots = t.count { it == '.' }
