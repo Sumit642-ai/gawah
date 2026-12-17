@@ -152,7 +152,8 @@ object PaperParser {
     fun carat(text: String): Int? {
         val results = mutableSetOf<Int>()
         for (n in numbers(text)) {
-            PERCENT[n]?.let { results += it; continue }
+            val pct = PERCENT[n]
+            if (pct != null) { results += pct; continue }
             if (n.contains('.') && n.substringAfter('.').any { it != '0' }) continue // 21.6 is not a carat
             val v = n.replace(",", "").substringBefore('.').toIntOrNull() ?: continue
             when {
