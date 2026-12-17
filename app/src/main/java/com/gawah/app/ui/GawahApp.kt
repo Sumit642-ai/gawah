@@ -1,0 +1,200 @@
+package com.gawah.app.ui
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.gawah.app.BuildConfig
+import com.gawah.app.BuildLabel
+import com.gawah.app.R
+import com.gawah.app.ui.gallery.GalleryActions
+import com.gawah.app.ui.gallery.PartsGallery
+import com.gawah.app.ui.screens.CaptureScreen
+import com.gawah.app.ui.screens.ConfirmScreen
+import com.gawah.app.ui.screens.HomeScreen
+import com.gawah.app.ui.screens.NextScreen
+import com.gawah.app.ui.screens.RecordScreen
+import com.gawah.app.ui.screens.ResultScreen
+import com.gawah.app.ui.screens.ScanScreen
+import com.gawah.app.ui.theme.AppLanguage
+import kotlinx.coroutines.launch
+
+object Routes {
+    const val HOME = "home"
+    const val RECORD = "record"
+    const val CAPTURE = "capture/{target}"
+    const val SCAN = "scan/{sample}"
+    const val CONFIRM = "confirm"
+    const val RESULT = "result"
+    const val NEXT = "next"
+    const val PARTS = "parts"
+}
+
+private fun NavHostController.go(route: String) = navigate(route) { launchSingleTop = true }
+
+@Composable
+fun GawahApp(
+    language: AppLanguage,
+    onLanguage: (AppLanguage) -> Unit,
+    speaker: Speaker,
+    blur: Pair<Boolean, Boolean>,
+    onToggleBlur: () -> Unit,
+) {
+    val nav = rememberNavController()
+    val model: GawahModel = viewModel()
+    val record by model.record.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+
+    NavHost(nav, startDestination = Routes.HOME) {
+        composable(Routes.HOME) {
+            HomeScreen(
+                language = language,
+                onLanguage = onLanguage,
+                onCheck = { model.startCheck(sample = false); nav.go("scan/0") },
+                onRecord = { model.openRecord(); nav.go(Routes.RECORD) },
+                onSample = { model.startCheck(sample = true); nav.go("scan/1") },
+                onTitleTap = { nav.go(Routes.PARTS) },
+            )
+        }
+        composable(Routes.RECORD) {
+            RecordScreen(
+                draft = model.draft,
+                saved = record,
+                recentlyDeleted = model.recentlyDeleted,
+                onDraft = model::updateDraft,
+                onBack = { nav.popBackStack() },
+                onTakePhoto = { nav.go("capture/record") },
+                onHallmarkPhoto = { nav.go("capture/hallmark") },
+                onSave = model::saveRecord,
+                onSaved = { nav.popBackStack() },
+                onDelete = model::deleteRecord,
+                onUndoDelete = model::undoDelete,
+            )
+        }
+        composable(Routes.CAPTURE) { entry ->
+            val hallmark = entry.arguments?.getString("target") == "hallmark"
+            CaptureScreen(
+                title = stringResource(if (hallmark) R.string.capture_hallmark else R.string.capture_record),
+                onBack = { nav.popBackStack() },
+                onCaptured = { path ->
+                    val d = model.draft
+                    model.updateDraft(if (hallmark) d.copy(hallmarkPath = path) else d.copy(photoPath = path))
+                    nav.popBackStack()
+                },
+            )
+        }
+        composable(Routes.SCAN) { entry ->
+            val sample = entry.arguments?.getString("sample") == "1"
+            ScanScreen(
+                sample = sample,
+                onBack = { nav.popBackStack() },
+                onResult = model::setScan,
+                onTypeIt = { model.typeIt(); nav.go(Routes.CONFIRM) },
+                onCheck = { nav.go(Routes.CONFIRM) },
+            )
+        }
+        composable(Routes.CONFIRM) {
+            ConfirmScreen(
+                slots = model.slots,
+                selected = model.selected,
+                canUndo = model.canUndo,
+                bitmap = model.scanBitmap,
+                firstPending = model::firstPending,
+                onSelect = { model.selected = it },
+                onSet = model::setSlot,
+                onUndo = model::undo,
+                onBack = { nav.popBackStack() },
+                onConfirm = { model.confirm(); nav.go(Routes.RESULT) },
+            )
+        }
+        composable(Routes.RESULT) {
+            val o = model.outcome
+            val p = model.outcomePaper
+            if (o != null && p != null) {
+                DisposableEffect(Unit) { onDispose { speaker.stop() } }
+                ResultScreen(
+                    outcome = o,
+                    record = model.outcomeRecord,
+                    paper = p,
+                    language = language,
+                    onLanguage = onLanguage,
+                    speaking = speaker.state == Speaker.State.Speaking,
+                    voiceMissing = speaker.state == Speaker.State.Missing,
+                    onSay = { speaker.toggle(it, context) },
+                    onOpenVoiceSettings = { Speaker.openVoiceSettings(context) },
+                    onBack = { nav.popBackStack() },
+                    onNext = { nav.go(Routes.NEXT) },
+                    onRecord = { model.openRecord(); nav.go(Routes.RECORD) },
+                )
+            }
+        }
+        composable(Routes.NEXT) {
+            NextScreen(
+                onBack = { nav.popBackStack() },
+                onStartOver = { nav.popBackStack(Routes.HOME, inclusive = false) },
+            )
+        }
+        composable(Routes.PARTS) {
+            PartsRoute(language, onLanguage, speaker, blur, onToggleBlur)
+        }
+    }
+}
+
+/** The Phase 1 parts page, kept for checking parts on a phone. Opened by tapping the Home title 7 times. */
+@Composable
+private fun PartsRoute(
+    language: AppLanguage,
+    onLanguage: (AppLanguage) -> Unit,
+    speaker: Speaker,
+    blur: Pair<Boolean, Boolean>,
+    onToggleBlur: () -> Unit,
+) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var readLine by remember { mutableStateOf<String?>(null) }
+    var readText by remember { mutableStateOf("") }
+    val readingLabel = stringResource(R.string.p0_reading)
+    PartsGallery(
+        GalleryActions(
+            language = language,
+            onLanguage = onLanguage,
+            speaking = speaker.state == Speaker.State.Speaking,
+            onSpeak = { speaker.toggle(it, context) },
+            voiceLine = stringResource(
+                when (speaker.state) {
+                    Speaker.State.Starting -> R.string.p0_voice_starting
+                    Speaker.State.Ready -> R.string.p0_voice_ready
+                    Speaker.State.Speaking -> R.string.p0_voice_speaking
+                    Speaker.State.Missing -> R.string.voice_missing
+                    Speaker.State.Failed -> R.string.p0_voice_failed
+                },
+            ),
+            onReadSample = {
+                readLine = readingLabel
+                scope.launch {
+                    val bmp = Images.fromAsset(context, "sample_certificate.png")
+                    val lines = bmp?.let { runCatching { Ocr.read(it) }.getOrNull() }
+                    readLine = if (lines == null) "Could not read the image." else "${lines.size} lines"
+                    readText = lines?.joinToString("\n") { it.text }.orEmpty()
+                }
+            },
+            readLine = readLine,
+            readText = readText,
+            blurSupported = blur.first,
+            blurOn = blur.second,
+            onToggleBlur = onToggleBlur,
+            buildLabel = "Build ${BuildLabel.shortSha(BuildConfig.GIT_SHA)}",
+        ),
+    )
+}

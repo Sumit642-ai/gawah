@@ -1,0 +1,144 @@
+package com.gawah.app.ui.screens
+
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.coerceIn
+import androidx.compose.ui.unit.min
+import androidx.compose.ui.unit.sp
+import com.gawah.app.R
+import com.gawah.app.ui.gallery.TwoPartTitle
+import com.gawah.app.ui.parts.FitColumn
+import com.gawah.app.ui.parts.GlassButton
+import com.gawah.app.ui.parts.MainButton
+import com.gawah.app.ui.parts.PillSwitch
+import com.gawah.app.ui.parts.Room
+import com.gawah.app.ui.parts.ellipticGlow
+import com.gawah.app.ui.theme.AppLanguage
+import com.gawah.app.ui.theme.Dimens
+import com.gawah.app.ui.theme.LocalReduceMotion
+import com.gawah.app.ui.theme.Palette
+import com.gawah.app.ui.theme.Tiro
+import com.gawah.app.ui.theme.Type
+
+@Composable
+fun HomeScreen(
+    language: AppLanguage,
+    onLanguage: (AppLanguage) -> Unit,
+    onCheck: () -> Unit,
+    onRecord: () -> Unit,
+    onSample: () -> Unit,
+    onTitleTap: () -> Unit,
+) {
+    val reduce = LocalReduceMotion.current
+    Room(
+        background = {
+            Box(
+                Modifier.fillMaxSize().ellipticGlow(
+                    0.5f, 0.24f, 1.2f, 0.62f,
+                    0f to Palette.HomeLight, 0.48f to Palette.HomeMid, 1f to Palette.Night,
+                ),
+            )
+        },
+    ) {
+        FitColumn(Modifier.fillMaxWidth().padding(horizontal = Dimens.Edge, vertical = 18.dp)) { screenH ->
+            // Top: wordmark + language switch
+            Row(Modifier.fillMaxWidth().padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.wordmark), style = Type.Wordmark)
+                Spacer(Modifier.weight(1f))
+                PillSwitch(
+                    options = listOf(stringResource(R.string.lang_english), stringResource(R.string.lang_hindi)),
+                    selected = if (language == AppLanguage.Hindi) 1 else 0,
+                    onSelect = { onLanguage(if (it == 1) AppLanguage.Hindi else AppLanguage.English) },
+                    modifier = Modifier.width(184.dp),
+                )
+            }
+
+            // The bangle drifts in front of the large, faint word गवाह.
+            BoxWithConstraints(Modifier.fillMaxWidth().height((screenH * 0.46f).coerceIn(240.dp, 430.dp))) {
+                val ringW = min(maxWidth * 0.82f, 330.dp)
+                Text(
+                    stringResource(R.string.wordmark_hi),
+                    style = TextStyle(
+                        fontFamily = Tiro, fontSize = 150.sp, lineHeight = 190.sp, letterSpacing = (-0.02).em,
+                        brush = Brush.verticalGradient(listOf(Palette.Ivory.copy(alpha = 0.34f), Palette.Ivory.copy(alpha = 0.03f))),
+                    ),
+                    maxLines = 1,
+                    softWrap = false,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .padding(bottom = 20.dp)
+                        .clearAndSetSemantics { },
+                )
+                val drift = rememberInfiniteTransition(label = "drift")
+                val phase by drift.animateFloat(
+                    0f, 1f, infiniteRepeatable(tween(4000, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "phase",
+                )
+                val p = if (reduce) 0f else phase
+                Image(
+                    painterResource(R.drawable.ring),
+                    contentDescription = null,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .width(ringW)
+                        .graphicsLayer {
+                            translationY = -9.dp.toPx() * p
+                            rotationZ = 1.6f * p
+                        },
+                )
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                TwoPartTitle(
+                    stringResource(R.string.home_title_a), stringResource(R.string.home_title_b), Type.HomeTitle,
+                    modifier = Modifier.padding(horizontal = 4.dp).tapCounter(7, onTitleTap),
+                )
+                Text(stringResource(R.string.home_line), style = Type.Body, modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 12.dp))
+                MainButton(stringResource(R.string.home_check), onClick = onCheck, trailingArrow = true, modifier = Modifier.fillMaxWidth())
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    GlassButton(stringResource(R.string.home_record), onClick = onRecord, modifier = Modifier.weight(1f))
+                    GlassButton(stringResource(R.string.home_sample), onClick = onSample, modifier = Modifier.weight(1f))
+                }
+                Text(
+                    stringResource(R.string.home_foot), style = Type.Small, textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                )
+            }
+        }
+    }
+}

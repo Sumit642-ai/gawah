@@ -134,4 +134,76 @@
     <string name="c_gold_use">Your record, values</string>
     <string name="c_paper_use">Entry that differs</string>
     <string name="c_match_use">Entry that matches</string>
+
+    <!-- ===== Phase 2 screens ===== -->
+    <string name="scan_all">All five read.</string>
+    <string name="scan_now_check">Now check them with me</string>
+    <string name="scan_some">Some were not read.</string>
+    <string name="scan_tap">Tap the screen to read the paper.</string>
+    <string name="scan_reading">Reading the paper</string>
+    <string name="scan_no_camera">The camera is not allowed. You can type it or pick a photo.</string>
+    <string name="scan_allow">Allow camera</string>
+    <string name="scan_pick">Pick a photo</string>
+    <string name="scan_failed">Nothing could be read. Try again with more light, or type it.</string>
+    <string name="scan_paper_desc">Photo of the paper</string>
+    <string name="capture_tap">Tap the screen to take the photo.</string>
+    <string name="capture_record">Your gold</string>
+    <string name="capture_hallmark">The hallmark, up close</string>
+
+    <string name="confirm_sentence">The paper says {0} gold, {1} in all, with {2} of stones and {3} of gold. The loan is {4}. There {5} of it. Gold is {6} a gram.</string>
+    <string name="v_carat">%1$d carat</string>
+    <string name="v_grams">%1$s g</string>
+    <string name="v_photo_yes">is a photo</string>
+    <string name="v_photo_no">is no photo</string>
+    <string name="v_not_read">not read</string>
+    <string name="v_cant_read">can’t read</string>
+    <string name="v_not_on_paper">not on paper</string>
+    <string name="v_not_typed">not typed</string>
+    <string name="on_paper">On the paper: %1$s</string>
+    <string name="n_carat">Purity</string>
+    <string name="n_gross">Gross weight</string>
+    <string name="n_stones">Stones</string>
+    <string name="n_net">Net weight</string>
+    <string name="n_loan">Loan</string>
+    <string name="n_photo">Photo</string>
+    <string name="price_label">Today’s 22 carat price</string>
+    <string name="price_you_type">You type this</string>
+    <string name="mark_cant_read">Can’t read</string>
+    <string name="mark_not_on_paper">Not on paper</string>
+    <string name="confirm_pending">Fill this, or mark it can’t read.</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="type_number">Type a number</string>
+    <string name="done">Done</string>
+
+    <string name="result_n_differ_a">%1$d entries</string>
+    <string name="result_n_differ_b">differ.</string>
+    <string name="result_norecord_a">Your record is</string>
+    <string name="result_norecord_b">not saved yet.</string>
+    <string name="result_norecord_line">Record your gold at home, and next time this paper can be compared with it.</string>
+    <string name="big_weights_you">g, gross less stones</string>
+    <string name="big_weights_they">g, written as net</string>
+    <string name="big_limit_you">most you can borrow</string>
+    <string name="big_limit_they">loan on their paper</string>
+    <string name="big_missing">not on their paper</string>
+    <string name="big_unknown">could not be compared</string>
+    <string name="ask_none_match">Nothing differs. Keep this paper with your record.</string>
+    <string name="ask_none_cant">Nothing clear to ask. Some entries could not be compared.</string>
+    <string name="item_carat">carat</string>
+    <string name="item_gross">gross weight</string>
+    <string name="item_stones">stone weight</string>
+    <string name="item_net">net weight</string>
+    <string name="item_photo">photo of the gold</string>
+    <string name="item_loan">loan amount</string>
+    <string name="voice_missing">No voice for this language on this phone. Tap to open voice settings.</string>
+
+    <string name="record_take">Take photo</string>
+    <string name="record_delete">Delete record</string>
+    <string name="record_deleted">Record deleted.</string>
+    <string name="record_saved">Saved on this phone.</string>
+    <string name="record_photo_desc">Your photo of the gold</string>
+    <string name="record_no_photo">No photo yet</string>
+    <string name="hallmark_field">Purity on the hallmark, e.g. 22K916</string>
+    <string name="hallmark_bad">Type a carat (14 to 24) or a stamp like 916.</string>
+    <string name="hallmark_desc">Your hallmark photo</string>
 </resources>

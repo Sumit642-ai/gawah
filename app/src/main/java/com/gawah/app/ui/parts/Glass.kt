@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
@@ -109,5 +111,27 @@ fun Modifier.ellipticGlow(
             val right = center.x + (w - center.x) / scaleX
             drawRect(brush, topLeft = Offset(left, 0f), size = Size(right - left, h))
         }
+    }
+}
+
+/**
+ * Column that fills the screen and spreads its children with [arrangement];
+ * when the content is taller (big fonts, small phones) it scrolls instead of cutting text.
+ */
+@Composable
+fun FitColumn(
+    modifier: Modifier = Modifier,
+    arrangement: androidx.compose.foundation.layout.Arrangement.Vertical = androidx.compose.foundation.layout.Arrangement.SpaceBetween,
+    content: @Composable androidx.compose.foundation.layout.ColumnScope.(maxHeight: androidx.compose.ui.unit.Dp) -> Unit,
+) {
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+        val h = maxHeight
+        androidx.compose.foundation.layout.Column(
+            Modifier
+                .verticalScroll(androidx.compose.foundation.rememberScrollState())
+                .heightIn(min = h)
+                .then(modifier),
+            verticalArrangement = arrangement,
+        ) { content(h) }
     }
 }
