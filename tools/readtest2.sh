@@ -10,10 +10,15 @@ mkdir -p shots2
 adb install -r "$APK"
 adb shell am start -S -W -n $PKG/.MainActivity --es gawah.screen readtest2 --es gawah.lang en >/dev/null
 result() { adb shell run-as $PKG cat files/readtest2.txt 2>/dev/null; }
-for i in $(seq 1 200); do
+# Up to 60 minutes (240 papers at about 5 s each need about 20). Stop early if the app has died.
+for i in $(seq 1 360); do
   r=$(result)
   echo "$r" | grep -qE "readtest2 (DONE|FAILED)" && break
   [ $((i % 6)) -eq 0 ] && echo "after $((i / 6)) min: $(echo "$r" | grep -c '\.jpg') papers"
+  if [ "$i" -gt 6 ] && [ -z "$(adb shell pidof $PKG 2>/dev/null | tr -d '\r')" ]; then
+    echo "::warning title=Big reading test::the app is not running after $((i / 6)) min"
+    break
+  fi
   sleep 10
 done
 result > shots2/readtest2.txt
@@ -33,3 +38,8 @@ adb exec-out screencap -p > shots2/end.png
 { echo "Gawah log:"; adb logcat -d -s Gawah:I AndroidRuntime:E | tail -400; } > shots2/logcat.txt
 { echo "Crashes (FATAL EXCEPTION count):"; adb logcat -d -s AndroidRuntime:E | grep -c "FATAL EXCEPTION" || true; } > shots2/crashes.txt
 tail -3 shots2/readtest2.txt
+echo "::notice title=Big reading test::$(grep -c '\.jpg' shots2/readtest2.txt) papers read; $(grep -E 'readtest2 (DONE|FAILED)' shots2/readtest2.txt | head -1)"
+echo "::notice title=Original 20::$(grep -E 'readtest (DONE|FAILED)' shots2/readtest.txt | head -1)"
+echo "::notice title=Crashes::$(tail -1 shots2/crashes.txt); last log lines: $(grep -E 'FATAL|Exception' shots2/logcat.txt | head -3 | tr '\n' ' ')"
+# GitHub refuses empty files in a release.
+find shots2 -type f -empty -print -delete
