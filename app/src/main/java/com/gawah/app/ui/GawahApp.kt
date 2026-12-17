@@ -50,11 +50,31 @@ fun GawahApp(
     speaker: Speaker,
     blur: Pair<Boolean, Boolean>,
     onToggleBlur: () -> Unit,
+    debugScreen: String? = null,
 ) {
     val nav = rememberNavController()
     val model: GawahModel = viewModel()
     val record by model.record.collectAsStateWithLifecycle()
     val context = LocalContext.current
+
+    // Debug builds only: open one screen of the sample path directly, for CI screenshots.
+    if (debugScreen != null) {
+        androidx.compose.runtime.LaunchedEffect(debugScreen) {
+            when (debugScreen) {
+                "record" -> { model.openRecord(); nav.go(Routes.RECORD) }
+                "scan" -> { model.startCheck(sample = true); nav.go("scan/1") }
+                "parts" -> nav.go(Routes.PARTS)
+                "next" -> nav.go(Routes.NEXT)
+                "confirm", "result" -> {
+                    model.startCheck(sample = true)
+                    val bmp = Images.fromAsset(context, "sample_certificate.png")
+                    model.setScan(bmp, bmp?.let { com.gawah.app.ui.screens.readPaper(it) })
+                    nav.go(Routes.CONFIRM)
+                    if (debugScreen == "result") { model.confirm(); nav.go(Routes.RESULT) }
+                }
+            }
+        }
+    }
 
     NavHost(nav, startDestination = Routes.HOME) {
         composable(Routes.HOME) {

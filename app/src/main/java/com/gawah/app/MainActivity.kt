@@ -38,6 +38,12 @@ class MainActivity : ComponentActivity() {
         )
         super.onCreate(savedInstanceState)
         language = loadLanguage()
+        // Debug builds only: CI opens screens directly to take screenshots.
+        val debugScreen = if (BuildConfig.DEBUG) intent.getStringExtra("gawah.screen") else null
+        if (BuildConfig.DEBUG) when (intent.getStringExtra("gawah.lang")) {
+            "hi" -> language = AppLanguage.Hindi
+            "en" -> language = AppLanguage.English
+        }
         canBlur = blurSupported(this)
         blurOn = canBlur && prefs.getBoolean("blur", true)
         reduceMotion = systemReducesMotion(this)
@@ -55,6 +61,7 @@ class MainActivity : ComponentActivity() {
                             blurOn = !blurOn
                             prefs.edit().putBoolean("blur", blurOn).apply()
                         },
+                        debugScreen = debugScreen,
                     )
                 }
             }
