@@ -101,7 +101,26 @@ fun systemReducesMotion(context: Context): Boolean =
     Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
 
 // ---- Language ----
-enum class AppLanguage(val tag: String) { English("en-IN"), Hindi("hi-IN") }
+/** Screen and voice language. [native] is the name in its own script, shown in the picker. */
+enum class AppLanguage(val tag: String, val native: String) {
+    English("en-IN", "English"),
+    Hindi("hi-IN", "हिन्दी"),
+    Marathi("mr-IN", "मराठी"),
+    Bengali("bn-IN", "বাংলা"),
+    Tamil("ta-IN", "தமிழ்"),
+    Telugu("te-IN", "తెలుగు"),
+    Kannada("kn-IN", "ಕನ್ನಡ"),
+    Malayalam("ml-IN", "മലയാളം");
+
+    val code: String get() = tag.substringBefore('-')
+
+    companion object {
+        fun of(code: String?): AppLanguage? = entries.firstOrNull { it.code == code }
+    }
+}
+
+/** The Indian language the person last chose: the other side of every English switch. */
+val LocalRegional = staticCompositionLocalOf { AppLanguage.Hindi }
 
 private class LocalizedContext(base: Context, private val res: Resources) : ContextWrapper(base) {
     override fun getResources(): Resources = res

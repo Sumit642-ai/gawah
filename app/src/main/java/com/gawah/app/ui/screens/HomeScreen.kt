@@ -44,7 +44,7 @@ import com.gawah.app.ui.gallery.TwoPartTitle
 import com.gawah.app.ui.parts.FitColumn
 import com.gawah.app.ui.parts.GlassButton
 import com.gawah.app.ui.parts.MainButton
-import com.gawah.app.ui.parts.PillSwitch
+import com.gawah.app.ui.parts.LanguageSwitch
 import com.gawah.app.ui.parts.Room
 import com.gawah.app.ui.parts.ellipticGlow
 import com.gawah.app.ui.theme.AppLanguage
@@ -79,12 +79,7 @@ fun HomeScreen(
             Row(Modifier.fillMaxWidth().padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.wordmark), style = Type.Wordmark)
                 Spacer(Modifier.weight(1f))
-                PillSwitch(
-                    options = listOf(stringResource(R.string.lang_english), stringResource(R.string.lang_hindi)),
-                    selected = if (language == AppLanguage.Hindi) 1 else 0,
-                    onSelect = { onLanguage(if (it == 1) AppLanguage.Hindi else AppLanguage.English) },
-                    modifier = Modifier.width(184.dp),
-                )
+                LanguageSwitch(language, onLanguage)
             }
 
             // The bangle drifts in front of the large, faint word गवाह.

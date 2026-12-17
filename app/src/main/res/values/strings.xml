@@ -225,4 +225,5 @@
     <string name="rt_wrong_list">Read wrong</string>
     <string name="rt_parts">Parts</string>
     <string name="rt_failed">Could not open the test papers.</string>
+    <string name="lang_choose">Choose a language</string>
 </resources>

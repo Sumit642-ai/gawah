@@ -17,12 +17,14 @@ import com.gawah.app.ui.parts.LocalGlassBlur
 import com.gawah.app.ui.parts.blurSupported
 import com.gawah.app.ui.theme.AppLanguage
 import com.gawah.app.ui.theme.GawahTheme
+import com.gawah.app.ui.theme.LocalRegional
 import com.gawah.app.ui.theme.systemReducesMotion
 import java.util.Locale
 
 class MainActivity : ComponentActivity() {
 
     private var language by mutableStateOf(AppLanguage.English)
+    private var regional by mutableStateOf(AppLanguage.Hindi)
     private var reduceMotion by mutableStateOf(false)
     private var blurOn by mutableStateOf(true)
     private var canBlur = true
@@ -41,10 +43,9 @@ class MainActivity : ComponentActivity() {
         // Debug builds only: CI opens screens directly to take screenshots. Only on a fresh start,
         // so a rotation or a restore after the app was stopped behaves as it would for a person.
         val debugScreen = if (BuildConfig.DEBUG && savedInstanceState == null) intent.getStringExtra("gawah.screen") else null
-        if (BuildConfig.DEBUG) when (intent.getStringExtra("gawah.lang")) {
-            "hi" -> language = AppLanguage.Hindi
-            "en" -> language = AppLanguage.English
-        }
+        if (BuildConfig.DEBUG) AppLanguage.of(intent.getStringExtra("gawah.lang"))?.let { language = it }
+        regional = AppLanguage.of(prefs.getString("regional", null)) ?: AppLanguage.Hindi
+        if (language != AppLanguage.English) regional = language
         canBlur = blurSupported(this)
         blurOn = canBlur && prefs.getBoolean("blur", true)
         reduceMotion = systemReducesMotion(this)
@@ -52,7 +53,7 @@ class MainActivity : ComponentActivity() {
         speaker.setLanguage(language)
         setContent {
             GawahTheme(language = language, reduceMotion = reduceMotion) {
-                CompositionLocalProvider(LocalGlassBlur provides blurOn) {
+                CompositionLocalProvider(LocalGlassBlur provides blurOn, LocalRegional provides regional) {
                     GawahApp(
                         language = language,
                         onLanguage = ::chooseLanguage,
@@ -80,16 +81,16 @@ class MainActivity : ComponentActivity() {
         super.onDestroy()
     }
 
-    /** Hindi if the phone is in Hindi, else English; the user's choice is remembered. */
-    private fun loadLanguage(): AppLanguage = when (prefs.getString("lang", null)) {
-        "hi" -> AppLanguage.Hindi
-        "en" -> AppLanguage.English
-        else -> if (Locale.getDefault().language == "hi") AppLanguage.Hindi else AppLanguage.English
-    }
+    /** The phone's language if the app has it, else English; the user's choice is remembered. */
+    private fun loadLanguage(): AppLanguage =
+        AppLanguage.of(prefs.getString("lang", null))
+            ?: AppLanguage.of(Locale.getDefault().language)
+            ?: AppLanguage.English
 
     private fun chooseLanguage(l: AppLanguage) {
         language = l
-        prefs.edit().putString("lang", if (l == AppLanguage.Hindi) "hi" else "en").apply()
+        if (l != AppLanguage.English) regional = l
+        prefs.edit().putString("lang", l.code).putString("regional", regional.code).apply()
         speaker.setLanguage(l)
     }
 }

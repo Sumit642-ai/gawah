@@ -36,6 +36,12 @@ for lang in en hi; do
   done
 done
 
+# ---- 1b. The other Indian languages: Home and Result, to check every script draws ----
+for lang in mr bn ta te kn ml; do
+  open_screen home $lang; shot "$lang-home"
+  open_screen result $lang; shot "$lang-result"
+done
+
 # ---- 2. Big text: every screen at font scale 1.3 ----
 adb shell settings put system font_scale 1.3
 for screen in home record scan confirm result next; do

@@ -172,9 +172,10 @@ fun ResultScreen(
         FitColumn(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 18.dp)) { screenH ->
             Column(Modifier.padding(horizontal = 6.dp)) {
                 TopBar(onBack = onBack) {
+                    val regional = com.gawah.app.ui.theme.LocalRegional.current
                     GlassPill(
-                        stringResource(if (language == AppLanguage.Hindi) R.string.lang_english else R.string.lang_hindi),
-                        onClick = { onLanguage(if (language == AppLanguage.Hindi) AppLanguage.English else AppLanguage.Hindi) },
+                        if (language == AppLanguage.English) regional.native else AppLanguage.English.native,
+                        onClick = { onLanguage(if (language == AppLanguage.English) regional else AppLanguage.English) },
                     )
                 }
                 Spacer(Modifier.height((screenH * 0.18f).coerceIn(70.dp, 150.dp)))

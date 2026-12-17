@@ -138,12 +138,7 @@ fun PartsGallery(a: GalleryActions) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 RoundGlassButton(GIcons.Back, stringResource(R.string.back), onClick = {})
                 Spacer(Modifier.weight(1f))
-                PillSwitch(
-                    options = listOf(stringResource(R.string.lang_english), stringResource(R.string.lang_hindi)),
-                    selected = if (a.language == AppLanguage.Hindi) 1 else 0,
-                    onSelect = { a.onLanguage(if (it == 1) AppLanguage.Hindi else AppLanguage.English) },
-                    modifier = Modifier.width(184.dp),
-                )
+                com.gawah.app.ui.parts.LanguageSwitch(a.language, a.onLanguage)
             }
             Spacer(Modifier.height(220.dp))
             TwoPartTitle(stringResource(R.string.home_title_a), stringResource(R.string.home_title_b), Type.HomeTitle, modifier = Modifier.padding(horizontal = 4.dp))
