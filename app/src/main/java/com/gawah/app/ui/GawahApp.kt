@@ -115,8 +115,11 @@ fun GawahApp(
         }
         composable(Routes.SCAN) { entry ->
             val sample = entry.arguments?.getString("sample") == "1"
+            val bmp = model.scanBitmap
+            val read = model.parsed
             ScanScreen(
                 sample = sample,
+                alreadyRead = if (bmp != null && read != null) bmp to read else null,
                 onBack = { nav.popBackStack() },
                 onResult = model::setScan,
                 onTypeIt = { model.typeIt(); nav.go(Routes.CONFIRM) },
@@ -140,6 +143,8 @@ fun GawahApp(
         composable(Routes.RESULT) {
             val o = model.outcome
             val p = model.outcomePaper
+            // A record saved from this screen ("not saved yet") is compared straight away.
+            androidx.compose.runtime.LaunchedEffect(record) { if (!model.isSample && model.outcomePaper != null) model.confirm() }
             if (o != null && p != null) {
                 DisposableEffect(Unit) { onDispose { speaker.stop() } }
                 ResultScreen(

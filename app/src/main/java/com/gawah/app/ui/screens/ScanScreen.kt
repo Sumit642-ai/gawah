@@ -96,7 +96,13 @@ private enum class ScanPhase { Live, Reading, Done, Failed }
 /** Reads a bitmap with the on-phone recogniser and parses the five entries. */
 suspend fun readPaper(bitmap: Bitmap): ParsedPaper? {
     val t0 = android.os.SystemClock.elapsedRealtime()
-    return runCatching { PaperParser.parse(Ocr.read(bitmap)) }
+    return runCatching {
+        val lines = Ocr.read(bitmap)
+        if (com.gawah.app.BuildConfig.DEBUG) lines.forEach {
+            android.util.Log.d("Gawah", "line '${it.text}' [${it.left},${it.top},${it.right},${it.bottom}]")
+        }
+        PaperParser.parse(lines)
+    }
         .onSuccess { android.util.Log.i("Gawah", "read ${it.count} of 5 in ${android.os.SystemClock.elapsedRealtime() - t0} ms") }
         .onFailure { android.util.Log.w("Gawah", "reading failed", it) }
         .getOrNull()
@@ -105,6 +111,7 @@ suspend fun readPaper(bitmap: Bitmap): ParsedPaper? {
 @Composable
 fun ScanScreen(
     sample: Boolean,
+    alreadyRead: Pair<Bitmap, ParsedPaper>?,
     onBack: () -> Unit,
     onResult: (Bitmap?, ParsedPaper?) -> Unit,
     onTypeIt: () -> Unit,
@@ -115,10 +122,11 @@ fun ScanScreen(
     val reduce = LocalReduceMotion.current
     val camera = remember { CameraHolder() }
     val permission = rememberCameraPermission()
-    var phase by remember { mutableStateOf(if (sample) ScanPhase.Reading else ScanPhase.Live) }
-    var bitmap by remember { mutableStateOf<Bitmap?>(null) }
-    var parsed by remember { mutableStateOf<ParsedPaper?>(null) }
-    var lit by remember { mutableIntStateOf(0) }
+    // Coming back from Confirm keeps what was read (and the user's corrections).
+    var phase by remember { mutableStateOf(if (alreadyRead != null) ScanPhase.Done else if (sample) ScanPhase.Reading else ScanPhase.Live) }
+    var bitmap by remember { mutableStateOf(alreadyRead?.first) }
+    var parsed by remember { mutableStateOf(alreadyRead?.second) }
+    var lit by remember { mutableIntStateOf(alreadyRead?.second?.count ?: 0) }
     var torch by remember { mutableStateOf(false) }
 
     fun process(b: Bitmap?) {
@@ -136,6 +144,7 @@ fun ScanScreen(
 
     // Sample: the bundled made-up certificate, read for real by the on-phone recogniser.
     LaunchedEffect(sample) {
+        if (alreadyRead != null) return@LaunchedEffect
         if (sample) process(Images.fromAsset(context, "sample_certificate.png"))
         else if (!permission.granted && !permission.asked) permission.request()
     }
