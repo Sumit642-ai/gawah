@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- soft shadow under the ring -->
+    <path android:fillColor="#59000000" android:pathData="M30,77a24,4 0,1 0,48 0a24,4 0,1 0,-48 0z" />
+    <!-- the ring: an outer and an inner ellipse; the inner one is higher, so the band looks thicker at the front -->
+    <path android:fillType="evenOdd" android:pathData="M28,55a26,21.5 0,1 0,52 0a26,21.5 0,1 0,-52 0zM36.5,52.5a17.5,13 0,1 0,35 0a17.5,13 0,1 0,-35 0z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="32" android:startY="34"
+                android:endX="74" android:endY="78">
+                <item android:offset="0" android:color="#FFFFE9AE" />
+                <item android:offset="0.42" android:color="#FFF2C873" />
+                <item android:offset="0.78" android:color="#FFC08A3A" />
+                <item android:offset="1" android:color="#FF8A5A22" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- the inside of the band at the back, seen through the ring: darker gold, so it reads as a ring and not a letter -->
+    <path android:pathData="M36.5,52.5a17.5,13 0,0 1,35 0a17.5,6.5 0,0 0,-35 0z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="54" android:startY="39.5"
+                android:endX="54" android:endY="52.5">
+                <item android:offset="0" android:color="#FF6E4718" />
+                <item android:offset="1" android:color="#FFB98634" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- one highlight on the top left edge -->
+    <path android:strokeColor="#CCFFF6DC" android:strokeWidth="1.6" android:strokeLineCap="round"
+        android:pathData="M30.2,49.5A26,21.5 0,0 1,48 34.2" />
+</vector>

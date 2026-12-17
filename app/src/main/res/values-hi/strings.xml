@@ -198,6 +198,8 @@
     <string name="hallmark_field">हॉलमार्क पर शुद्धता, जैसे 22K916</string>
     <string name="hallmark_bad">कैरेट (14 से 24) या 916 जैसा नंबर लिखिए।</string>
     <string name="hallmark_desc">आपकी हॉलमार्क फ़ोटो</string>
+    <string name="record_save_failed">सहेजा नहीं जा सका। फ़ोन भरा हो सकता है। थोड़ी जगह खाली करके फिर कोशिश करें।</string>
+    <string name="photo_failed">फ़ोटो रखी नहीं जा सकी। फ़ोन भरा हो सकता है।</string>
     <!-- Hidden reading test (7 taps on the Home title) -->
     <string name="rt_title">पढ़ने की जाँच</string>
     <string name="rt_sub">ऐप में रखे 20 बनावटी काग़ज़ पढ़कर गिनता है कि कितना सही पढ़ा।</string>

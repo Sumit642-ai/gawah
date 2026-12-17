@@ -44,6 +44,18 @@ object Routes {
 
 private fun NavHostController.go(route: String) = navigate(route) { launchSingleTop = true }
 
+/**
+ * After Android stops the app in the background and the person comes back, the screen is
+ * restored but what was read is gone (it is never written to storage). Go back to Home
+ * instead of showing an empty screen.
+ */
+@Composable
+private fun BackHomeIfLost(nav: NavHostController, lost: Boolean) {
+    androidx.compose.runtime.LaunchedEffect(lost) {
+        if (lost) nav.navigate(Routes.HOME) { popUpTo(Routes.HOME) { inclusive = true }; launchSingleTop = true }
+    }
+}
+
 @Composable
 fun GawahApp(
     language: AppLanguage,
@@ -64,6 +76,8 @@ fun GawahApp(
             when (debugScreen) {
                 "record" -> { model.openRecord(); nav.go(Routes.RECORD) }
                 "scan" -> { model.startCheck(sample = true); nav.go("scan/1") }
+                "scanlive" -> { model.startCheck(sample = false); nav.go("scan/0") }
+                "recordsave" -> { model.openRecord(); nav.go(Routes.RECORD); model.saveRecord() }
                 "parts" -> nav.go(Routes.PARTS)
                 "readtest" -> nav.go("readtest/1")
                 "next" -> nav.go(Routes.NEXT)
@@ -99,6 +113,7 @@ fun GawahApp(
                 onHallmarkPhoto = { nav.go("capture/hallmark") },
                 onSave = model::saveRecord,
                 onSaved = { nav.popBackStack() },
+                saveState = model.saveState,
                 onDelete = model::deleteRecord,
                 onUndoDelete = model::undoDelete,
             )
@@ -117,6 +132,10 @@ fun GawahApp(
         }
         composable(Routes.SCAN) { entry ->
             val sample = entry.arguments?.getString("sample") == "1"
+            // Restored after the app was stopped: start this check again.
+            androidx.compose.runtime.LaunchedEffect(sample) {
+                if (model.isSample != sample && model.scanBitmap == null) model.startCheck(sample)
+            }
             val bmp = model.scanBitmap
             val read = model.parsed
             ScanScreen(
@@ -129,7 +148,8 @@ fun GawahApp(
             )
         }
         composable(Routes.CONFIRM) {
-            ConfirmScreen(
+            BackHomeIfLost(nav, model.slots.isEmpty())
+            if (model.slots.isNotEmpty()) ConfirmScreen(
                 slots = model.slots,
                 selected = model.selected,
                 canUndo = model.canUndo,
@@ -145,6 +165,7 @@ fun GawahApp(
         composable(Routes.RESULT) {
             val o = model.outcome
             val p = model.outcomePaper
+            BackHomeIfLost(nav, o == null || p == null)
             // A record saved from this screen ("not saved yet") is compared straight away.
             androidx.compose.runtime.LaunchedEffect(record) { if (!model.isSample && model.outcomePaper != null) model.confirm() }
             if (o != null && p != null) {

@@ -108,6 +108,10 @@ class Speaker(context: Context) {
     private var language = AppLanguage.English
     private val app = context.applicationContext
     private var tts: TextToSpeech? = null
+    private val main = android.os.Handler(android.os.Looper.getMainLooper())
+
+    /** The speech engine reports from its own thread; the screen state changes on the main one. */
+    private fun post(s: State) { main.post { state = s } }
 
     init { start() }
 
@@ -116,11 +120,11 @@ class Speaker(context: Context) {
         tts = TextToSpeech(app) { status ->
             if (status != TextToSpeech.SUCCESS) { state = State.Failed; return@TextToSpeech }
             tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-                override fun onStart(id: String?) { state = State.Speaking }
-                override fun onDone(id: String?) { state = State.Ready }
-                override fun onStop(id: String?, interrupted: Boolean) { state = State.Ready }
+                override fun onStart(id: String?) = post(State.Speaking)
+                override fun onDone(id: String?) = post(State.Ready)
+                override fun onStop(id: String?, interrupted: Boolean) = post(State.Ready)
                 @Deprecated("Deprecated in Java")
-                override fun onError(id: String?) { state = State.Ready }
+                override fun onError(id: String?) = post(State.Ready)
             })
             state = State.Ready
             setLanguage(language)
@@ -132,8 +136,13 @@ class Speaker(context: Context) {
         val engine = tts ?: return
         if (state == State.Starting || state == State.Failed) return
         if (state == State.Speaking) engine.stop()
-        state = when (engine.setLanguage(Locale.forLanguageTag(l.tag))) {
-            TextToSpeech.LANG_MISSING_DATA, TextToSpeech.LANG_NOT_SUPPORTED -> State.Missing
+        val result = runCatching { engine.setLanguage(Locale.forLanguageTag(l.tag)) }.getOrDefault(TextToSpeech.LANG_NOT_SUPPORTED)
+        // A voice can be listed but not downloaded yet; this app cannot download it, so it counts as missing.
+        val notInstalled = runCatching {
+            engine.voice?.features?.contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED) == true
+        }.getOrDefault(false)
+        state = when {
+            result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED || notInstalled -> State.Missing
             else -> State.Ready
         }
     }
@@ -144,7 +153,7 @@ class Speaker(context: Context) {
             State.Speaking -> { tts?.stop(); state = State.Ready }
             State.Missing -> openVoiceSettings(context)
             State.Failed -> start()
-            State.Ready -> tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "q")
+            State.Ready -> if (tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "q") == TextToSpeech.ERROR) setLanguage(language)
             State.Starting -> Unit
         }
     }

@@ -1,38 +1,104 @@
 #!/bin/bash
-# Runs inside the CI emulator: opens each screen of the sample path and saves a screenshot.
+# Runs inside the CI emulator (debug build). Takes a screenshot of every screen, then runs the
+# robustness tests from the brief: font scale 1.3, rotation, app stopped mid-way, camera
+# permission refused, airplane mode, the hidden reading test, and a full phone (last).
+# Results: shots/*.png, shots/log.txt (crashes and app log), shots/robustness.txt.
 set -u
 APK=app/build/outputs/apk/debug/app-debug.apk
+PKG=com.gawah.app
 mkdir -p shots
+R=shots/robustness.txt
+: > "$R"
+note() { echo "$*" | tee -a "$R"; }
+
 adb install -r "$APK"
 adb shell settings put system font_scale 1.0
+adb shell settings put system accelerometer_rotation 0
+adb shell settings put system user_rotation 0
+
+# Screens that read the sample paper need time: the reader loads its model on each fresh start.
+wait_for() { case "$1" in scan|confirm|result) sleep 40 ;; *) sleep 6 ;; esac; }
+open_screen() { # screen lang
+  local extra=""
+  [ "$1" != home ] && extra="--es gawah.screen $1"
+  adb shell am start -S -W -n $PKG/.MainActivity $extra --es gawah.lang "$2" >/dev/null
+  wait_for "$1"
+}
+shot() { adb exec-out screencap -p > "shots/$1.png"; echo "saved shots/$1.png"; }
+crashes() { adb logcat -d -s AndroidRuntime:E | grep -c "FATAL EXCEPTION" || true; }
+
+# ---- 1. Every screen, English and Hindi ----
 for lang in en hi; do
   for screen in home record scan confirm result next parts; do
-    if [ "$screen" = home ]; then extra=""; else extra="--es gawah.screen $screen"; fi
-    adb shell am start -S -W -n com.gawah.app/.MainActivity $extra --es gawah.lang $lang >/dev/null
-    if [ "$screen" = scan ] || [ "$screen" = result ] || [ "$screen" = confirm ]; then sleep 40; else sleep 6; fi
-    adb exec-out screencap -p > "shots/$lang-$screen.png"
-    echo "saved shots/$lang-$screen.png"
+    open_screen $screen $lang; shot "$lang-$screen"
   done
 done
-# Big text check: Home and Result at font scale 1.3
+
+# ---- 2. Big text: every screen at font scale 1.3 ----
 adb shell settings put system font_scale 1.3
-for screen in home result; do
-  if [ "$screen" = home ]; then extra=""; else extra="--es gawah.screen $screen"; fi
-  adb shell am start -S -W -n com.gawah.app/.MainActivity $extra --es gawah.lang en >/dev/null
-  sleep 40
-  adb exec-out screencap -p > "shots/en-$screen-font130.png"
+for screen in home record scan confirm result next; do
+  open_screen $screen en; shot "en-$screen-font130"
 done
 adb shell settings put system font_scale 1.0
-# Hidden reading test: all 20 made-up certificates. Wait for the DONE line (up to 25 minutes).
-adb shell am start -S -W -n com.gawah.app/.MainActivity --es gawah.screen readtest --es gawah.lang en >/dev/null
+note "font scale 1.3: screenshots en-*-font130.png, crashes so far: $(crashes)"
+
+# ---- 3. Rotation ----
+adb shell settings put system user_rotation 1
+for screen in home record confirm result next; do
+  open_screen $screen en; shot "land-$screen"
+done
+adb shell settings put system user_rotation 0
+# Turn the phone while a result is open: the result must stay.
+open_screen result en
+adb shell settings put system user_rotation 1; sleep 5; shot "rotate-live-result-land"
+adb shell settings put system user_rotation 0; sleep 5; shot "rotate-live-result-back"
+note "rotation: land-*.png and rotate-live-result-*.png, crashes so far: $(crashes)"
+
+# ---- 4. App stopped by Android mid-way, then reopened ----
+open_screen result en
+adb shell input keyevent KEYCODE_HOME; sleep 3
+adb shell am kill $PKG; sleep 2
+alive=$(adb shell pidof $PKG || true)
+adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 8
+shot "process-death-reopened"
+note "app stopped on Result (process left: '${alive}'), reopened: process-death-reopened.png should be Home. crashes so far: $(crashes)"
+
+# ---- 5. Camera permission refused ----
+adb shell pm revoke $PKG android.permission.CAMERA || true
+adb shell pm clear-permission-flags $PKG android.permission.CAMERA user-set user-fixed 2>/dev/null || true
+open_screen scanlive en; sleep 2; shot "camera-asking"
+adb shell input keyevent KEYCODE_BACK; sleep 3; shot "camera-refused"
+note "camera refused: camera-asking.png (system question), camera-refused.png (app explains, offers gallery and typing). crashes so far: $(crashes)"
+
+# ---- 6. Airplane mode: the whole sample path works ----
+adb shell cmd connectivity airplane-mode enable || true
+sleep 3
+open_screen result en; shot "airplane-result"
+adb shell cmd connectivity airplane-mode disable || true
+note "airplane mode: airplane-result.png. crashes so far: $(crashes)"
+
+# ---- 7. Hidden reading test: all 20 made-up certificates. Wait for the DONE line (up to 25 minutes). ----
+adb shell am start -S -W -n $PKG/.MainActivity --es gawah.screen readtest --es gawah.lang en >/dev/null
 for i in $(seq 1 150); do
   adb logcat -d -s Gawah:I | grep -q "readtest DONE" && break
   sleep 10
 done
-adb exec-out screencap -p > shots/en-readtest.png
-adb shell input swipe 500 1800 500 600 300
-sleep 2
-adb exec-out screencap -p > shots/en-readtest-2.png
+shot en-readtest
 adb logcat -d -s Gawah:I | grep readtest > shots/readtest.txt || true
+
+# ---- 8. Launcher icon ----
+adb shell input keyevent KEYCODE_HOME; sleep 2
+adb shell input swipe 540 2000 540 600 300; sleep 3
+shot launcher
+
+# ---- 9. Full phone (last: it can upset the emulator) ----
+adb shell "dd if=/dev/zero of=/data/local/tmp/fill bs=8388608 2>/dev/null; true"
+note "storage: $(adb shell df -h /data | tail -1)"
+open_screen recordsave en; sleep 4; shot "storage-full-record"
+open_screen home en; shot "storage-full-home"
+adb shell rm -f /data/local/tmp/fill
+note "full phone: storage-full-record.png should say it could not save. crashes so far: $(crashes)"
+
 adb logcat -d -s AndroidRuntime:E Gawah:* > shots/log.txt || true
+note "total crashes (FATAL EXCEPTION): $(crashes)"
 ls -la shots

@@ -25,6 +25,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -47,7 +48,16 @@ data class RecordDraft(
 class GawahModel(app: Application) : AndroidViewModel(app) {
     private val dao = GawahDb.get(app).records()
 
-    val record: StateFlow<RecordEntity?> = dao.observe().stateIn(viewModelScope, SharingStarted.Eagerly, null)
+    // If the database cannot be opened (for example, the phone is full), behave as if no record was saved.
+    val record: StateFlow<RecordEntity?> = dao.observe()
+        .catch { android.util.Log.w("Gawah", "record store failed", it); emit(null) }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    enum class SaveState { Idle, Saving, Saved, Failed }
+
+    /** Whether the last Save worked. "Saved" is only shown after the record is really written. */
+    var saveState by mutableStateOf(SaveState.Idle)
+        private set
 
     // ---------------- Record ----------------
 
@@ -56,6 +66,7 @@ class GawahModel(app: Application) : AndroidViewModel(app) {
 
     /** Load the saved record (if any) into the draft when opening the Record screen. */
     fun openRecord() {
+        saveState = SaveState.Idle
         val r = record.value
         draft = if (r == null) RecordDraft() else RecordDraft(
             caratIndex = WheelValues.CARATS.indexOf(r.carat).coerceAtLeast(0),
@@ -75,9 +86,14 @@ class GawahModel(app: Application) : AndroidViewModel(app) {
         val d = draft
         val app = getApplication<Application>()
         val old = record.value
+        if (saveState == SaveState.Saving) return
+        saveState = SaveState.Saving
         viewModelScope.launch {
+            try {
             val photo = Files.keep(app, d.photoPath)
             val hallmark = Files.keep(app, d.hallmarkPath)
+            // The photos have moved: point the draft at them, so a retry after a failure still has them.
+            draft = draft.copy(photoPath = photo, hallmarkPath = hallmark)
             dao.put(
                 RecordEntity(
                     carat = WheelValues.CARATS[d.caratIndex],
@@ -94,6 +110,12 @@ class GawahModel(app: Application) : AndroidViewModel(app) {
                 if (old.photoPath != photo) Files.delete(old.photoPath)
                 if (old.hallmarkPath != hallmark) Files.delete(old.hallmarkPath)
             }
+            saveState = SaveState.Saved
+            } catch (e: Exception) {
+                // Usually a full phone. Nothing is lost: the draft is still on screen.
+                android.util.Log.w("Gawah", "save failed", e)
+                saveState = SaveState.Failed
+            }
         }
     }
 
@@ -106,7 +128,7 @@ class GawahModel(app: Application) : AndroidViewModel(app) {
         val r = record.value ?: return
         recentlyDeleted = r
         deleteJob?.cancel()
-        viewModelScope.launch { dao.clear() }
+        viewModelScope.launch { runCatching { dao.clear() } }
         draft = RecordDraft()
         deleteJob = viewModelScope.launch {
             delay(5_000)
@@ -120,7 +142,7 @@ class GawahModel(app: Application) : AndroidViewModel(app) {
         val r = recentlyDeleted ?: return
         deleteJob?.cancel()
         recentlyDeleted = null
-        viewModelScope.launch { dao.put(r) }
+        viewModelScope.launch { runCatching { dao.put(r) } }
         draft = RecordDraft(
             caratIndex = WheelValues.CARATS.indexOf(r.carat).coerceAtLeast(0),
             weightTenths = r.grossMg / 100, stonesTenths = r.stonesMg / 100,

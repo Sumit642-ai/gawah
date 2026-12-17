@@ -38,8 +38,9 @@ class MainActivity : ComponentActivity() {
         )
         super.onCreate(savedInstanceState)
         language = loadLanguage()
-        // Debug builds only: CI opens screens directly to take screenshots.
-        val debugScreen = if (BuildConfig.DEBUG) intent.getStringExtra("gawah.screen") else null
+        // Debug builds only: CI opens screens directly to take screenshots. Only on a fresh start,
+        // so a rotation or a restore after the app was stopped behaves as it would for a person.
+        val debugScreen = if (BuildConfig.DEBUG && savedInstanceState == null) intent.getStringExtra("gawah.screen") else null
         if (BuildConfig.DEBUG) when (intent.getStringExtra("gawah.lang")) {
             "hi" -> language = AppLanguage.Hindi
             "en" -> language = AppLanguage.English

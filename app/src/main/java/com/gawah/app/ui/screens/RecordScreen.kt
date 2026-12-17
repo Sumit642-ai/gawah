@@ -93,12 +93,14 @@ fun RecordScreen(
     onHallmarkPhoto: () -> Unit,
     onSave: () -> Unit,
     onSaved: () -> Unit,
+    saveState: com.gawah.app.ui.GawahModel.SaveState,
     onDelete: () -> Unit,
     onUndoDelete: () -> Unit,
 ) {
     val photo = rememberPhoto(draft.photoPath)
     val hallmark = rememberPhoto(draft.hallmarkPath)
-    var justSaved by remember { mutableStateOf(false) }
+    val justSaved = saveState == com.gawah.app.ui.GawahModel.SaveState.Saved
+    val saveFailed = saveState == com.gawah.app.ui.GawahModel.SaveState.Failed
     LaunchedEffect(justSaved) { if (justSaved) { delay(900); onSaved() } }
 
     Room(
@@ -150,6 +152,12 @@ fun RecordScreen(
                         modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, textAlign = TextAlign.Center,
                     )
                 }
+                if (saveFailed) {
+                    Text(
+                        stringResource(R.string.record_save_failed), style = Type.Body.copy(color = Palette.TheirPaper),
+                        modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, textAlign = TextAlign.Center,
+                    )
+                }
                 if (saved != null && !justSaved) {
                     GlassPill(stringResource(R.string.record_delete), onClick = onDelete, modifier = Modifier.align(Alignment.CenterHorizontally))
                 }
@@ -160,7 +168,7 @@ fun RecordScreen(
                     )
                     MainButton(
                         stringResource(R.string.record_save),
-                        onClick = { onSave(); justSaved = true },
+                        onClick = onSave,
                         modifier = Modifier.weight(0.55f),
                     )
                 }

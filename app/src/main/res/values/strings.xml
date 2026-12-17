@@ -210,6 +210,8 @@
     <string name="hallmark_field">Purity on the hallmark, e.g. 22K916</string>
     <string name="hallmark_bad">Type a carat (14 to 24) or a stamp like 916.</string>
     <string name="hallmark_desc">Your hallmark photo</string>
+    <string name="record_save_failed">Could not save. The phone may be full. Free some space and try again.</string>
+    <string name="photo_failed">Could not keep the photo. The phone may be full.</string>
     <!-- Hidden reading test (7 taps on the Home title) -->
     <string name="rt_title">Reading test</string>
     <string name="rt_sub">Reads the 20 made-up certificates inside the app and counts what was read right.</string>

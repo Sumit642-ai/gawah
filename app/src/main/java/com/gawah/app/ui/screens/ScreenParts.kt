@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.gawah.app.R
 import com.gawah.app.ui.parts.GIcons
@@ -49,7 +50,9 @@ fun Hint(text: String, modifier: Modifier = Modifier, onClick: (() -> Unit)? = n
         text,
         style = Type.Body,
         modifier = modifier
-            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-            .padding(vertical = 4.dp),
+            .then(
+                if (onClick != null) Modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClick = onClick).padding(vertical = 12.dp)
+                else Modifier.padding(vertical = 4.dp),
+            ),
     )
 }

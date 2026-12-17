@@ -3,6 +3,7 @@ name: Build APK
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
 
@@ -79,3 +80,19 @@ jobs:
             --target "$GITHUB_SHA" \
             --title "Gawah dev build ($SHORT)" \
             --notes "Latest test build from commit $SHORT, run ${{ github.run_number }}. Signed with the debug-only test key. Not for store release."
+
+      - name: Publish a normal release for a version tag
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF#refs/tags/}"
+          cp gawah.apk "gawah-$TAG.apk"
+          {
+            echo "Gawah $TAG. Install: open this page on an Android phone (Android 8 or newer) and tap gawah-$TAG.apk."
+            echo
+            echo "- Works offline. The app has no internet permission; nothing leaves the phone."
+            echo "- Signed with the debug-only test key in this repo (see README). Not a store build."
+            echo "- Built from commit ${GITHUB_SHA:0:7} by GitHub Actions; unit tests and the permission check passed."
+          } > notes.md
+          gh release create "$TAG" "gawah-$TAG.apk" --title "Gawah $TAG" --notes-file notes.md --verify-tag

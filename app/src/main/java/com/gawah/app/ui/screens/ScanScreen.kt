@@ -368,10 +368,12 @@ fun CaptureScreen(title: String, onBack: () -> Unit, onCaptured: (String) -> Uni
     val permission = rememberCameraPermission()
     var torch by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
+    var failed by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { if (!permission.granted && !permission.asked) permission.request() }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) scope.launch {
-            Images.copyToPrivate(context, uri, Files.newCapture(context, "pick"))?.let { onCaptured(it.path) }
+            val f = Images.copyToPrivate(context, uri, Files.newCapture(context, "pick"))
+            if (f != null) onCaptured(f.path) else failed = true
         }
     }
     Room(background = { Box(Modifier.fillMaxSize().background(Color.Black)) }) {
@@ -386,14 +388,16 @@ fun CaptureScreen(title: String, onBack: () -> Unit, onCaptured: (String) -> Uni
                 }
             }
             Text(title, style = Type.CardTitle, modifier = Modifier.padding(vertical = 14.dp, horizontal = 4.dp))
+            if (failed) Hint(stringResource(R.string.photo_failed), Modifier.padding(horizontal = 4.dp))
             Box(Modifier.fillMaxWidth().weight(1f)) {
                 if (permission.granted) {
                     LiveFrame(camera, onTap = {
                         if (!busy) {
                             busy = true
+                            failed = false
                             camera.take(context, Files.newCapture(context, "photo")) { f ->
                                 busy = false
-                                if (f != null) onCaptured(f.path)
+                                if (f != null) onCaptured(f.path) else failed = true
                             }
                         }
                     })
