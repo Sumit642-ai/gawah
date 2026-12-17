@@ -65,6 +65,9 @@ dependencies {
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.compose.material3:material3")
 
+    // Glass blur. Falls back to a solid tint below Android 12.
+    implementation("dev.chrisbanes.haze:haze:1.6.0")
+
     // Bundled text recognition: the model ships inside the APK, nothing is downloaded.
     implementation("com.google.mlkit:text-recognition:16.0.1")
 

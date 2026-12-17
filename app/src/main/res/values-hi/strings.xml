@@ -14,4 +14,113 @@
     <string name="p0_read_failed">तस्वीर नहीं पढ़ी जा सकी: %1$s</string>
     <string name="p0_sample_label">नमूना, असली काग़ज़ नहीं</string>
     <string name="p0_offline">बिना इंटरनेट। सब कुछ इसी फ़ोन में।</string>
+
+    <string name="home_title_a">अपने सोने का</string>
+    <string name="home_title_b">गवाह रखिए।</string>
+    <string name="home_line">दस्तख़त से पहले लेंडर का काग़ज़ जाँचिए।</string>
+    <string name="home_check">लोन का काग़ज़ जाँचें</string>
+    <string name="home_record">सोना दर्ज करें</string>
+    <string name="home_sample">नमूना देखें</string>
+    <string name="home_foot">बिना इंटरनेट। सब कुछ इसी फ़ोन में।</string>
+
+    <string name="record_title_a">जो पता है,</string>
+    <string name="record_title_b">वह भरिए।</string>
+    <string name="record_carat">कैरेट</string>
+    <string name="record_weight">वज़न, ग्राम</string>
+    <string name="record_stones">पत्थर, ग्राम</string>
+    <string name="record_not_sure">पता नहीं</string>
+    <string name="record_net">बिना पत्थर का सोना</string>
+    <string name="record_retake">फिर से लें</string>
+    <string name="record_hallmark">हॉलमार्क फ़ोटो</string>
+    <string name="record_save">फ़ोन में सेव करें</string>
+
+    <string name="scan_hold">सीधा पकड़िए।</string>
+    <string name="scan_count">5 में से %1$d पढ़ी गईं</string>
+    <string name="scan_type">ख़ुद लिखें</string>
+    <string name="scan_check">जो पढ़ा, वह देखें</string>
+
+    <string name="confirm_hint">जो ग़लत पढ़ा हो, उसे छुइए।</string>
+    <string name="confirm_yes">हाँ, काग़ज़ पर यही है</string>
+    <string name="undo">पहले जैसा करें</string>
+
+    <string name="result_one_differs_a">एक बात</string>
+    <string name="result_one_differs_b">अलग लिखी है।</string>
+    <string name="result_matches_a">सब कुछ</string>
+    <string name="result_matches_b">एक जैसा है।</string>
+    <string name="result_cant_a">कुछ बातें</string>
+    <string name="result_cant_b">साफ़ नहीं हैं।</string>
+    <string name="result_you">कैरेट, आपका रिकॉर्ड</string>
+    <string name="result_they">कैरेट, उनका काग़ज़</string>
+    <string name="effect_line">इससे लोन की सीमा %1$s तक घट सकती है (22 कैरेट, %2$s प्रति ग्राम पर)।</string>
+
+    <string name="tab_ask">यह पूछिए</string>
+    <string name="tab_all">पाँचों जाँच</string>
+    <string name="ans_match">एक जैसा</string>
+    <string name="ans_different">अलग</string>
+    <string name="ans_cant">पता नहीं चला</string>
+
+    <string name="check_1">सारी बातें लिखी हैं</string>
+    <string name="check_2">वज़न का जोड़ सही है</string>
+    <string name="check_3">शुद्धता आपके रिकॉर्ड से</string>
+    <string name="check_4">लोन RBI की सीमा में है</string>
+    <string name="check_5">सब कुछ पढ़ा गया</string>
+
+    <string name="q_purity_hallmark">हॉलमार्क पर %1$d कैरेट है। यहाँ %2$d कैरेट क्यों लिखा है?</string>
+    <string name="q_purity_record">मेरे रिकॉर्ड में %1$d कैरेट है। यहाँ %2$d कैरेट क्यों लिखा है?</string>
+    <string name="q_weights">कुल वज़न से पत्थर घटाकर %1$s ग्राम आता है। यहाँ %2$s ग्राम क्यों लिखा है?</string>
+    <string name="q_missing">कृपया इस काग़ज़ पर %1$s लिख दीजिए।</string>
+    <string name="q_limit">लोन की यह रक़म कैसे तय हुई?</string>
+
+    <string name="say_aloud">बोलकर सुनाइए</string>
+    <string name="stop_speaking">बोलना बंद करें</string>
+    <string name="what_if">जवाब न मिले तो?</string>
+
+    <string name="next_title_a">अभी हाँ कहना</string>
+    <string name="next_title_b">ज़रूरी नहीं।</string>
+    <string name="next_step">3 में से %1$d</string>
+    <string name="next1_title">दोबारा जाँच माँगिए</string>
+    <string name="next1_body">अपने सामने फिर से जाँच करने को कहिए, या वजह लिखकर माँगिए।</string>
+    <string name="next1_quote">“कृपया मेरे सामने दोबारा जाँचिए।”</string>
+    <string name="next2_title">दूसरे लेंडर से पूछिए</string>
+    <string name="next2_body">अपना सोना और रिकॉर्ड साथ ले जाइए। उनका लिखा कैरेट और लोन मिलाइए।</string>
+    <string name="next2_quote">आप अपना सोना लेकर जा सकते हैं।</string>
+    <string name="next3_title">लिखकर शिकायत कीजिए</string>
+    <string name="next3_body">पहले बैंक या NBFC को लिखिए। 30 दिन में जवाब न मिले या तसल्ली न हो, तो RBI लोकपाल के पास जाइए।</string>
+    <string name="next_start_over">फिर से शुरू</string>
+    <string name="next_not_settled">अब भी हल नहीं</string>
+    <string name="next_back_to_1">पहले कदम पर जाएँ</string>
+
+    <string name="back">पीछे</string>
+    <string name="torch">टॉर्च</string>
+    <string name="lower">कम करें</string>
+    <string name="higher">ज़्यादा करें</string>
+
+    <string name="p1_title_a">सोना,</string>
+    <string name="p1_title_b">पास से।</string>
+    <string name="p1_colours">रंग</string>
+    <string name="p1_type">दो फ़ॉन्ट</string>
+    <string name="p1_corners">कोने</string>
+    <string name="p1_corner_rule">अंदर का कोना = बाहर का कोना घटा दूरी, हर कार्ड पर।</string>
+    <string name="p1_wheels">नंबर पहिए</string>
+    <string name="p1_switch">स्विच</string>
+    <string name="p1_buttons">बटन</string>
+    <string name="p1_blur_on">ग्लास ब्लर: चालू। बंद करने के लिए छुइए।</string>
+    <string name="p1_blur_off">ग्लास ब्लर: बंद (सादा रंग)। चालू करने के लिए छुइए।</string>
+    <string name="p1_blur_none">इस फ़ोन पर ब्लर नहीं है। सादा रंग इस्तेमाल हो रहा है।</string>
+    <string name="p1_motion_on">एनिमेशन: चालू</string>
+    <string name="p1_motion_off">एनिमेशन: बंद (फ़ोन की सेटिंग)।</string>
+    <string name="c_night">रात</string>
+    <string name="c_home">होम रोशनी</string>
+    <string name="c_differs">अलग</string>
+    <string name="c_ivory">आइवरी</string>
+    <string name="c_gold">सोना</string>
+    <string name="c_paper">उनका काग़ज़</string>
+    <string name="c_match">एक जैसा</string>
+    <string name="c_night_use">आधार</string>
+    <string name="c_home_use">होम पर चमक</string>
+    <string name="c_differs_use">नतीजे का कमरा</string>
+    <string name="c_ivory_use">लिखावट, मुख्य बटन</string>
+    <string name="c_gold_use">आपका रिकॉर्ड</string>
+    <string name="c_paper_use">जो अलग है</string>
+    <string name="c_match_use">जो एक जैसा है</string>
 </resources>

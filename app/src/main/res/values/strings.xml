@@ -17,4 +17,121 @@
     <string name="p0_offline">Works offline. Nothing leaves this phone.</string>
     <!-- Always spoken in Hindi, whatever the phone language. -->
     <string name="p0_hindi_sentence" translatable="false">नमस्ते। मैं गवाह हूँ। आपके सोने का रिकॉर्ड इसी फ़ोन में रहता है।</string>
+
+    <!-- ===== Words from the brief (Phase 1 onward) ===== -->
+    <string name="lang_english" translatable="false">English</string>
+    <string name="lang_hindi" translatable="false">हिन्दी</string>
+    <string name="wordmark" translatable="false">Gawah</string>
+    <string name="wordmark_hi" translatable="false">गवाह</string>
+
+    <string name="home_title_a">Keep a witness</string>
+    <string name="home_title_b">for your gold.</string>
+    <string name="home_line">Check the lender’s paper before you sign it.</string>
+    <string name="home_check">Check a loan paper</string>
+    <string name="home_record">Record my gold</string>
+    <string name="home_sample">Try a sample</string>
+    <string name="home_foot">Works offline. Nothing leaves this phone.</string>
+
+    <string name="record_title_a">Set what</string>
+    <string name="record_title_b">you know.</string>
+    <string name="record_carat">Carat</string>
+    <string name="record_weight">Weight, g</string>
+    <string name="record_stones">Stones, g</string>
+    <string name="record_not_sure">Not sure</string>
+    <string name="record_net">Gold without stones</string>
+    <string name="record_retake">Retake</string>
+    <string name="record_hallmark">Hallmark photo</string>
+    <string name="record_save">Save on phone</string>
+
+    <string name="scan_hold">Hold it flat.</string>
+    <string name="scan_count">%1$d of 5 entries read</string>
+    <string name="scan_type">Type it</string>
+    <string name="scan_check">Check what I read</string>
+
+    <string name="confirm_hint">Tap anything I read wrong.</string>
+    <string name="confirm_yes">Yes, the paper says this</string>
+    <string name="undo">Undo</string>
+
+    <string name="result_one_differs_a">One entry</string>
+    <string name="result_one_differs_b">differs.</string>
+    <string name="result_matches_a">Everything</string>
+    <string name="result_matches_b">matches.</string>
+    <string name="result_cant_a">Some entries</string>
+    <string name="result_cant_b">can’t be told.</string>
+    <string name="result_you">carat, your record</string>
+    <string name="result_they">carat, their paper</string>
+    <string name="effect_line">This can lower the most you can borrow by %1$s (at %2$s a gram, 22 carat).</string>
+
+    <string name="tab_ask">Ask this</string>
+    <string name="tab_all">All 5 checks</string>
+    <string name="ans_match">Match</string>
+    <string name="ans_different">Different</string>
+    <string name="ans_cant">Can’t tell</string>
+
+    <string name="check_1">Every entry is there</string>
+    <string name="check_2">Weights add up</string>
+    <string name="check_3">Purity against your record</string>
+    <string name="check_4">Loan is within RBI’s limit</string>
+    <string name="check_5">Every entry could be read</string>
+
+    <string name="q_purity_hallmark">The hallmark says %1$d carat. Why does this say %2$d carat?</string>
+    <string name="q_purity_record">My record says %1$d carat. Why does this say %2$d carat?</string>
+    <string name="q_weights">Gross less stones is %1$s g. Why is net written as %2$s g?</string>
+    <string name="q_missing">Please write the %1$s on this paper.</string>
+    <string name="q_limit">How was this loan amount worked out?</string>
+
+    <string name="say_aloud">Say it aloud</string>
+    <string name="stop_speaking">Stop speaking</string>
+    <string name="what_if">What if they don’t answer?</string>
+
+    <string name="next_title_a">You don’t have to</string>
+    <string name="next_title_b">say yes yet.</string>
+    <string name="next_step">Step %1$d of 3</string>
+    <string name="next1_title">Ask for a retest</string>
+    <string name="next1_body">Ask them to test it again while you watch, or to write down the reason.</string>
+    <string name="next1_quote">“Please test it again in front of me.”</string>
+    <string name="next2_title">Ask another lender</string>
+    <string name="next2_body">Take your gold and your record with you. Compare the carat they write and the loan they offer.</string>
+    <string name="next2_quote">You can leave with your gold.</string>
+    <string name="next3_title">Complain in writing</string>
+    <string name="next3_body">Write to the bank or NBFC first. No reply in 30 days, or not satisfied? Go to the RBI Ombudsman.</string>
+    <string name="next3_quote" translatable="false">cms.rbi.org.in</string>
+    <string name="next_start_over">Start over</string>
+    <string name="next_not_settled">Still not settled</string>
+    <string name="next_back_to_1">Back to step 1</string>
+
+    <string name="back">Back</string>
+    <string name="torch">Torch</string>
+    <string name="lower">Lower</string>
+    <string name="higher">Higher</string>
+
+    <!-- ===== Phase 1 parts page ===== -->
+    <string name="p1_title_a">Gold, seen</string>
+    <string name="p1_title_b">up close.</string>
+    <string name="p1_colours">Colours</string>
+    <string name="p1_type">Two typefaces</string>
+    <string name="p1_corners">Corners that fit</string>
+    <string name="p1_corner_rule">Inner corner is the outer corner minus the gap, on every card.</string>
+    <string name="p1_wheels">Number wheels</string>
+    <string name="p1_switch">Switch</string>
+    <string name="p1_buttons">Buttons</string>
+    <string name="p1_blur_on">Glass blur: on. Tap to turn off.</string>
+    <string name="p1_blur_off">Glass blur: off (solid tint). Tap to turn on.</string>
+    <string name="p1_blur_none">Glass blur is not available on this phone. Solid tint is used.</string>
+    <string name="p1_motion_on">Animations: on</string>
+    <string name="p1_motion_off">Animations: off (phone setting). End states only.</string>
+    <string name="c_night">Night</string>
+    <string name="c_home">Home light</string>
+    <string name="c_differs">Differs</string>
+    <string name="c_ivory">Ivory</string>
+    <string name="c_gold">Gold</string>
+    <string name="c_paper">Their paper</string>
+    <string name="c_match">Match</string>
+    <string name="c_night_use">Base</string>
+    <string name="c_home_use">Glow on Home</string>
+    <string name="c_differs_use">Result room</string>
+    <string name="c_ivory_use">Text, main button</string>
+    <string name="c_gold_use">Your record, values</string>
+    <string name="c_paper_use">Entry that differs</string>
+    <string name="c_match_use">Entry that matches</string>
 </resources>
