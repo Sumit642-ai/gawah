@@ -1,6 +1,8 @@
 # Gawah
 
-**Gawah** means "witness" in Hindi. It is an Android app for people who pledge gold for a loan. You record your gold at home, read the lender's paper with the camera, and the app compares the two. Each of five checks gives one of three answers: **Match**, **Different** or **Can't tell**. When something differs, the app gives you one clear question to ask the lender, and can say it aloud in Hindi or English.
+**Gawah** means "witness" in Hindi. It is an Android app for people who pledge gold for a loan. You record your gold at home, read the lender's paper with the camera, and the app compares the two. Each of five checks gives one of three answers: **Match**, **Different** or **Can't tell**. When something differs, the app gives you one clear question to ask the lender, and can say it aloud.
+
+It speaks eight languages: English, Hindi, Marathi, Bengali, Tamil, Telugu, Kannada and Malayalam.
 
 It works with no internet. The app has no internet permission, and nothing leaves the phone.
 
@@ -28,6 +30,10 @@ Taken on an Android emulator in CI with the bundled sample (`.github/workflows/s
 | **Result in Hindi** | **Reading test (hidden)** | **App icon** |
 | <img src="docs/screens/result-hindi.png" width="240"> | <img src="docs/screens/readtest.png" width="240"> | <img src="docs/screens/icon.png" width="240"> |
 
+**Home in six more languages** (Marathi, Bengali, Tamil, Telugu, Kannada, Malayalam). The switch keeps English one tap away; **अA** opens the full list.
+
+<img src="docs/screens/languages.png" width="900">
+
 The path: **Home → Record my gold** (once, at home: carat, weight and stones on three wheels, an optional photo and hallmark photo) → **Check a loan paper** (photo of the lender's paper; each entry found lights up) → **Check what was read** (nothing is checked until you confirm every entry, or mark it "Can't read" / "Not on paper") → **Result** (one question to ask, or all five checks) → **What to do next** (ask, ask for it in writing, then complain in writing; RBI Ombudsman at cms.rbi.org.in).
 
 ## The five checks
@@ -39,7 +45,7 @@ All checks are pure Kotlin in [`core/Checks.kt`](app/src/main/java/com/gawah/app
 | 1 | Every entry is there | Carat, gross weight, stone weight, net weight and a photo of the gold are on the paper. Not on the paper = Different; can't be read = Can't tell. | What a pledge paper needs for the other checks to be possible (this project's rule). |
 | 2 | Weights add up | Gross − stones = net, within 0.05 g. Stones as heavy as the whole piece = Different. | Arithmetic. |
 | 3 | Purity against your record | Paper carat = the carat you recorded (from your hallmark, if you typed it from a hallmark photo). No record or "Not sure" = Can't tell. | Hallmark fineness grades stamped on Indian jewellery (BIS hallmarking): 916 = 22K, 750 = 18K, 585 = 14K and so on. |
-| 4 | Loan is within RBI's limit | Gold value = net g × today's 22 carat price × (paper carat / 22). Loan ≤ 85% of that up to ₹2.5 lakh, 80% above ₹2.5 lakh up to ₹5 lakh, 75% above ₹5 lakh. No price typed = Can't tell. | RBI's loan-to-value limits for gold loans taken for consumption, by loan size (RBI directions on lending against gold collateral, 2025). The limits live in one file, [`RbiLimits.kt`](app/src/main/java/com/gawah/app/core/RbiLimits.kt). |
+| 4 | Loan is within RBI's limit | Gold value = net g × today's 22 carat price × (paper carat / 22). Loan ≤ 85% of that up to ₹2.5 lakh, 80% above ₹2.5 lakh up to ₹5 lakh, 75% above ₹5 lakh. No price typed = Can't tell. | Para 19 of the [Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859) (issued 6 June 2025): loan-to-value limits for consumption loans, by loan size. The limits live in one file, [`RbiLimits.kt`](app/src/main/java/com/gawah/app/core/RbiLimits.kt). |
 | 5 | Every entry could be read | Any entry marked "Can't read" = Can't tell. | This project's rule: an unread value is never treated as fine. |
 
 When purity differs and the paper's carat is lower, the result also shows how much that can lower the most you can borrow: the limit at your carat minus the limit at the paper's carat, at the same percentage. Only one question is shown, by priority: purity, weights, a missing entry, the loan limit, then an unreadable entry.
@@ -57,6 +63,7 @@ app/src/main/java/com/gawah/app/
     PaperParser.kt  Finds the five entries in recognised text, by position (label → value)
     Deskew.kt       Levels a tilted photo before pairing labels and values
     ReadTest.kt     Scores the reading test (correct / wrong / not read)
+    OcrDump.kt      Saves what the text recogniser saw (debug builds), so the reader can be re-run on a computer
     Format.kt       Grams, Indian digit grouping (1,50,000), rupees
   data/        Room database: the one home record, and its photos in app-private storage
   ui/
@@ -64,27 +71,64 @@ app/src/main/java/com/gawah/app/
     GawahModel.kt   Screen state: the record draft, what was read, the confirmed paper, the result
     Platform.kt     On-phone text recognition (ML Kit, bundled model), images, text-to-speech
     screens/        Home, Record, Scan, Confirm, Result, Next, the hidden reading test
-    parts/          Glass surfaces, buttons, number wheel, language switch
-    theme/          Colours, type (Hind, Tiro Devanagari Hindi), motion
+    parts/          Glass surfaces, buttons, number wheel, language switch and list
+    theme/          Colours, type (Hind, Tiro Devanagari Hindi), motion, the eight languages
+app/src/main/res/values-*/strings.xml   The words of each language
 ```
 
 - One activity, Jetpack Compose and Navigation Compose. CameraX for the camera.
 - Text recognition runs on the phone with ML Kit's **bundled** Latin model: nothing is downloaded, nothing is sent.
 - The reader pairs each label (Purity / Karat / Fineness, Gross wt, Stone wt / Deduction / Less, Net wt, Loan amount / Sanctioned) with the value on its right, or below it in a table or a form box. It accepts `g`, `gm`, `gms`, `grams`, `Rs`, `Rs.`, `₹`, `INR`, `1,50,000`, `/-`, and purity as `22K`, `916` or `91.6%`. It fixes O/0, l/1 and S/5 only inside numbers. When two readings are possible it leaves the entry **not read**: a wrong value is worse than a missing one.
-- Voice: Android text-to-speech in hi-IN or en-IN. The bars move only while it is really speaking. If the phone has no voice for the language, one line says so, and tapping it opens the phone's voice settings.
+- Voice: Android text-to-speech in the chosen language (hi-IN, ta-IN and so on). The bars move only while it is really speaking. If the phone has no voice for the language, one line says so, and tapping it opens the phone's voice settings.
 
 ## Test results
 
-**Unit tests:** 75, run by GitHub Actions on every push (`app/src/test`). They cover the five checks, each edge of the 85 / 80 / 75 % limits, missing and unreadable values, stones equal to gross, "Not sure", the brief's sample (limits ₹1,70,000 and ₹1,54,545, effect ₹15,455, only purity differs), the reader's label and value forms, tables, tilt, and the reading-test scoring.
+**Unit tests:** 80, run by GitHub Actions on every push (`app/src/test`). They cover the five checks, each edge of the 85 / 80 / 75 % limits, missing and unreadable values, stones equal to gross, "Not sure", the brief's sample (limits ₹1,70,000 and ₹1,54,545, effect ₹15,455, only purity differs), the reader's label and value forms, tables, tilt, the reading-test scoring, and every reader rule added after the big reading test below.
 
-**Reading test:** `tools/make_test_certificates.py` draws 20 made-up certificates ([`app/src/main/assets/testset/`](app/src/main/assets/testset/), answers in `expected.json`). They use four layouts (two columns, "Label: value" lines, a table, form boxes), all the label, unit and money forms above, missing entries, and photo damage: tilt up to 6°, shadow, blur and JPEG noise. A hidden page (tap the Home title 7 times) reads all 20 with the same code the camera uses. 20 papers × 6 entries = 120.
+### Reading test 1: 20 papers
+
+`tools/make_test_certificates.py` draws 20 made-up certificates ([`app/src/main/assets/testset/`](app/src/main/assets/testset/), answers in `expected.json`). They use four layouts (two columns, "Label: value" lines, a table, form boxes), all the label, unit and money forms above, missing entries, and photo damage: tilt up to 6°, shadow, blur and JPEG noise. A hidden page (tap the Home title 7 times) reads all 20 with the same code the camera uses. 20 papers × 6 entries = 120.
 
 | Run | Correct | Wrong | Not read |
 |---|---|---|---|
 | First run, before any fixes | 104 | 1 | 15 |
 | After fixing what the first run showed | 118 | 0 | 2 |
+| After the big reading test below | 119 | 0 | 1 |
 
-Read these numbers with care: the reader was fixed after seeing the first run **on these same 20 papers**, so the second row is better than a new paper would get. The papers are clean digital drawings, not photos of printed paper. Measured on an Android emulator in CI, about 4 seconds a paper.
+The reader was fixed after seeing these same 20 papers, so these numbers are better than a new paper would get. Reading test 2 measures that honestly.
+
+### Reading test 2: 180 harder papers, 60 kept hidden
+
+**The papers.** An AI model (Claude Opus 5.5, through OpenRouter) wrote 180 different paper *designs*: the title, the layout, the label words ("Touch", "Nett Wt", "Principal", "Amt. Lent", "Wt. after deduction" and many more), the number formats, unrelated lines such as "Eligible Amount", "Market Value" or "Rate per gram", some bilingual labels, and one trap per paper. The **values and the answer key come from a script, never from the AI** ([`tools/ai/make_testset2.py`](tools/ai/make_testset2.py), fixed seed), so the answers are always right. The script draws each paper and damages it: tilt up to 7°, blur, shadow, JPEG quality 65 to 88. Names are "Sample Name", places are codes, and every paper says "Sample, not a real document". The papers are in [`app/src/debug/assets/testset2/`](app/src/debug/assets/testset2/) (debug builds only). 180 papers × 6 entries = 1,080.
+
+**The method.** The emulator reads every paper with the app's own code, and also saves what the text recogniser saw ([`OcrDump.kt`](app/src/main/java/com/gawah/app/core/OcrDump.kt)). [`CorpusTest.kt`](app/src/test/java/com/gawah/app/core/CorpusTest.kt) re-runs the reader on that saved output in every CI build, so a reader change is scored in minutes. The reader was changed by looking **only at papers 1 to 120** (and the first 20). Papers 121 to 180 stayed hidden until the reader was frozen at commit `7a98b8d`, and were then scored once.
+
+| Papers | Before the changes | After the changes |
+|---|---|---|
+| 1 to 120 (used to make the changes) | 519 correct, 12 wrong, 189 not read (72.1%) | 700 correct, 1 wrong, 19 not read (97.2%) |
+| **121 to 180 (hidden until the end)** | 255 correct, 7 wrong, 98 not read (70.8%) | **332 correct, 2 wrong, 26 not read (92.2%)** |
+
+The hidden row is the fair number for new papers of this kind: **92% of entries read right, and 2 wrong out of 360**. Every entry is still shown to the user to confirm before anything is checked.
+
+What changed in the reader ([`PaperParser.kt`](app/src/main/java/com/gawah/app/core/PaperParser.kt)): many more label words; long phrases first ("Wt. after deduction" is the net weight, not the deduction); a label line with "No.", "Date" or "A/c" is not the entry ("Loan A/c No.", "Sanction Date"); lines about what the gold *could* get, its market value, rates and fees are never read as the loan; the value is taken after the last colon; a row of values read as one line gives each label the words under it; a whole number counts as a weight only with its unit.
+
+**The ₹ sign.** The on-phone recogniser does not know "₹" and reads it as a 7 or a 1 (₹6,70,000 becomes 76,70,000). With no "Rs" or "INR" on the line, a lakh amount that starts with 7, 1 or 2 is left **not read**, so most of the remaining misses are loans. One hidden paper still gave a wrong loan this way (₹38,500 read as 7,38,500), and one gave a weight with the unit "g" read as a last digit (10.1 g read as 10.18). Both would be shown for the user to correct.
+
+### The phone reader against cloud AI models
+
+To see what staying offline costs, the same 200 papers were also read by four cloud AI models through OpenRouter ([`tools/ai/cloud_read.py`](tools/ai/cloud_read.py), scored with the app's own rules). **The app does not use them**: it has no internet permission. This is a benchmark only.
+
+| Reader | Hidden 60 papers: correct | Wrong | Not read | All 200 papers: correct | Time per paper | Cost per paper |
+|---|---|---|---|---|---|---|
+| **Gawah on the phone** (ML Kit + Gawah's reader, offline) | **332 / 360 (92.2%)** | 2 | 26 | 1,151 / 1,200 (95.9%)* | about 4 s (emulator) | ₹0 |
+| Claude Fable 5.2 | 360 / 360 (100%) | 0 | 0 | 1,200 (100%) | 7.1 s | $0.030 |
+| Gemini 3.8 Flash | 360 / 360 (100%) | 0 | 0 | 1,199 (99.9%) | 9.4 s | $0.0025 |
+| GPT-6.3 Astra | 359 / 360 (99.7%) | 0 | 1 | 1,198 (99.8%) | 8.5 s | $0.032 |
+| Claude Haiku 5.5 | 359 / 360 (99.7%) | 0 | 1 | 1,196 (99.7%) | 5.2 s | $0.0004 |
+
+\*Includes the 140 papers the reader was tuned on, so it is higher than a new paper would get. Cloud times are the median of 10 papers sent one at a time from a home connection in India; the phone time is the CI emulator.
+
+The cloud models read about 8 points more entries, but they need the internet and would send a photo of the person's loan paper to a server. Gawah keeps it on the phone and asks the person to confirm each entry instead.
 
 **Robustness** (emulator, debug build, run in CI by [`tools/screens.sh`](tools/screens.sh); screenshots in the `screens-latest` pre-release):
 
@@ -96,16 +140,18 @@ Read these numbers with care: the reader was fixed after seeing the first run **
 | Camera refused | Says the camera is not allowed and offers "Pick a photo" and "Type it". 0 crashes. |
 | Airplane mode | The whole sample path works. The app needs no network. |
 | Phone full (storage at 100%) | Shows "Could not save. The phone may be full…" and never shows "Saved" by mistake. 0 crashes. |
-| Reading test on the emulator | 118 right, 0 wrong, 2 not read (out of 120 entries). |
+| Reading test on the emulator | Test 1: 119 right, 0 wrong, 1 not read (of 120). Test 2: see above. |
 
 Not tested by CI: a real camera, the torch, the gallery picker, spoken voice, TalkBack, and vibration. These need a real phone.
 
 ## Limits
 
 - **It does not test gold.** It compares the lender's paper with what you recorded. If your record is wrong, the comparison is too.
-- The reader reads **printed English (Latin) text**. Hindi labels and handwriting are not read; you can type any entry.
+- The reader reads **printed English (Latin) text**. Hindi and other Indian-script labels and handwriting are not read; you can type any entry.
+- The on-phone recogniser has no ₹ sign. Amounts written as "₹" with no "Rs" or "INR" may be left not read (see Reading test 2).
+- The six newest languages (Marathi, Bengali, Tamil, Telugu, Kannada, Malayalam) were machine translated and checked by a second AI model that translated them back to English; four lines it flagged were redone. **They still need a check by native speakers.** Spoken voice in these languages depends on the voices on the phone and was not tested.
 - The reading test uses made-up, computer-drawn papers. Real photos with glare, creases or unusual layouts will be read less well. Every entry is shown for you to confirm before anything is checked.
-- The loan limit check uses the 22 carat price you type, and RBI's limits for **consumption** gold loans. Other loan types may have other limits.
+- The loan limit check uses the 22 carat price you type, and RBI's limits for **consumption** gold loans. Other loan types may have other limits. RBI values the gold at the *lower* of the 30-day average and the previous day's price (para 17 of the directions); if you type today's price and it is higher than that, Gawah may miss a loan that is slightly over the limit, but it will not flag a loan that is within it.
 - Only one record of your gold is kept. Uninstalling the app deletes it (backup is turned off on purpose).
 - If Android closes the app in the background during a check, the check starts again from Home: what was read is not written to storage.
 - Tested on an emulator and one phone. Text-to-speech depends on the voices installed on the phone.
@@ -115,6 +161,8 @@ Not tested by CI: a real camera, the torch, the gallery picker, spoken voice, Ta
 - No Android Studio is needed. GitHub Actions runs the unit tests, builds the APK, and fails the build if the APK asks for `INTERNET` or `ACCESS_NETWORK_STATE` (checked with `aapt2 dump permissions`). ML Kit's network permissions are removed in the manifest with `tools:node="remove"`.
 - Gradle is set up by `gradle/actions/setup-gradle` with a fixed Gradle version (see `.github/workflows/build.yml`).
 - Pushing a tag like `v1.0` publishes a normal release with the APK.
+- The **Big reading test** workflow (`.github/workflows/readtest2.yml`, [`tools/readtest2.sh`](tools/readtest2.sh)) runs both reading tests on an emulator and publishes the results, the recogniser output and a screenshot in the `readtest2-latest` pre-release. The **Build** workflow publishes the computer re-run of the reader (`corpus.txt`) in `dev-latest`.
+- Build-time AI tools are in [`tools/ai/`](tools/ai/): `design_papers.py` (paper designs), `make_testset2.py` (draws the papers and the answer key), `cloud_read.py`, `timing.py` and `summarize.py` (the cloud benchmark), `translate.py` (translations and the back-translation check), `openrouter.py` (the shared client). They read the OpenRouter key from a local `.env` file, which git ignores. **No key is in the repo or the app.** Every call asks OpenRouter not to let providers keep or train on the data (`data_collection: deny`), and only made-up papers were sent.
 
 ### About the signing key
 
@@ -143,10 +191,21 @@ Not tested by CI: a real camera, the torch, the gallery picker, spoken voice, Ta
 | Hind font | SIL Open Font License 1.1 (`licenses/hind_OFL.txt`) |
 | Tiro Devanagari Hindi font | SIL Open Font License 1.1 (`licenses/tirodevanagarihindi_OFL.txt`) |
 
-Build tools: `tools/make_sample_image.py` and `tools/make_test_certificates.py` use Pillow (MIT-CMU), and `tools/make_test_key.py` uses cryptography (Apache 2.0 / BSD).
+Build tools: `tools/make_sample_image.py`, `tools/make_test_certificates.py` and `tools/ai/make_testset2.py` use Pillow (MIT-CMU), and `tools/make_test_key.py` uses cryptography (Apache 2.0 / BSD). The other `tools/ai` scripts use only the Python standard library. OpenRouter (a paid web service) was used at build time only, never by the app.
 
 The ring, stone and macro images are original 3D renders made for this project. The app icon is a vector drawn for this project.
 
 ## AI use
 
 AI tools (Claude) were used to write the code, tests, test papers and documentation in this project. All code was written new for this project.
+
+AI models were also used **at build time** through OpenRouter, with the hackathon's AI credits (about $24 in all):
+
+| Use | Model | What it made |
+|---|---|---|
+| Test paper designs | Claude Opus 5.5 | 180 paper designs (wording and layout only; the values and answers come from a script) |
+| Translation | Claude Fable 5.2 | Marathi, Bengali, Tamil, Telugu, Kannada and Malayalam strings |
+| Translation check | GPT-6.3 Astra | Back-translation to English and a meaning check of every line |
+| Benchmark | Claude Fable 5.2, GPT-6.3 Astra, Gemini 3.8 Flash, Claude Haiku 5.5 | Read the 200 test papers to compare with the phone reader |
+
+The app itself uses no AI service and no network. Its text recognition is Google ML Kit's on-device model.
