@@ -121,6 +121,25 @@ class ReaderTest {
         assertEquals(14_730, PaperParser.milligrams("14.73 8"))
     }
 
+    /** big023: a garbled second-language label before the colon holds a stray digit. */
+    @Test fun valueAfterTheColon() {
+        assertEquals(77_513L, PaperParser.valueFor(Field.Gross, " VWt/ HoT d5i: 77.513 gms"))
+    }
+
+    /** big024: two value cells under two labels came back as one line. */
+    @Test fun rowOfValuesUnderTwoLabels() {
+        val words = listOf(
+            line("34.89", 383, 627, 470, 660), line("grams", 480, 627, 560, 660),
+            line("1.24", 600, 627, 660, 660), line("grams", 670, 627, 750, 660),
+        )
+        val p = PaperParser.parse(listOf(
+            line("Total Wt", 374, 541, 491, 570), line("Deduction", 588, 541, 724, 570),
+            OcrLine("34.89 grams 1.24 grams", 383, 627, 750, 660, words),
+        ))
+        assertEquals(34_890L, p.found[Field.Gross]?.value)
+        assertEquals(1_240L, p.found[Field.Stones]?.value)
+    }
+
     // ---------- columns ----------
 
     @Test fun splitsAtWideGapsOnly() {

@@ -38,8 +38,8 @@ object PaperParser {
     private val labels: List<Pair<Field, Regex>> = listOf(
         Field.Gross to re("""\bw(eigh)?t\.?\s*(before\s+deduction|\(?as\s+(received|tendered))"""),
         Field.Net to re("""\bw(eigh)?t\.?\s*after\s+deduction"""),
-        Field.Gross to re("""\bgross\b|\bgr\.?\s*w+n?t\b|\bg\.\s*wt\b|\btotal\s*w+(eigh)?t\b|\bweight\s*\(total\)|\bwt\.?\s*of\s+ornaments?\b|\bwt\.?\s*gross\b"""),
-        Field.Net to re("""\bnett?\b|\bn\.?\s*wt\b|\bnt\.?\s*wt\b|\b(pure|fine)\s*(gold\s*)?(wt|weight)\b|\bwt\.?\s*of\s+pure\s+gold\b|\bbal(ance)?\.?\s*wt\b|\bfinal\s*wt\b|\bwt\.?\s*net\b"""),
+        Field.Gross to re("""\bgross\b|\bgr\.?\s*w+n?t\b|\bg\.\s*wt\b|\btotal\s*w+(eigh)?t\b|\bweight\s*\(total\)|\bwt\.?\s*of\s+ornaments?\b|\bwt(\.\s*|\s+)gross\b"""),
+        Field.Net to re("""\bnett?\b|\bn\.?\s*wt\b|\bnt\.?\s*wt\b|\b(pure|fine)\s*(gold\s*)?(wt|weight)\b|\bwt\.?\s*of\s+pure\s+gold\b|\bbal(ance)?\.?\s*wt\b|\bfinal\s*wt\b|\bwt(\.\s*|\s+)net\b"""),
         Field.Loan to re("""\b(loan|sanction(ed)?|principal|advance)\b|\bamount\s*(given|advanced|disbursed|paid|lent|granted)\b|\bdisbursed\s*(amt|amount)\b|\b(sum|amt\.?)\s*lent\b|\bfacility\s*amount\b|\bcredit\s*limit\b"""),
         Field.Stones to re("""\b(stones?|stn|deductions?|less|wastage|kaat)\b|\bs\.\s*wt\b"""),
         Field.Carat to re("""\b(purity|karat|carat|fineness|finenes|caratage|karatage|touch|tunch|kt|quality)\b|\bgold\s*st(an)?d(ard)?\b|\bassay\s*result\b|\bhallmark\s*grade\b"""),
@@ -141,6 +141,11 @@ object PaperParser {
                     ?.takeIf { !isOtherLabel(it.text, field) && !distractor.containsMatchIn(it.text) }
                 if (below != null) {
                     value = valueFor(field, below.text)
+                    // A row of values read as one line ("34.89 grams 1.24 grams"): the words under this label.
+                    if (value == null && below.words.size > 1) {
+                        val under = below.words.filter { it.right > line.left - line.height && it.left < line.right + line.height }
+                        if (under.isNotEmpty() && under.size < below.words.size) value = valueFor(field, under.joinToString(" ") { it.text })
+                    }
                     if (value != null) box = box.union(Box.of(below))
                 }
             }
@@ -166,7 +171,8 @@ object PaperParser {
 
     fun valueFor(field: Field, text: String): Long? {
         if (notAValue.containsMatchIn(text)) return null
-        val t = currency.replace(text, " ")
+        // "Gross Wt / <garbled Hindi>: 77.513 gms": the value is after the last colon.
+        val t = currency.replace(text.substringAfterLast(':'), " ")
         return when (field) {
             Field.Carat -> carat(t)?.toLong()
             Field.Gross, Field.Net -> milligrams(t)?.toLong()
