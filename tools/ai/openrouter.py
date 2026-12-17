@@ -47,7 +47,7 @@ def _call(method, path, body=None, timeout=600):
                 time.sleep(5 * (attempt + 1))
                 continue
             raise SystemExit(f"OpenRouter error {e.code}: {msg}")
-        except (urllib.error.URLError, TimeoutError):
+        except OSError:  # connection reset, timeout, DNS: send again (HTTP errors are handled above)
             # A request that hangs is dropped and sent again (at most 3 more times).
             if attempt < 3:
                 time.sleep(5 * (attempt + 1))

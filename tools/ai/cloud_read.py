@@ -126,7 +126,7 @@ def main():
                 f.write(json.dumps(row) + "\n")
         return row
 
-    with cf.ThreadPoolExecutor(6) as pool:
+    with cf.ThreadPoolExecutor(2) as pool:  # gentle on the connection: two papers at a time
         for n, row in enumerate(pool.map(one, todo), 1):
             if n % 20 == 0 or n == len(todo):
                 print(f"{model}: {n}/{len(todo)} papers, ${spent[0]:.3f} so far", flush=True)
