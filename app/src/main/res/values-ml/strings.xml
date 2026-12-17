@@ -2,7 +2,6 @@
 <!-- Malayalam: machine translated by anthropic/claude-fable-5.2, back-checked by openai/gpt-6.3-astra.
      Must be checked by a native speaker before release. Missing keys fall back to English. -->
 <resources>
-    <string name="app_name">ഗവാഹ്</string>
     <string name="p0_title">ഗവാഹ് ടെസ്റ്റ് ബിൽഡ്</string>
     <string name="p0_commit">ബിൽഡ് %1$s</string>
     <string name="p0_speak">ഹിന്ദിയിൽ പറയുക</string>

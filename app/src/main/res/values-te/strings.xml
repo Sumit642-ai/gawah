@@ -2,7 +2,6 @@
 <!-- Telugu: machine translated by anthropic/claude-fable-5.2, back-checked by openai/gpt-6.3-astra.
      Must be checked by a native speaker before release. Missing keys fall back to English. -->
 <resources>
-    <string name="app_name">గవాహ్</string>
     <string name="p0_title">గవాహ్ టెస్ట్ బిల్డ్</string>
     <string name="p0_commit">బిల్డ్ %1$s</string>
     <string name="p0_speak">హిందీలో మాట్లాడండి</string>
