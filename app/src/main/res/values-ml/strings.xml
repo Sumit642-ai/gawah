@@ -199,4 +199,5 @@
     <string name="rt_parts">ഭാഗങ്ങൾ</string>
     <string name="rt_failed">ടെസ്റ്റ് പേപ്പറുകൾ തുറക്കാൻ പറ്റിയില്ല.</string>
     <string name="lang_choose">ഭാഷ തിരഞ്ഞെടുക്കുക</string>
+    <string name="scan_hold">അത് നിരപ്പായി പിടിക്കുക.</string>
 </resources>

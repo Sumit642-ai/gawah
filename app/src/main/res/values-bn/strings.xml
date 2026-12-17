@@ -198,4 +198,6 @@
     <string name="rt_parts">অংশ</string>
     <string name="rt_failed">পরীক্ষার কাগজগুলো খোলা গেল না।</string>
     <string name="lang_choose">ভাষা বেছে নিন</string>
+    <string name="big_unknown">তুলনা করা যায়নি</string>
+    <string name="ask_none_cant">জিজ্ঞাসা করার মতো স্পষ্ট কিছু নেই। কিছু এন্ট্রি তুলনা করা যায়নি।</string>
 </resources>

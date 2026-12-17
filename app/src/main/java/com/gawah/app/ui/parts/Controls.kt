@@ -57,6 +57,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.gawah.app.ui.theme.Dimens
 import com.gawah.app.ui.theme.LocalReduceMotion
 import com.gawah.app.ui.theme.Motion
@@ -183,6 +184,7 @@ fun PillSwitch(
     modifier: Modifier = Modifier,
     height: Dp = Dimens.SmallControl,
     inset: Dp = 3.dp,
+    fitOneLine: Boolean = false,
 ) {
     val reduce = LocalReduceMotion.current
     val outer = RoundedCornerShape(height / 2)
@@ -226,7 +228,19 @@ fun PillSwitch(
                         .padding(horizontal = 8.dp, vertical = 6.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(label, style = Type.Switch.copy(color = color), textAlign = TextAlign.Center)
+                    if (fitOneLine) {
+                        // Long names (e.g. Malayalam) shrink a little instead of breaking onto two lines.
+                        androidx.compose.foundation.text.BasicText(
+                            label,
+                            style = Type.Switch.copy(color = color, textAlign = TextAlign.Center),
+                            maxLines = 1,
+                            autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(
+                                minFontSize = 10.sp, maxFontSize = Type.Switch.fontSize, stepSize = 0.5.sp,
+                            ),
+                        )
+                    } else {
+                        Text(label, style = Type.Switch.copy(color = color), textAlign = TextAlign.Center)
+                    }
                 }
             }
         }

@@ -199,4 +199,5 @@
     <string name="rt_parts">భాగాలు</string>
     <string name="rt_failed">పరీక్ష కాగితాలు తెరవడం కుదరలేదు.</string>
     <string name="lang_choose">భాష ఎంచుకోండి</string>
+    <string name="effect_line">దీని వల్ల మీరు గరిష్ఠంగా తీసుకోగల రుణ మొత్తం %1$s తగ్గవచ్చు (22 క్యారెట్, గ్రాముకు %2$s చొప్పున).</string>
 </resources>

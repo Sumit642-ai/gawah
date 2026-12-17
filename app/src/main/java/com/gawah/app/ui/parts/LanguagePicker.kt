@@ -52,7 +52,8 @@ fun LanguageSwitch(language: AppLanguage, onLanguage: (AppLanguage) -> Unit, mod
             options = listOf(AppLanguage.English.native, regional.native),
             selected = if (language == AppLanguage.English) 0 else 1,
             onSelect = { onLanguage(if (it == 0) AppLanguage.English else regional) },
-            modifier = Modifier.width(160.dp), // fits beside the wordmark on a 360 dp phone
+            modifier = Modifier.width(176.dp), // fits beside the wordmark on a 360 dp phone
+            fitOneLine = true,
         )
         Spacer(Modifier.width(8.dp))
         val label = stringResource(R.string.lang_choose)

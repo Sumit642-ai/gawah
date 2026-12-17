@@ -9,6 +9,7 @@ Step 2: a model from a different company translates each result back into Englis
 Placeholders (%1$s, %2$d), the name Gawah and the address cms.rbi.org.in are kept as is.
 
 Usage:  python -I tools/ai/translate.py ta [te kn ml mr bn ...]
+        python -I tools/ai/translate.py --fix te ml bn   (translate only the flagged lines again)
 Writes: app/src/main/res/values-<lang>/strings.xml and tools/ai/out/check-<lang>.json
 """
 import json
@@ -138,6 +139,52 @@ def run(code):
     print(f"{lang}: {report['translated']}/{len(en)} strings kept, {len(problems)} flagged, ${report['cost']}")
 
 
+
+
+FIX = """Translate these Android app strings into {lang}. An earlier translation of each was rejected
+by a reviewer for the reason given. Keep the exact meaning of the English, keep placeholders
+(%1$s, %2$s, %1$d) exactly, use simple everyday {lang}, and stay polite and neutral.
+Return ONLY a JSON object mapping each key to its {lang} text.
+
+{items}
+"""
+
+
+def fix(code):
+    """Translate again only the strings missing from values-<code> (the flagged ones)."""
+    lang = NAMES[code]
+    en = strings(RES / "values/strings.xml")
+    path = RES / f"values-{code}/strings.xml"
+    have = strings(path)
+    report = json.loads((OUT / f"check-{code}.json").read_text(encoding="utf-8"))
+    why = {f["key"]: f["problem"] for f in report["flags"]}
+    todo = [k for k in en if k not in have]
+    if not todo:
+        print(f"{lang}: nothing to fix")
+        return
+    items = "\n".join(f"{k}: {android_unescape(en[k])}\n  rejected because: {why.get(k, 'missing')}" for k in todo)
+    tr, c1 = ask_json(TRANSLATOR, FIX.format(lang=lang, items=items))
+    tr = {k: v for k, v in tr.items() if k in todo and isinstance(v, str)
+          and placeholders(v) == placeholders(android_unescape(en[k]))}
+    back, c2 = ask_json(CHECKER, CHECK.format(lang=lang, items="\n".join(f"{k}: {t}" for k, t in tr.items())))
+    pairs = "\n".join(f"{k}\n  original: {android_unescape(en[k])}\n  back: {back.get(k, '')}" for k in tr)
+    judged, c3 = ask_json(CHECKER, JUDGE.format(lang=lang, items=pairs))
+    bad = {f["key"] for f in judged.get("flags", [])}
+    good = {k: v for k, v in tr.items() if k not in bad}
+    text = path.read_text(encoding="utf-8")
+    add = "".join(f'    <string name="{k}">{android_escape(v)}</string>\n' for k, v in good.items())
+    path.write_text(text.replace("</resources>", add + "</resources>"), encoding="utf-8")
+    report["fixed"] = {k: {"text": v, "back": back.get(k)} for k, v in good.items()}
+    report["still_flagged"] = sorted(bad)
+    (OUT / f"check-{code}.json").write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"{lang}: fixed {len(good)}/{len(todo)}, still flagged {sorted(bad)}, ${c1 + c2 + c3:.3f}")
+
+
 if __name__ == "__main__":
-    for c in sys.argv[1:]:
-        run(c)
+    args = sys.argv[1:]
+    if args and args[0] == "--fix":
+        for c in args[1:]:
+            fix(c)
+    else:
+        for c in args:
+            run(c)
