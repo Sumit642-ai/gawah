@@ -1,0 +1,2454 @@
+[
+ {
+  "title": "Gold Ornament Appraisal Certificate",
+  "layout": "A",
+  "labels": {
+   "carat": "Purity",
+   "gross": "Gross Wt.",
+   "stones": "Stone Wt.",
+   "net": "Net Wt (Gold)",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "gms",
+  "weight_decimals": 3,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Appraisal Ref.",
+    "value": "DEMO-AP-04782"
+   },
+   {
+    "label": "Date of Valuation",
+    "value": "14/02/2025"
+   },
+   {
+    "label": "Description of Articles",
+    "value": "2 bangles, 1 neck chain"
+   },
+   {
+    "label": "Market Value",
+    "value": "Rs. 2,10,450/-"
+   },
+   {
+    "label": "Branch Code",
+    "value": "TEST-BR-042"
+   }
+  ],
+  "trap": "The appraisal value uses the same currency format as the sanctioned sum."
+ },
+ {
+  "title": "Pledge Receipt",
+  "layout": "B",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Total Wt",
+   "stones": "Less: Stones & Dirt",
+   "net": "Actual Gold Wt",
+   "loan": "Principal"
+  },
+  "carat_format": "{k}ct",
+  "unit": "gm",
+  "weight_decimals": 2,
+  "money_format": "Rs {plain}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Pledge No.",
+    "value": "DUMMY-PG-8316"
+   },
+   {
+    "label": "Pledged On",
+    "value": "08-11-24"
+   },
+   {
+    "label": "Articles",
+    "value": "1 pair ear rings, 3 finger rings"
+   },
+   {
+    "label": "Interest p.m.",
+    "value": "1.50%"
+   }
+  ],
+  "trap": "An internal colon in the deduction label can be mistaken for the label-value separator."
+ },
+ {
+  "title": "Ornament Valuation and Advance Advice",
+  "layout": "C",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Gross Weight",
+   "stones": "Deduction",
+   "net": "Net Weight",
+   "loan": "Loan Amount"
+  },
+  "carat_format": "{fine}",
+  "unit": "GMS",
+  "weight_decimals": 3,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Valuation Sheet No.",
+    "value": "SAMPLE-VS-2094"
+   },
+   {
+    "label": "Scheme",
+    "value": "Demo Seasonal Advance"
+   },
+   {
+    "label": "No. of Ornaments",
+    "value": "06"
+   },
+   {
+    "label": "Rate per gram",
+    "value": "₹6,350.00"
+   },
+   {
+    "label": "Repayment Period",
+    "value": "180 days"
+   },
+   {
+    "label": "Packet ID",
+    "value": "TEST-PKT-X173"
+   }
+  ],
+  "trap": "The three-digit fineness appears beside three decimal-place measurements in a compact table."
+ },
+ {
+  "title": "Gold Loan Sanction Slip",
+  "layout": "D",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Stone Deduction",
+   "net": "Net Wt / शुद्ध वजन",
+   "loan": "Sanctioned Amount"
+  },
+  "carat_format": "{k} KT",
+  "unit": "Grams",
+  "weight_decimals": 2,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Application ID",
+    "value": "DEMO-GL-X5821"
+   },
+   {
+    "label": "Sanction Date",
+    "value": "23 Mar 2025"
+   },
+   {
+    "label": "Tenure",
+    "value": "12 Months"
+   },
+   {
+    "label": "Interest Rate",
+    "value": "11.75% p.a."
+   },
+   {
+    "label": "Repayment Mode",
+    "value": "Bullet Payment"
+   }
+  ],
+  "trap": "Bilingual labels wrap onto a second line inside adjacent form boxes."
+ },
+ {
+  "title": "Jewellery Pledge Acknowledgement",
+  "layout": "E",
+  "labels": {
+   "carat": "Gold Content",
+   "gross": "Ornament Wt.",
+   "stones": "Less Non-Gold Wt.",
+   "net": "Net Gold Wt.",
+   "loan": "Advance Paid"
+  },
+  "carat_format": "{pct}%",
+  "unit": "g",
+  "weight_decimals": 1,
+  "money_format": "INR {plain}",
+  "stones_zero": true,
+  "nil_word": "NIL",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Receipt Serial",
+    "value": "TEST-JPA-00638"
+   },
+   {
+    "label": "Article Particulars",
+    "value": "4 plain gold bangles"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "INR 160000"
+   },
+   {
+    "label": "Scheme Code",
+    "value": "DEMO-FLEX-90"
+   },
+   {
+    "label": "Due Date",
+    "value": "17/09/2025"
+   }
+  ],
+  "trap": "The nonnumeric deduction and a competing eligible sum appear in opposite columns."
+ },
+ {
+  "title": "Pawn Ticket",
+  "layout": "B",
+  "labels": {
+   "carat": "Touch",
+   "gross": "Total Weight",
+   "stones": "Less Wt.",
+   "net": "Balance Wt.",
+   "loan": "Cash Advanced"
+  },
+  "carat_format": "{k} Carat",
+  "unit": "Gm",
+  "weight_decimals": 1,
+  "money_format": "Rs.{plain}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "carat",
+  "noise": [
+   {
+    "label": "Ticket No.",
+    "value": "DUMMY-PT-417"
+   },
+   {
+    "label": "Date",
+    "value": "6-1-25"
+   },
+   {
+    "label": "Goods Received",
+    "value": "1 chain with locket, 2 ear studs"
+   },
+   {
+    "label": "Redemption Term",
+    "value": "6 months"
+   }
+  ],
+  "trap": "The purity field is absent and the remaining measurements use informal labels."
+ },
+ {
+  "title": "Gold Security Assessment Sheet",
+  "layout": "C",
+  "labels": {
+   "carat": "Purity Grade",
+   "gross": "Gross Wt (A)",
+   "stones": "Deductions (B)",
+   "net": "Net Wt (A-B)",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{k}K",
+  "unit": "grams",
+  "weight_decimals": 2,
+  "money_format": "INR {indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "loan",
+  "noise": [
+   {
+    "label": "Assessment No.",
+    "value": "SAMPLE-GSA-3759"
+   },
+   {
+    "label": "Assessment Date",
+    "value": "30.04.2025"
+   },
+   {
+    "label": "Security Type",
+    "value": "Personal Jewellery"
+   },
+   {
+    "label": "Assessed Value",
+    "value": "INR 1,87,650.00"
+   },
+   {
+    "label": "Seal Ref.",
+    "value": "TEST-SL-Q092"
+   }
+  ],
+  "trap": "The only monetary figure is an assessed value, not a disbursed advance."
+ },
+ {
+  "title": "Ornament Deposit and Disbursement Memo",
+  "layout": "E",
+  "labels": {
+   "carat": "Assayed Purity",
+   "gross": "Item Wt. incl. Stones",
+   "stones": "Stone & Impurity Wt.",
+   "net": "Gold Wt. after Deduction",
+   "loan": "Principal Disbursed"
+  },
+  "carat_format": "{k} KT / {pct}%",
+  "unit": "gms",
+  "weight_decimals": 3,
+  "money_format": "₹ {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Memo Reference",
+    "value": "DEMO-ODM-9247"
+   },
+   {
+    "label": "Deposit Date",
+    "value": "12-Dec-2024"
+   },
+   {
+    "label": "No. of Pieces",
+    "value": "08"
+   },
+   {
+    "label": "Packet Reference",
+    "value": "SAMPLE-PX-061"
+   },
+   {
+    "label": "Annual Interest",
+    "value": "12.25%"
+   },
+   {
+    "label": "Release Condition",
+    "value": "Full repayment"
+   }
+  ],
+  "trap": "The purity entry contains both a karat figure and a percentage that may be confused with the annual interest."
+ },
+ {
+  "title": "Gold Advance Particulars",
+  "layout": "A",
+  "labels": {
+   "carat": "Purity of Gold",
+   "gross": "Gross Wt.",
+   "stones": "Less: Stones & Dirt",
+   "net": "Net Wt. of Gold",
+   "loan": "Advance Granted"
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "gms",
+  "weight_decimals": 3,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Packet No.",
+    "value": "PKT-XQ-0472"
+   },
+   {
+    "label": "Date of Advance",
+    "value": "14/08/2025"
+   },
+   {
+    "label": "Description of Articles",
+    "value": "2 bangles, 1 necklace"
+   },
+   {
+    "label": "Market Value",
+    "value": "Rs. 2,48,500/-"
+   },
+   {
+    "label": "Period",
+    "value": "12 Months"
+   }
+  ],
+  "trap": "The market value uses the same currency formatting as the advance granted."
+ },
+ {
+  "title": "Jewellery Assay Report",
+  "layout": "C",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Total Wt",
+   "stones": "Deduction",
+   "net": "Gold Wt",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{fine}",
+  "unit": "GMS",
+  "weight_decimals": 3,
+  "money_format": "INR {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Assay Ref.",
+    "value": "ASY-ZVX-681"
+   },
+   {
+    "label": "Article Type",
+    "value": "Studded earrings"
+   },
+   {
+    "label": "No. of Pieces",
+    "value": "04"
+   },
+   {
+    "label": "Testing Method",
+    "value": "Touchstone"
+   }
+  ],
+  "trap": "A bare three-digit fineness value appears alongside decimal weights in the table."
+ },
+ {
+  "title": "Gold Pledge Customer Counterfoil",
+  "layout": "B",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Stone Wt.",
+   "net": "Net Wt / शुद्ध वजन",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{k} KT",
+  "unit": "gm",
+  "weight_decimals": 2,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Counterfoil No.",
+    "value": "CF-QXZ-1358"
+   },
+   {
+    "label": "Branch Code",
+    "value": "XQZ-09"
+   },
+   {
+    "label": "Rate per gram",
+    "value": "₹6,350.00"
+   },
+   {
+    "label": "Interest p.a.",
+    "value": "11.75%"
+   },
+   {
+    "label": "Due Date",
+    "value": "23-02-2026"
+   }
+  ],
+  "trap": "Mixed Hindi and English labels may disrupt OCR line grouping."
+ },
+ {
+  "title": "Pawn Broker's Article Register Extract",
+  "layout": "D",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Full Weight",
+   "stones": "Less Non-Gold",
+   "net": "Actual Gold Weight",
+   "loan": "Principal"
+  },
+  "carat_format": "{k}ct",
+  "unit": "Gm",
+  "weight_decimals": 1,
+  "money_format": "Rs {plain}/-",
+  "stones_zero": true,
+  "nil_word": "NIL",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Register Folio",
+    "value": "F-XZZ-083"
+   },
+   {
+    "label": "Article Particulars",
+    "value": "1 plain gold chain"
+   },
+   {
+    "label": "Date of Pawn",
+    "value": "07.11.2025"
+   },
+   {
+    "label": "Monthly Interest",
+    "value": "1.50%"
+   }
+  ],
+  "trap": "The deduction box contains NIL instead of a number, and the two recorded weights are identical."
+ },
+ {
+  "title": "Ornament Security Inspection Note",
+  "layout": "E",
+  "labels": {
+   "carat": "Gold Content (%)",
+   "gross": "Gross Weight",
+   "stones": "Wt. of Stones",
+   "net": "Net Wt (Gold)",
+   "loan": "Amount Financed"
+  },
+  "carat_format": "{pct}%",
+  "unit": "grams",
+  "weight_decimals": 2,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "loan",
+  "noise": [
+   {
+    "label": "Inspection ID",
+    "value": "INSP-XVQ-291"
+   },
+   {
+    "label": "Scheme",
+    "value": "Flexi Ornament Plan Q7"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "₹ 1,60,000"
+   },
+   {
+    "label": "No. of Ornaments",
+    "value": "03"
+   },
+   {
+    "label": "Inspection Date",
+    "value": "19/09/2025"
+   }
+  ],
+  "trap": "The eligible amount is present even though the actual financed amount is absent."
+ },
+ {
+  "title": "Gold Mortgage Transaction Voucher",
+  "layout": "B",
+  "labels": {
+   "carat": "Quality (Ct.)",
+   "gross": "Wt. Including Stones",
+   "stones": "Stone Dedn.",
+   "net": "Balance Gold Wt.",
+   "loan": "Sum Advanced"
+  },
+  "carat_format": "{k} Carat",
+  "unit": "Grams",
+  "weight_decimals": 2,
+  "money_format": "Rs {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "stones",
+  "noise": [
+   {
+    "label": "Voucher Ref.",
+    "value": "VCH-QXX-7604"
+   },
+   {
+    "label": "Transaction Date",
+    "value": "03-12-2025"
+   },
+   {
+    "label": "Items Pledged",
+    "value": "1 ring, 2 ear studs"
+   },
+   {
+    "label": "Repayment Mode",
+    "value": "Bullet payment"
+   },
+   {
+    "label": "Tenure",
+    "value": "180 days"
+   }
+  ],
+  "trap": "The gross label mentions stones, but no separate deduction line is printed."
+ },
+ {
+  "title": "Jewellery Backed Credit Advice",
+  "layout": "D",
+  "labels": {
+   "carat": "Gold Purity",
+   "gross": "Total Ornament Wt.",
+   "stones": "Other Material Wt.",
+   "net": "Net Gold Wt.",
+   "loan": "Loan Amount"
+  },
+  "carat_format": "{k}K / {fine}",
+  "unit": "g",
+  "weight_decimals": 3,
+  "money_format": "INR {indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Advice No.",
+    "value": "ADV-ZQQ-5186"
+   },
+   {
+    "label": "Product Code",
+    "value": "JBC-XV-4"
+   },
+   {
+    "label": "Processing Fee",
+    "value": "INR 750.00"
+   },
+   {
+    "label": "Interest Rate",
+    "value": "12.25% p.a."
+   },
+   {
+    "label": "Disbursal Date",
+    "value": "28/10/2025"
+   },
+   {
+    "label": "Packet Seal ID",
+    "value": "SL-XQX-502"
+   }
+  ],
+  "trap": "Two purity notations share one box, while a separate fee box contains a second currency figure."
+ },
+ {
+  "title": "Cooperative Gold Advance Member Slip",
+  "layout": "C",
+  "labels": {
+   "carat": "Standard",
+   "gross": "Gross (Wt.)",
+   "stones": "Less: Impurities",
+   "net": "Nett Wt.",
+   "loan": "Advance Paid"
+  },
+  "carat_format": "{k}K",
+  "unit": "gms",
+  "weight_decimals": 1,
+  "money_format": "₹{indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Member Ref.",
+    "value": "MBR-ZXQ-062"
+   },
+   {
+    "label": "Resolution No.",
+    "value": "RES-QVZ-17"
+   },
+   {
+    "label": "Pledge Date",
+    "value": "16.06.2025"
+   },
+   {
+    "label": "Articles",
+    "value": "2 bracelets, 1 pendant"
+   },
+   {
+    "label": "Repayment Period",
+    "value": "9 months"
+   }
+  ],
+  "trap": "The uncommon spelling Nett and the generic heading Standard make table-column classification difficult."
+ },
+ {
+  "title": "Gold Loan Disbursement Particulars",
+  "layout": "D",
+  "labels": {
+   "carat": "Purity of Gold",
+   "gross": "Gross Wt.",
+   "stones": "Deductible Wt.",
+   "net": "Net Wt (Gold)",
+   "loan": "Amount Disbursed"
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "gms",
+  "weight_decimals": 3,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Application Ref.",
+    "value": "TEST-GLD-04827"
+   },
+   {
+    "label": "Scheme",
+    "value": "Aureleaf Flexi 180"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "₹1,85,000.00"
+   },
+   {
+    "label": "Tenure",
+    "value": "180 days"
+   },
+   {
+    "label": "Date of Issue",
+    "value": "14/08/2025"
+   }
+  ],
+  "trap": "The eligible amount uses the same currency formatting as the actual disbursement in an adjacent box."
+ },
+ {
+  "title": "Ornament Pawn Deal Ticket",
+  "layout": "B",
+  "labels": {
+   "carat": "Touch",
+   "gross": "Total Wt",
+   "stones": "Less: Stones & Dirt",
+   "net": "Gold Wt",
+   "loan": "Principal"
+  },
+  "carat_format": "{k}ct",
+  "unit": "gm",
+  "weight_decimals": 1,
+  "money_format": "Rs. {plain}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Ticket No.",
+    "value": "DUMMY-PT-7136"
+   },
+   {
+    "label": "Articles",
+    "value": "1 chain, 2 ear tops"
+   },
+   {
+    "label": "Interest P.M.",
+    "value": "1.75%"
+   },
+   {
+    "label": "Redeem Before",
+    "value": "08-03-2026"
+   }
+  ],
+  "trap": "The deduction label contains an internal colon that can break simple label-value splitting."
+ },
+ {
+  "title": "Gold Jewel Valuation Schedule",
+  "layout": "C",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Gross (Gms)",
+   "stones": "Non-Gold Wt.",
+   "net": "Net (Gms)",
+   "loan": "Advance Granted"
+  },
+  "carat_format": "{fine}",
+  "unit": "GMS",
+  "weight_decimals": 3,
+  "money_format": "INR {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "loan",
+  "noise": [
+   {
+    "label": "Schedule Ref.",
+    "value": "SAMPLE-JVS-2094"
+   },
+   {
+    "label": "Valuation Date",
+    "value": "23.09.2025"
+   },
+   {
+    "label": "Market Value",
+    "value": "INR 2,34,750"
+   },
+   {
+    "label": "No. of Pieces",
+    "value": "04"
+   },
+   {
+    "label": "Seal Ref.",
+    "value": "TEST-SL-82Q"
+   }
+  ],
+  "trap": "The only currency figure is the market value because the advance field is absent."
+ },
+ {
+  "title": "Gold Bonded Articles Custody Slip",
+  "layout": "E",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Stone Wt.",
+   "net": "Net Wt / शुद्ध वजन",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{k} KT",
+  "unit": "Gm",
+  "weight_decimals": 2,
+  "money_format": "Rs {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Packet ID",
+    "value": "MOCK-PK-60531"
+   },
+   {
+    "label": "Member Ref.",
+    "value": "TEST-MBR-0738"
+   },
+   {
+    "label": "Article Details",
+    "value": "2 bangles, 1 pendant"
+   },
+   {
+    "label": "Period",
+    "value": "12 months"
+   },
+   {
+    "label": "Interest P.A.",
+    "value": "10.50%"
+   }
+  ],
+  "trap": "Long bilingual labels can wrap across lines and disrupt the reading order of the two columns."
+ },
+ {
+  "title": "Jewellery Hypothecation Record",
+  "layout": "A",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Ornament Wt.",
+   "stones": "Deduction",
+   "net": "Actual Gold Wt.",
+   "loan": "Sanctioned Sum"
+  },
+  "carat_format": "{k} Carat",
+  "unit": "grams",
+  "weight_decimals": 2,
+  "money_format": "₹ {indian}",
+  "stones_zero": true,
+  "nil_word": "NIL",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Record No.",
+    "value": "DEMO-JHR-3185"
+   },
+   {
+    "label": "Description",
+    "value": "3 plain gold bangles"
+   },
+   {
+    "label": "Processing Fee",
+    "value": "₹ 750"
+   },
+   {
+    "label": "Repayment Mode",
+    "value": "Bullet repayment"
+   }
+  ],
+  "trap": "A textual NIL deduction makes the ornament and actual gold figures identical."
+ },
+ {
+  "title": "Bullion and Jewel Advance Pass Sheet",
+  "layout": "C",
+  "labels": {
+   "carat": "Gold Purity",
+   "gross": "Gross Wt",
+   "stones": "Less Wt",
+   "net": "Admissible Gold Wt",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{pct}%",
+  "unit": "Grams",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Pass Sheet No.",
+    "value": "SAMPLE-BKQ-9046"
+   },
+   {
+    "label": "Branch Code",
+    "value": "TEST-BR-QX17"
+   },
+   {
+    "label": "Category",
+    "value": "Member advance"
+   },
+   {
+    "label": "Issue Date",
+    "value": "05/11/2025"
+   },
+   {
+    "label": "Maturity Date",
+    "value": "05/05/2026"
+   }
+  ],
+  "trap": "Percentage purity appears in the same numeric row as three decimal weight readings."
+ },
+ {
+  "title": "Gold Article Pledge Bond",
+  "layout": "B",
+  "labels": {
+   "carat": "Quality (Kt)",
+   "gross": "Full Wt.",
+   "stones": "Stones etc.",
+   "net": "Net Gold",
+   "loan": "Sum Advanced"
+  },
+  "carat_format": "{k}K",
+  "unit": "g",
+  "weight_decimals": 3,
+  "money_format": "Rs {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "carat",
+  "noise": [
+   {
+    "label": "Bond Serial",
+    "value": "DUMMY-GPB-5629"
+   },
+   {
+    "label": "Ornaments",
+    "value": "1 necklace, 1 finger ring"
+   },
+   {
+    "label": "Rate per gram",
+    "value": "Rs 6350"
+   },
+   {
+    "label": "Renewal Due",
+    "value": "17/02/2026"
+   },
+   {
+    "label": "Packet Colour",
+    "value": "Yellow"
+   }
+  ],
+  "trap": "The purity field is missing and the per-gram rate resembles an ungrouped principal figure."
+ },
+ {
+  "title": "Jewel Credit Facility Confirmation",
+  "layout": "D",
+  "labels": {
+   "carat": "Assessed Purity",
+   "gross": "Total Jewellery Wt.",
+   "stones": "Less: Other Material",
+   "net": "Effective Gold Wt.",
+   "loan": "Loan Amount"
+  },
+  "carat_format": "{k} KT / {fine}",
+  "unit": "gms",
+  "weight_decimals": 1,
+  "money_format": "INR {plain}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Facility Ref.",
+    "value": "MOCK-JCF-80142"
+   },
+   {
+    "label": "Plan Name",
+    "value": "GiltSprout Short Term"
+   },
+   {
+    "label": "Interest Rate",
+    "value": "11.25% p.a."
+   },
+   {
+    "label": "Article Count",
+    "value": "06"
+   },
+   {
+    "label": "Validity",
+    "value": "270 Days"
+   },
+   {
+    "label": "Voucher Date",
+    "value": "29-10-2025"
+   }
+  ],
+  "trap": "Two purity representations share one box while the other boxes contain single numeric values."
+ },
+ {
+  "title": "Gold Jewellery Examination Certificate",
+  "layout": "A",
+  "labels": {
+   "carat": "Purity of Gold",
+   "gross": "Gross Wt.",
+   "stones": "Less: Stones & Dirt",
+   "net": "Net Wt. of Gold",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "gms",
+  "weight_decimals": 3,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Certificate No.",
+    "value": "JEX-FICT-0382"
+   },
+   {
+    "label": "Date of Examination",
+    "value": "14/08/2025"
+   },
+   {
+    "label": "Description of Articles",
+    "value": "2 bangles, 1 long chain"
+   },
+   {
+    "label": "Market Value",
+    "value": "Rs. 2,36,500/-"
+   },
+   {
+    "label": "Valuer Code",
+    "value": "VLR-XQ17"
+   }
+  ],
+  "trap": "The market value uses the same currency format as the sanctioned sum, and purity contains two numbers."
+ },
+ {
+  "title": "Pawnshop Duplicate Chit",
+  "layout": "B",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Total Wt",
+   "stones": "Deductions",
+   "net": "Gold Wt",
+   "loan": "Principal"
+  },
+  "carat_format": "{k}ct",
+  "unit": "gm",
+  "weight_decimals": 1,
+  "money_format": "Rs {plain}",
+  "stones_zero": true,
+  "nil_word": "Nil",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Chit No.",
+    "value": "DCH-ZX-071"
+   },
+   {
+    "label": "Pledged On",
+    "value": "9-7-25"
+   },
+   {
+    "label": "Articles",
+    "value": "1 plain kada"
+   },
+   {
+    "label": "Interest per Month",
+    "value": "1.75%"
+   }
+  ],
+  "trap": "A textual Nil replaces the numeric deduction, and the principal has no comma separators."
+ },
+ {
+  "title": "Gold Advance Appraiser's Return",
+  "layout": "C",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Gross Wt (GMS)",
+   "stones": "Stone Wt",
+   "net": "Net Wt (Gold)",
+   "loan": "Advance Released"
+  },
+  "carat_format": "{fine}",
+  "unit": "GMS",
+  "weight_decimals": 3,
+  "money_format": "INR {indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Return Ref.",
+    "value": "APR-QX-25-046"
+   },
+   {
+    "label": "Branch Code",
+    "value": "QZB-091"
+   },
+   {
+    "label": "Packet ID",
+    "value": "PKT-FX-633"
+   },
+   {
+    "label": "Rate per Gram",
+    "value": "INR 6,350.00"
+   },
+   {
+    "label": "No. of Articles",
+    "value": "04"
+   }
+  ],
+  "trap": "The bare three-digit fineness sits beside decimal weights in a table, with a separate monetary rate nearby."
+ },
+ {
+  "title": "Member Jewel Finance Application Extract",
+  "layout": "D",
+  "labels": {
+   "carat": "Purity / शुद्धता",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Non-Gold Deduction",
+   "net": "Net Gold Wt.",
+   "loan": "Loan Amount"
+  },
+  "carat_format": "{k} KT",
+  "unit": "Grams",
+  "weight_decimals": 2,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "stones",
+  "noise": [
+   {
+    "label": "Member Ref.",
+    "value": "MEM-XQV-204"
+   },
+   {
+    "label": "Application Date",
+    "value": "03.06.2025"
+   },
+   {
+    "label": "Scheme",
+    "value": "Fictional Harvest Jewel Plan"
+   },
+   {
+    "label": "Repayment Period",
+    "value": "12 months"
+   },
+   {
+    "label": "Article Details",
+    "value": "1 necklace, 2 ear studs"
+   }
+  ],
+  "trap": "Bilingual box headings occupy extra space, and the deduction field is absent."
+ },
+ {
+  "title": "Secured Jewel Credit Welcome Sheet",
+  "layout": "E",
+  "labels": {
+   "carat": "Gold Content",
+   "gross": "Total Ornament Wt.",
+   "stones": "Less: Other Material",
+   "net": "Effective Gold Wt.",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{pct}%",
+  "unit": "g",
+  "weight_decimals": 2,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Facility Ref.",
+    "value": "FCL-ZQ-5804"
+   },
+   {
+    "label": "Product",
+    "value": "Demo Jewel Flexi 180"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "₹1,60,000.00"
+   },
+   {
+    "label": "Annual Interest",
+    "value": "13.50%"
+   },
+   {
+    "label": "Maturity Date",
+    "value": "22/02/2026"
+   },
+   {
+    "label": "Packet Ref.",
+    "value": "SEC-XZ-901"
+   }
+  ],
+  "trap": "Two currency figures and two percentages appear across parallel columns."
+ },
+ {
+  "title": "Ornament Locker Inward Docket",
+  "layout": "C",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Wt. Before Deduction",
+   "stones": "Stones etc.",
+   "net": "Net Wt.",
+   "loan": "Amount Advanced"
+  },
+  "carat_format": "{k}K",
+  "unit": "Gm",
+  "weight_decimals": 3,
+  "money_format": "Rs. {plain}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "loan",
+  "noise": [
+   {
+    "label": "Inward Serial",
+    "value": "INW-XQT-119"
+   },
+   {
+    "label": "Seal Number",
+    "value": "SL-ZZ-482"
+   },
+   {
+    "label": "Locker Bay",
+    "value": "TEST-B07"
+   },
+   {
+    "label": "Contents",
+    "value": "3 rings, 1 pair of earrings"
+   },
+   {
+    "label": "Received Date",
+    "value": "17 NOV 2025"
+   }
+  ],
+  "trap": "The table uses an indirect gross-weight heading and has no monetary line beneath it."
+ },
+ {
+  "title": "Gold Pledge Renewal Advice",
+  "layout": "B",
+  "labels": {
+   "carat": "Assessed Carat",
+   "gross": "Gross Weight",
+   "stones": "Less: Stone Wt.",
+   "net": "Net Weight",
+   "loan": "Renewed Principal"
+  },
+  "carat_format": "{k} Carat",
+  "unit": "grams",
+  "weight_decimals": 2,
+  "money_format": "Rs {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Renewal Ref.",
+    "value": "RNW-FICT-0295"
+   },
+   {
+    "label": "Original Pledge Date",
+    "value": "28/04/2024"
+   },
+   {
+    "label": "Renewal Date",
+    "value": "28/04/2025"
+   },
+   {
+    "label": "Processing Fee",
+    "value": "Rs 750"
+   },
+   {
+    "label": "Revised Tenure",
+    "value": "9 months"
+   }
+  ],
+  "trap": "An internal colon in the deduction label can split the line incorrectly, and the fee resembles a second principal."
+ },
+ {
+  "title": "Jewel Collateral Release Order — Borrower's Copy",
+  "layout": "D",
+  "labels": {
+   "carat": "Touch (K)",
+   "gross": "Article Wt.",
+   "stones": "Stone & Bead Wt.",
+   "net": "Gold Wt. After Deduction",
+   "loan": "Original Advance"
+  },
+  "carat_format": "{k} KT / {fine}",
+  "unit": "gm",
+  "weight_decimals": 1,
+  "money_format": "₹{plain}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Release Order No.",
+    "value": "REL-QZX-308"
+   },
+   {
+    "label": "Closure Date",
+    "value": "06-12-2025"
+   },
+   {
+    "label": "Packet Count",
+    "value": "01"
+   },
+   {
+    "label": "Inventory",
+    "value": "1 bead chain, 2 pendants"
+   },
+   {
+    "label": "Release Status",
+    "value": "Delivered"
+   }
+  ],
+  "trap": "The unusual Touch heading and dual purity notation appear in boxes alongside an ungrouped rupee figure."
+ },
+ {
+  "title": "Gold Jewellery Valuation Memo",
+  "layout": "A",
+  "labels": {
+   "carat": "Purity of Gold",
+   "gross": "Gross Wt.",
+   "stones": "Less: Stones & Dirt",
+   "net": "Net Gold Wt.",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "gms",
+  "weight_decimals": 3,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Packet Ref.",
+    "value": "JKX-0472-Q"
+   },
+   {
+    "label": "Date of Valuation",
+    "value": "14/08/2025"
+   },
+   {
+    "label": "Article Details",
+    "value": "2 bangles, 1 necklace"
+   },
+   {
+    "label": "Market Value",
+    "value": "Rs. 2,18,750/-"
+   },
+   {
+    "label": "Valuer Code",
+    "value": "VX-39"
+   }
+  ],
+  "trap": "The market value uses the same currency formatting as the sanctioned amount."
+ },
+ {
+  "title": "Ornament Pawn Memorandum",
+  "layout": "B",
+  "labels": {
+   "carat": "Touch",
+   "gross": "Total Wt",
+   "stones": "Less Wt",
+   "net": "Actual Gold Wt",
+   "loan": "Principal"
+  },
+  "carat_format": "{k}ct",
+  "unit": "gm",
+  "weight_decimals": 1,
+  "money_format": "Rs {plain}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Pawn Sl. No.",
+    "value": "PX-00873-Z"
+   },
+   {
+    "label": "Articles",
+    "value": "1 pair ear rings, 1 finger ring"
+   },
+   {
+    "label": "Interest P.M.",
+    "value": "1.75%"
+   },
+   {
+    "label": "Redeem Before",
+    "value": "07-03-2026"
+   }
+  ],
+  "trap": "The informal label Touch denotes purity and Less Wt denotes the deduction."
+ },
+ {
+  "title": "Jewellery Security Valuation Register — Customer Extract",
+  "layout": "C",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Gross Wt (GMS)",
+   "stones": "Deduction",
+   "net": "Net Wt (Gold)",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{fine}",
+  "unit": "GMS",
+  "weight_decimals": 2,
+  "money_format": "INR {indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Entry No.",
+    "value": "JVR-X-0614"
+   },
+   {
+    "label": "Branch Code",
+    "value": "QZX-17"
+   },
+   {
+    "label": "No. of Pieces",
+    "value": "04"
+   },
+   {
+    "label": "Rate per gram",
+    "value": "INR 6,480.00"
+   },
+   {
+    "label": "Facility Period",
+    "value": "365 days"
+   }
+  ],
+  "trap": "The three-digit fineness has no suffix and must be associated with its table header."
+ },
+ {
+  "title": "Gold Credit Disbursement Voucher",
+  "layout": "D",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Stone Wt.",
+   "net": "Net Wt / शुद्ध वजन",
+   "loan": "Amount Disbursed"
+  },
+  "carat_format": "{k} KT",
+  "unit": "Grams",
+  "weight_decimals": 2,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Voucher ID",
+    "value": "GCV-Q8-392"
+   },
+   {
+    "label": "Disbursement Date",
+    "value": "21.11.2025"
+   },
+   {
+    "label": "Scheme",
+    "value": "Jewel Flex Q12"
+   },
+   {
+    "label": "Repayment Mode",
+    "value": "Bullet"
+   },
+   {
+    "label": "Interest Rate",
+    "value": "10.40% p.a."
+   }
+  ],
+  "trap": "The bilingual labels can wrap inside the narrow form boxes and separate values from their headings."
+ },
+ {
+  "title": "Cooperative Society Jewel Pledge Card",
+  "layout": "E",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Ornaments Gross Wt.",
+   "stones": "Non-Gold Deduction",
+   "net": "Net Wt.",
+   "loan": "Advance Granted"
+  },
+  "carat_format": "{k} Carat",
+  "unit": "Gm",
+  "weight_decimals": 3,
+  "money_format": "Rs. {indian}",
+  "stones_zero": true,
+  "nil_word": "NIL",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Member Ref.",
+    "value": "MXQ-2387"
+   },
+   {
+    "label": "Pledge Folio",
+    "value": "FZ-81/25"
+   },
+   {
+    "label": "Description",
+    "value": "3 plain gold bangles"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "Rs. 1,64,500"
+   },
+   {
+    "label": "Tenure",
+    "value": "9 months"
+   },
+   {
+    "label": "Committee Ref.",
+    "value": "CQ-14/B"
+   }
+  ],
+  "trap": "The NIL deduction and the eligible amount in the adjacent column can cause incorrect field associations."
+ },
+ {
+  "title": "Gold Articles Assessor's Worksheet",
+  "layout": "C",
+  "labels": {
+   "carat": "Gold Content (%)",
+   "gross": "Total Weight",
+   "stones": "Stone & Other Wt.",
+   "net": "Effective Gold Weight",
+   "loan": "Loan Amount"
+  },
+  "carat_format": "{pct}%",
+  "unit": "grams",
+  "weight_decimals": 3,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "loan",
+  "noise": [
+   {
+    "label": "Assessment Ref.",
+    "value": "ASX-Q-5028"
+   },
+   {
+    "label": "Examined On",
+    "value": "03/12/2025"
+   },
+   {
+    "label": "Article Particulars",
+    "value": "1 pendant, 2 studs, 1 chain"
+   },
+   {
+    "label": "Testing Method",
+    "value": "Touch test"
+   },
+   {
+    "label": "Assessor ID",
+    "value": "AVX-206"
+   }
+  ],
+  "trap": "Purity appears as a percentage and the worksheet contains no loan amount."
+ },
+ {
+  "title": "Jewel Finance Drawdown Confirmation",
+  "layout": "E",
+  "labels": {
+   "carat": "Assessed Purity",
+   "gross": "Gross Weight",
+   "stones": "Wt. of Stones",
+   "net": "Net Gold Content",
+   "loan": "Principal Advanced"
+  },
+  "carat_format": "{k}K",
+  "unit": "g",
+  "weight_decimals": 2,
+  "money_format": "₹ {plain}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "stones",
+  "noise": [
+   {
+    "label": "Drawdown Ref.",
+    "value": "DDQ-7X-9041"
+   },
+   {
+    "label": "Plan Name",
+    "value": "OrnaStep X6"
+   },
+   {
+    "label": "Processing Fee",
+    "value": "₹ 750.00"
+   },
+   {
+    "label": "Payment Channel",
+    "value": "Electronic transfer"
+   },
+   {
+    "label": "Due Date",
+    "value": "18-Apr-2026"
+   }
+  ],
+  "trap": "The deduction is omitted and the processing fee resembles the principal in the opposite column."
+ },
+ {
+  "title": "Pledged Jewellery Safe Custody Receipt",
+  "layout": "D",
+  "labels": {
+   "carat": "Purity Grade",
+   "gross": "Gross Article Wt",
+   "stones": "Less: Non-Gold Parts",
+   "net": "Gold Wt. after Deduction",
+   "loan": "Amount Lent"
+  },
+  "carat_format": "{fine} ({k}K)",
+  "unit": "gms",
+  "weight_decimals": 1,
+  "money_format": "Rs.{indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Seal No.",
+    "value": "SZQ-00592"
+   },
+   {
+    "label": "Packet Colour",
+    "value": "Yellow"
+   },
+   {
+    "label": "Items Received",
+    "value": "2 chains, 1 locket"
+   },
+   {
+    "label": "Receipt Date",
+    "value": "09-01-2026"
+   },
+   {
+    "label": "Custodian Code",
+    "value": "CX-048"
+   }
+  ],
+  "trap": "The fineness precedes the karat number and the long net-weight label may occupy two lines."
+ },
+ {
+  "title": "Gold Loan Appraisal Annexure",
+  "layout": "C",
+  "labels": {
+   "carat": "Purity (KT)",
+   "gross": "Gross Wt.",
+   "stones": "Less: Stones & Dirt",
+   "net": "Net Wt (Gold)",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "gms",
+  "weight_decimals": 3,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Appraisal Ref.",
+    "value": "GLX-FICT-2847"
+   },
+   {
+    "label": "Date of Appraisal",
+    "value": "14/08/2025"
+   },
+   {
+    "label": "Description of Articles",
+    "value": "2 bangles, 1 rope chain"
+   },
+   {
+    "label": "Market Value",
+    "value": "Rs. 2,18,450/-"
+   },
+   {
+    "label": "Repayment Period",
+    "value": "12 months"
+   }
+  ],
+  "trap": "The market value uses the same currency format as the sanctioned sum below the table."
+ },
+ {
+  "title": "Hand Loan Against Ornaments — Borrower's Chit",
+  "layout": "B",
+  "labels": {
+   "carat": "Touch",
+   "gross": "Total Wt",
+   "stones": "Less Wt",
+   "net": "Gold Wt",
+   "loan": "Principal"
+  },
+  "carat_format": "{k}ct",
+  "unit": "gm",
+  "weight_decimals": 1,
+  "money_format": "Rs {plain}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "carat",
+  "noise": [
+   {
+    "label": "Chit No.",
+    "value": "DUMMY-HC-0736"
+   },
+   {
+    "label": "Date",
+    "value": "6-2-25"
+   },
+   {
+    "label": "Articles",
+    "value": "1 ear ring pair, 1 finger ring"
+   },
+   {
+    "label": "Interest p.m.",
+    "value": "1.75%"
+   }
+  ],
+  "trap": "The purity field is absent and the remaining labels use informal abbreviations."
+ },
+ {
+  "title": "Member Gold Credit Limit Intimation",
+  "layout": "D",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Deduction",
+   "net": "Net Wt / शुद्ध वजन",
+   "loan": "Advance Granted"
+  },
+  "carat_format": "{fine}",
+  "unit": "Grams",
+  "weight_decimals": 2,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Member Ref.",
+    "value": "TEST-MBR-5192"
+   },
+   {
+    "label": "Society Unit",
+    "value": "FICT-SU-08"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "₹ 1,72,500"
+   },
+   {
+    "label": "Resolution No.",
+    "value": "SIM-47/25"
+   },
+   {
+    "label": "Due Date",
+    "value": "30/11/2026"
+   }
+  ],
+  "trap": "Bilingual box headings and a separate eligible sum complicate label-to-value matching."
+ },
+ {
+  "title": "Jewellery Loan Transaction Summary",
+  "layout": "E",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Gross Article Wt.",
+   "stones": "Stone Wt.",
+   "net": "Net Gold Wt.",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{k} KT",
+  "unit": "GMS",
+  "weight_decimals": 3,
+  "money_format": "₹{indian}.00",
+  "stones_zero": true,
+  "nil_word": "NIL",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Transaction ID",
+    "value": "DEMO-JTS-8621"
+   },
+   {
+    "label": "Product",
+    "value": "Flexi Jewel 180"
+   },
+   {
+    "label": "No. of Pieces",
+    "value": "03"
+   },
+   {
+    "label": "Packet ID",
+    "value": "SIM-PKT-446"
+   },
+   {
+    "label": "Interest Rate",
+    "value": "13.50% p.a."
+   },
+   {
+    "label": "Tenure",
+    "value": "180 days"
+   }
+  ],
+  "trap": "The two-column reading order is ambiguous and the deduction is written as NIL."
+ },
+ {
+  "title": "Gold Ornament Testing and Valuation Statement",
+  "layout": "A",
+  "labels": {
+   "carat": "Assessed Purity",
+   "gross": "Gross Weight",
+   "stones": "Non-Gold Deduction",
+   "net": "Net Weight",
+   "loan": "Loan Amount"
+  },
+  "carat_format": "{pct}%",
+  "unit": "grams",
+  "weight_decimals": 2,
+  "money_format": "INR {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "loan",
+  "noise": [
+   {
+    "label": "Testing Ref.",
+    "value": "FICT-TV-3105"
+   },
+   {
+    "label": "Method",
+    "value": "Touch test"
+   },
+   {
+    "label": "Rate per gram",
+    "value": "INR 6350"
+   },
+   {
+    "label": "Article Details",
+    "value": "1 necklace with pendant"
+   },
+   {
+    "label": "Valuer Code",
+    "value": "TEST-VL-19"
+   }
+  ],
+  "trap": "The only currency figure is a per-gram rate because the actual loan field is omitted."
+ },
+ {
+  "title": "Ornament Repledge Endorsement",
+  "layout": "B",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Total Weight",
+   "stones": "Less: Stone Wt.",
+   "net": "Balance Gold Wt.",
+   "loan": "Principal Advanced"
+  },
+  "carat_format": "{k} Carat",
+  "unit": "Gm",
+  "weight_decimals": 2,
+  "money_format": "Rs. {indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Previous Ticket",
+    "value": "MOCK-RT-1184"
+   },
+   {
+    "label": "Fresh Ticket",
+    "value": "MOCK-RT-2049"
+   },
+   {
+    "label": "Endorsement Date",
+    "value": "21.03.2025"
+   },
+   {
+    "label": "Articles Retained",
+    "value": "4 thin bangles"
+   },
+   {
+    "label": "Term",
+    "value": "6 months"
+   }
+  ],
+  "trap": "An internal colon in the deduction label can be mistaken for the value separator."
+ },
+ {
+  "title": "Gold Backed Term Finance Fact Sheet",
+  "layout": "D",
+  "labels": {
+   "carat": "Gold Grade",
+   "gross": "Gross Wt (Incl. Stones)",
+   "stones": "Stone Deduction",
+   "net": "Admissible Net Wt.",
+   "loan": "Disbursed Amount"
+  },
+  "carat_format": "{k}K / {pct}%",
+  "unit": "g",
+  "weight_decimals": 3,
+  "money_format": "INR {indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Facility Ref.",
+    "value": "SIM-GTF-6723"
+   },
+   {
+    "label": "Scheme Code",
+    "value": "TEST-BULLET-09"
+   },
+   {
+    "label": "Processing Fee",
+    "value": "INR 750.00"
+   },
+   {
+    "label": "Annual Interest",
+    "value": "14.25%"
+   },
+   {
+    "label": "Repayment Mode",
+    "value": "Bullet repayment"
+   }
+  ],
+  "trap": "The grade box contains two numeric purity representations and the fee resembles a disbursement figure."
+ },
+ {
+  "title": "Pawned Gold Inventory and Advance Record",
+  "layout": "C",
+  "labels": {
+   "carat": "Standard",
+   "gross": "Article Wt.",
+   "stones": "Less Impurities",
+   "net": "Actual Gold Wt.",
+   "loan": "Cash Advanced"
+  },
+  "carat_format": "{fine} ({k}K)",
+  "unit": "gm",
+  "weight_decimals": 1,
+  "money_format": "₹{plain}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Folio",
+    "value": "DUMMY-FL-092"
+   },
+   {
+    "label": "Entry No.",
+    "value": "DEMO-ENT-356"
+   },
+   {
+    "label": "Date of Pawn",
+    "value": "09/12/24"
+   },
+   {
+    "label": "Particulars",
+    "value": "1 waist chain, 2 studs"
+   },
+   {
+    "label": "Pieces",
+    "value": "3"
+   },
+   {
+    "label": "Redemption Period",
+    "value": "90 days"
+   }
+  ],
+  "trap": "Unconventional table headings require interpreting the article and actual gold figures as gross and net values."
+ },
+ {
+  "title": "Gold Loan Agreement — Schedule of Security",
+  "layout": "C",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Gross Wt.",
+   "stones": "Deductions",
+   "net": "Net Gold Wt.",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "gms",
+  "weight_decimals": 3,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Proposal Ref.",
+    "value": "TEST-GLQ-04827"
+   },
+   {
+    "label": "Date of Agreement",
+    "value": "17/02/2025"
+   },
+   {
+    "label": "Description of Security",
+    "value": "2 bangles, 1 long chain"
+   },
+   {
+    "label": "Market Value",
+    "value": "Rs. 2,18,750/-"
+   },
+   {
+    "label": "Repayment Period",
+    "value": "12 Months"
+   }
+  ],
+  "trap": "The market value uses the same currency formatting as the sanctioned sum beneath the table."
+ },
+ {
+  "title": "Jewels Received on Pawn — Duplicate Receipt",
+  "layout": "B",
+  "labels": {
+   "carat": "Touch / Carat",
+   "gross": "Total Wt",
+   "stones": "Less: Stones & Dirt",
+   "net": "Actual Gold Wt",
+   "loan": "Principal"
+  },
+  "carat_format": "{k}ct",
+  "unit": "gm",
+  "weight_decimals": 1,
+  "money_format": "Rs {plain}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "net",
+  "noise": [
+   {
+    "label": "Pawn Book Folio",
+    "value": "DUMMY-PF-731"
+   },
+   {
+    "label": "Date of Pawn",
+    "value": "8-3-25"
+   },
+   {
+    "label": "Articles",
+    "value": "Pair ear studs, 1 finger ring"
+   },
+   {
+    "label": "Interest per Month",
+    "value": "1.75%"
+   }
+  ],
+  "trap": "An embedded colon in the deduction label competes with the separator and the net figure is absent."
+ },
+ {
+  "title": "Member's Jewellery Cash Credit Statement",
+  "layout": "E",
+  "labels": {
+   "carat": "Purity",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Stone Wt",
+   "net": "Net Wt / शुद्ध वजन",
+   "loan": "Advance Granted"
+  },
+  "carat_format": "{k} KT",
+  "unit": "Grams",
+  "weight_decimals": 2,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Member Ref.",
+    "value": "SYN-MBR-2608"
+   },
+   {
+    "label": "Society Unit",
+    "value": "TEST-UQ-16"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "₹ 1,60,000"
+   },
+   {
+    "label": "No. of Articles",
+    "value": "04"
+   },
+   {
+    "label": "Review Date",
+    "value": "30.09.2025"
+   }
+  ],
+  "trap": "Long bilingual labels can disrupt column alignment and bring the eligible amount into the wrong reading order."
+ },
+ {
+  "title": "Sealed Jewel Packet Inventory Receipt",
+  "layout": "D",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Gross Mass",
+   "stones": "Non-Gold Deduction",
+   "net": "Net Mass",
+   "loan": "Loan Amt."
+  },
+  "carat_format": "{fine}",
+  "unit": "GMS",
+  "weight_decimals": 3,
+  "money_format": "INR {plain}",
+  "stones_zero": true,
+  "nil_word": "NIL",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Packet ID",
+    "value": "MOCK-JPK-00386"
+   },
+   {
+    "label": "Seal Ref.",
+    "value": "SYN-XR-091"
+   },
+   {
+    "label": "Contents",
+    "value": "1 plain bangle, 1 plain chain"
+   },
+   {
+    "label": "Packing Date",
+    "value": "23 Apr 2025"
+   }
+  ],
+  "trap": "The deduction box contains text rather than digits and the purity box contains only a three-digit number."
+ },
+ {
+  "title": "Gold Loan Top-Up Confirmation Note",
+  "layout": "A",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Gross Weight",
+   "stones": "Less Impurities",
+   "net": "Net Wt (Gold)",
+   "loan": "Additional Advance Paid"
+  },
+  "carat_format": "{pct}%",
+  "unit": "g",
+  "weight_decimals": 2,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Request ID",
+    "value": "DEMO-TUP-5724"
+   },
+   {
+    "label": "Effective Date",
+    "value": "06/05/2025"
+   },
+   {
+    "label": "Scheme",
+    "value": "Sample Flexi Jewel 180"
+   },
+   {
+    "label": "Processing Fee",
+    "value": "₹750.00"
+   },
+   {
+    "label": "Residual Tenure",
+    "value": "142 days"
+   }
+  ],
+  "trap": "Purity and the processing fee both contain decimal figures while the actual advance has an unconventional label."
+ },
+ {
+  "title": "Ornament Assay and Acceptance Docket",
+  "layout": "C",
+  "labels": {
+   "carat": "Gold Standard",
+   "gross": "Article Wt.",
+   "stones": "Stone & Other Wt.",
+   "net": "Balance Gold Wt.",
+   "loan": "Sum Advanced"
+  },
+  "carat_format": "{k} Carat",
+  "unit": "Gm",
+  "weight_decimals": 3,
+  "money_format": "Rs. {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "loan",
+  "noise": [
+   {
+    "label": "Docket No.",
+    "value": "TEST-ADK-9185"
+   },
+   {
+    "label": "Assay Date",
+    "value": "11 JUN 2025"
+   },
+   {
+    "label": "Method",
+    "value": "Touch test"
+   },
+   {
+    "label": "Article Details",
+    "value": "1 necklace, 2 drop earrings"
+   },
+   {
+    "label": "Appraiser Code",
+    "value": "SYN-APR-Q07"
+   }
+  ],
+  "trap": "The table uses uncommon weight headings and there is no monetary line below it."
+ },
+ {
+  "title": "Jewel Finance Repayment Card — Opening Entry",
+  "layout": "E",
+  "labels": {
+   "carat": "Gold Purity",
+   "gross": "Total Weight",
+   "stones": "Deduction Wt.",
+   "net": "Net Weight",
+   "loan": "Original Principal"
+  },
+  "carat_format": "{k}K",
+  "unit": "grams",
+  "weight_decimals": 1,
+  "money_format": "INR {indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Card Serial",
+    "value": "DUMMY-RPC-4471"
+   },
+   {
+    "label": "Opening Date",
+    "value": "01-07-2025"
+   },
+   {
+    "label": "Rate per Gram",
+    "value": "INR 6,350.00"
+   },
+   {
+    "label": "Interest Rate",
+    "value": "13.25% p.a."
+   },
+   {
+    "label": "Payment Frequency",
+    "value": "Monthly"
+   },
+   {
+    "label": "Maturity Date",
+    "value": "01-07-2026"
+   }
+  ],
+  "trap": "The per-gram rate and original principal occupy separate columns but share identical currency formatting."
+ },
+ {
+  "title": "Pledged Jewellery Safe Custody Certificate",
+  "layout": "D",
+  "labels": {
+   "carat": "Purity Grade",
+   "gross": "Gross Wt incl. Fittings",
+   "stones": "Less Stones / Lac",
+   "net": "Gold Wt after Deduction",
+   "loan": "Loan Amount"
+  },
+  "carat_format": "{k} KT / {fine}",
+  "unit": "gms",
+  "weight_decimals": 2,
+  "money_format": "Rs {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Custody Ref.",
+    "value": "MOCK-SCC-8063"
+   },
+   {
+    "label": "Branch Code",
+    "value": "TEST-BXQ-33"
+   },
+   {
+    "label": "Received On",
+    "value": "19.08.2025"
+   },
+   {
+    "label": "Ornament Description",
+    "value": "1 hollow kada, 2 floral pendants"
+   },
+   {
+    "label": "Packet Count",
+    "value": "01"
+   }
+  ],
+  "trap": "Long labels may wrap inside narrow form boxes and the purity value contains two separate numbers."
+ },
+ {
+  "title": "Pledged Ornament Inspection Record",
+  "layout": "C",
+  "labels": {
+   "carat": "Fineness",
+   "gross": "Gross Wt.",
+   "stones": "Deduction",
+   "net": "Net Wt (Gold)",
+   "loan": "Advance Granted"
+  },
+  "carat_format": "{fine}",
+  "unit": "gms",
+  "weight_decimals": 3,
+  "money_format": "Rs. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Packet Ref.",
+    "value": "PKT-XQ-4827"
+   },
+   {
+    "label": "Inspection Date",
+    "value": "17/06/2025"
+   },
+   {
+    "label": "Particulars of Articles",
+    "value": "2 bangles, 1 neck chain"
+   },
+   {
+    "label": "Market Value",
+    "value": "Rs. 2,18,450/-"
+   },
+   {
+    "label": "Assessor Code",
+    "value": "AV-XT-37"
+   }
+  ],
+  "trap": "The three-digit fineness appears beside three-decimal weights, with a separate market value below the table."
+ },
+ {
+  "title": "Pawn Ticket — Ornament Advance",
+  "layout": "B",
+  "labels": {
+   "carat": "Karat",
+   "gross": "Total Wt",
+   "stones": "Less: Stones & Dirt",
+   "net": "Clear Gold Wt",
+   "loan": "Principal"
+  },
+  "carat_format": "{k}ct",
+  "unit": "gm",
+  "weight_decimals": 1,
+  "money_format": "Rs {plain}/-",
+  "stones_zero": true,
+  "nil_word": "NIL",
+  "missing": null,
+  "noise": [
+   {
+    "label": "Ticket No.",
+    "value": "PT-ZQ-7392"
+   },
+   {
+    "label": "Date of Pawn",
+    "value": "08-03-25"
+   },
+   {
+    "label": "Articles",
+    "value": "1 plain kada, 2 rings"
+   },
+   {
+    "label": "Interest p.m.",
+    "value": "1.75%"
+   }
+  ],
+  "trap": "An internal colon in the deduction label and a textual zero can confuse line-based extraction."
+ },
+ {
+  "title": "Member's Ornament Security Advice",
+  "layout": "D",
+  "labels": {
+   "carat": "Caratage",
+   "gross": "Gross Wt / सकल वजन",
+   "stones": "Non-Gold Deduction",
+   "net": "Net Wt / शुद्ध वजन",
+   "loan": "Amount Sanctioned"
+  },
+  "carat_format": "{k}K ({fine})",
+  "unit": "Grams",
+  "weight_decimals": 2,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "Member Ref.",
+    "value": "MBR-QZX-618"
+   },
+   {
+    "label": "Service Unit",
+    "value": "SU-XQ-09"
+   },
+   {
+    "label": "Scheme",
+    "value": "Jewel Harvest 270"
+   },
+   {
+    "label": "Eligible Amount",
+    "value": "₹1,74,500.00"
+   },
+   {
+    "label": "Period",
+    "value": "270 days"
+   },
+   {
+    "label": "Issue Date",
+    "value": "24 Jul 2025"
+   }
+  ],
+  "trap": "Bilingual box headings and an eligible amount formatted like the sanctioned sum complicate field matching."
+ },
+ {
+  "title": "Jewellery Secured Advance — Booking Confirmation",
+  "layout": "E",
+  "labels": {
+   "carat": "Purity",
+   "gross": "Ornament Gross Wt.",
+   "stones": "Stone Wt.",
+   "net": "Net Gold Content",
+   "loan": "Loan Amt. Disbursed"
+  },
+  "carat_format": "{pct}%",
+  "unit": "GMS",
+  "weight_decimals": 3,
+  "money_format": "INR {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "stones",
+  "noise": [
+   {
+    "label": "Booking ID",
+    "value": "BK-ZVX-20581"
+   },
+   {
+    "label": "Product Code",
+    "value": "JSA-QX-12"
+   },
+   {
+    "label": "Annual Interest",
+    "value": "13.25%"
+   },
+   {
+    "label": "No. of Pieces",
+    "value": "04"
+   },
+   {
+    "label": "Maturity Date",
+    "value": "12/11/2026"
+   }
+  ],
+  "trap": "The two-column layout contains two percentage values and omits the deduction field entirely."
+ }
+]

@@ -5,8 +5,10 @@ how purity, weight and money are written, and distracting extra fields. It never
 writes the numbers that are checked: tools/ai/make_testset2.py picks those, so the
 answer key cannot be wrong because of the model.
 
-Usage:  python -I tools/ai/design_papers.py [count]
-Writes: tools/ai/designs.json
+Usage:  python -I tools/ai/design_papers.py [count] [model] [file]
+Writes: tools/ai/designs.json (default), or the file given.
+The second hidden test (papers big181-big240) was designed by a different model:
+        python -I tools/ai/design_papers.py 60 openai/gpt-6.3-astra designs3.json
 """
 import json
 import pathlib
@@ -16,8 +18,8 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import openrouter  # noqa: E402
 
-MODEL = "anthropic/claude-opus-5.5"
-OUT = pathlib.Path(__file__).resolve().parent / "designs.json"
+MODEL = sys.argv[2] if len(sys.argv) > 2 else "anthropic/claude-opus-5.5"
+OUT = pathlib.Path(__file__).resolve().parent / (sys.argv[3] if len(sys.argv) > 3 else "designs.json")
 BATCH = 8
 
 PROMPT = """You design MADE-UP test documents for an offline Android app that reads Indian gold loan

@@ -11,6 +11,8 @@ import java.io.File
  *
  * Papers big121 to big180 are a hidden test: they are left out of the report until a file named
  * HOLDOUT_OPEN is put next to the dumps, so the parser is never tuned on them.
+ * Papers big181 to big240 are a second hidden test, designed by a different AI model and made
+ * after the parser was frozen.
  */
 class CorpusTest {
 
@@ -78,7 +80,8 @@ class CorpusTest {
         if (small.isEmpty() && big.isEmpty()) return // no dumps yet
         val open = File(dir, "HOLDOUT_OPEN").exists()
         val tune = big.filter { number(it.file) <= 120 }
-        val hold = big.filter { number(it.file) > 120 }
+        val hold = big.filter { number(it.file) in 121..180 }
+        val fresh = big.filter { number(it.file) > 180 }
         val exp = expected(File(dir, "expected.json")) + expected(File(dir, "expected2.json"))
 
         val report = buildString {
@@ -86,9 +89,11 @@ class CorpusTest {
             append(table("New papers 1-120 (tuning)", tune))
             if (open) append(table("New papers 121-180 (hidden test)", hold))
             else append("== New papers 121-180 (hidden test): closed (${hold.size} papers)\n")
+            if (open && fresh.isNotEmpty()) append(table("Papers 181-240 (second hidden test, other designer)", fresh))
             append("\n-- misses and wrong reads, original 20 and tuning set --\n")
             append(details(small + tune, exp))
             if (open) append("\n-- hidden test --\n").append(details(hold, exp))
+            if (open && fresh.isNotEmpty()) append("\n-- second hidden test --\n").append(details(fresh, exp))
         }
         File("build/reports").mkdirs()
         File("build/reports/corpus.txt").writeText(report)

@@ -55,9 +55,18 @@ def main():
         rows[papers[0]["model"]] = papers
     print("## All papers\n")
     print(table(rows))
-    for label, pick in (("Original 20 (cert*)", "cert"), ("New 180 (big*)", "big")):
+    def num(f):
+        return int(re.search(r"\d+", f).group())
+
+    splits = (
+        ("Original 20 (cert*)", lambda f: f.startswith("cert")),
+        ("New 180 (big001-big180)", lambda f: f.startswith("big") and num(f) <= 180),
+        ("Hidden 60 (big121-big180, never used to tune the phone reader)", lambda f: f.startswith("big") and 120 < num(f) <= 180),
+        ("Second hidden 60 (big181-big240, designed by a different model)", lambda f: f.startswith("big") and num(f) > 180),
+    )
+    for label, pick in splits:
         print(f"\n## {label}\n")
-        print(table({k: [p for p in v if p["file"].startswith(pick)] for k, v in rows.items()}))
+        print(table({k: [p for p in v if pick(p["file"])] for k, v in rows.items()}))
     print("\n## Wrong reads by entry\n")
     for k, v in rows.items():
         w = collections.Counter(i for p in v for i, s in p["scores"].items() if s == "Wrong")

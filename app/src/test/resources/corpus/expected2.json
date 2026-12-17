@@ -1798,5 +1798,605 @@
   "loanRupees": 475000,
   "photo": false,
   "note": "layout A, tilt -4, blur 0.6, shadow True. Trap: Both weight labels begin with 'Weight', so only the bracketed word tells them apart."
+ },
+ {
+  "file": "big181.jpg",
+  "carat": 14,
+  "grossMg": 64824,
+  "stonesMg": 327,
+  "netMg": 64497,
+  "loanRupees": 23500,
+  "photo": true,
+  "note": "layout A, tilt 2, blur 1.4, shadow True. Trap: The appraisal value uses the same currency format as the sanctioned sum."
+ },
+ {
+  "file": "big182.jpg",
+  "carat": 14,
+  "grossMg": 24860,
+  "stonesMg": 3860,
+  "netMg": 21000,
+  "loanRupees": 679500,
+  "photo": true,
+  "note": "layout B, tilt 0, blur 0.6, shadow False. Trap: An internal colon in the deduction label can be mistaken for the label-value separator."
+ },
+ {
+  "file": "big183.jpg",
+  "carat": 22,
+  "grossMg": 45311,
+  "stonesMg": 2515,
+  "netMg": 42796,
+  "loanRupees": 137000,
+  "photo": true,
+  "note": "layout C, tilt -6, blur 1.0, shadow True. Trap: The three-digit fineness appears beside three decimal-place measurements in a compact table."
+ },
+ {
+  "file": "big184.jpg",
+  "carat": 22,
+  "grossMg": 11340,
+  "stonesMg": 920,
+  "netMg": 10420,
+  "loanRupees": 289000,
+  "photo": null,
+  "note": "layout D, tilt -4, blur 0.6, shadow True. Trap: Bilingual labels wrap onto a second line inside adjacent form boxes."
+ },
+ {
+  "file": "big185.jpg",
+  "carat": 22,
+  "grossMg": 68500,
+  "stonesMg": 0,
+  "netMg": 68500,
+  "loanRupees": 529000,
+  "photo": true,
+  "note": "layout E, tilt 0, blur 0, shadow True, stones written as NIL. Trap: The nonnumeric deduction and a competing eligible sum appear in opposite columns."
+ },
+ {
+  "file": "big186.jpg",
+  "carat": null,
+  "grossMg": 38300,
+  "stonesMg": 2500,
+  "netMg": 35800,
+  "loanRupees": 535000,
+  "photo": true,
+  "note": "layout B, tilt -3, blur 0.6, shadow True, carat missing. Trap: The purity field is absent and the remaining measurements use informal labels."
+ },
+ {
+  "file": "big187.jpg",
+  "carat": 22,
+  "grossMg": 68260,
+  "stonesMg": 1350,
+  "netMg": 66910,
+  "loanRupees": null,
+  "photo": null,
+  "note": "layout C, tilt 3, blur 1.4, shadow False, loan missing. Trap: The only monetary figure is an assessed value, not a disbursed advance."
+ },
+ {
+  "file": "big188.jpg",
+  "carat": 20,
+  "grossMg": 69040,
+  "stonesMg": 1757,
+  "netMg": 67283,
+  "loanRupees": 152500,
+  "photo": true,
+  "note": "layout E, tilt 2, blur 1.4, shadow False. Trap: The purity entry contains both a karat figure and a percentage that may be confused with the annual interest."
+ },
+ {
+  "file": "big189.jpg",
+  "carat": 22,
+  "grossMg": 73252,
+  "stonesMg": 1686,
+  "netMg": 71566,
+  "loanRupees": 679000,
+  "photo": null,
+  "note": "layout A, tilt 2, blur 0.6, shadow False. Trap: The market value uses the same currency formatting as the advance granted."
+ },
+ {
+  "file": "big190.jpg",
+  "carat": 24,
+  "grossMg": 29432,
+  "stonesMg": 2507,
+  "netMg": 26925,
+  "loanRupees": 408500,
+  "photo": true,
+  "note": "layout C, tilt -6, blur 0, shadow True. Trap: A bare three-digit fineness value appears alongside decimal weights in the table."
+ },
+ {
+  "file": "big191.jpg",
+  "carat": 14,
+  "grossMg": 42190,
+  "stonesMg": 220,
+  "netMg": 41970,
+  "loanRupees": 152500,
+  "photo": false,
+  "note": "layout B, tilt 3, blur 0, shadow True. Trap: Mixed Hindi and English labels may disrupt OCR line grouping."
+ },
+ {
+  "file": "big192.jpg",
+  "carat": 14,
+  "grossMg": 24300,
+  "stonesMg": 0,
+  "netMg": 24300,
+  "loanRupees": 405000,
+  "photo": null,
+  "note": "layout D, tilt 2, blur 0, shadow True, stones written as NIL. Trap: The deduction box contains NIL instead of a number, and the two recorded weights are identical."
+ },
+ {
+  "file": "big193.jpg",
+  "carat": 22,
+  "grossMg": 62110,
+  "stonesMg": 700,
+  "netMg": 61410,
+  "loanRupees": null,
+  "photo": true,
+  "note": "layout E, tilt -5, blur 0, shadow False, loan missing. Trap: The eligible amount is present even though the actual financed amount is absent."
+ },
+ {
+  "file": "big194.jpg",
+  "carat": 22,
+  "grossMg": 19670,
+  "stonesMg": null,
+  "netMg": 16050,
+  "loanRupees": 254500,
+  "photo": true,
+  "note": "layout B, tilt -1, blur 0, shadow True, stones missing. Trap: The gross label mentions stones, but no separate deduction line is printed."
+ },
+ {
+  "file": "big195.jpg",
+  "carat": 18,
+  "grossMg": 26350,
+  "stonesMg": 1875,
+  "netMg": 24475,
+  "loanRupees": 504000,
+  "photo": true,
+  "note": "layout D, tilt -6, blur 1.0, shadow True. Trap: Two purity notations share one box, while a separate fee box contains a second currency figure."
+ },
+ {
+  "file": "big196.jpg",
+  "carat": 24,
+  "grossMg": 5700,
+  "stonesMg": 700,
+  "netMg": 5000,
+  "loanRupees": 405500,
+  "photo": null,
+  "note": "layout C, tilt -4, blur 1.4, shadow False. Trap: The uncommon spelling Nett and the generic heading Standard make table-column classification difficult."
+ },
+ {
+  "file": "big197.jpg",
+  "carat": 20,
+  "grossMg": 14776,
+  "stonesMg": 1046,
+  "netMg": 13730,
+  "loanRupees": 51500,
+  "photo": false,
+  "note": "layout D, tilt 3, blur 0.6, shadow False. Trap: The eligible amount uses the same currency formatting as the actual disbursement in an adjacent box."
+ },
+ {
+  "file": "big198.jpg",
+  "carat": 18,
+  "grossMg": 71400,
+  "stonesMg": 300,
+  "netMg": 71100,
+  "loanRupees": 69000,
+  "photo": true,
+  "note": "layout B, tilt 4, blur 0, shadow False. Trap: The deduction label contains an internal colon that can break simple label-value splitting."
+ },
+ {
+  "file": "big199.jpg",
+  "carat": 24,
+  "grossMg": 42936,
+  "stonesMg": 3164,
+  "netMg": 39772,
+  "loanRupees": null,
+  "photo": false,
+  "note": "layout C, tilt 0, blur 0, shadow False, loan missing. Trap: The only currency figure is the market value because the advance field is absent."
+ },
+ {
+  "file": "big200.jpg",
+  "carat": 20,
+  "grossMg": 77220,
+  "stonesMg": 3750,
+  "netMg": 73470,
+  "loanRupees": 179000,
+  "photo": false,
+  "note": "layout E, tilt 0, blur 0, shadow False. Trap: Long bilingual labels can wrap across lines and disrupt the reading order of the two columns."
+ },
+ {
+  "file": "big201.jpg",
+  "carat": 22,
+  "grossMg": 13670,
+  "stonesMg": 0,
+  "netMg": 13670,
+  "loanRupees": 99000,
+  "photo": true,
+  "note": "layout A, tilt 3, blur 0.6, shadow True, stones written as NIL. Trap: A textual NIL deduction makes the ornament and actual gold figures identical."
+ },
+ {
+  "file": "big202.jpg",
+  "carat": 20,
+  "grossMg": 52700,
+  "stonesMg": 3280,
+  "netMg": 49420,
+  "loanRupees": 289500,
+  "photo": true,
+  "note": "layout C, tilt 1, blur 1.0, shadow False. Trap: Percentage purity appears in the same numeric row as three decimal weight readings."
+ },
+ {
+  "file": "big203.jpg",
+  "carat": null,
+  "grossMg": 55349,
+  "stonesMg": 2909,
+  "netMg": 52440,
+  "loanRupees": 272500,
+  "photo": true,
+  "note": "layout B, tilt -1, blur 1.4, shadow True, carat missing. Trap: The purity field is missing and the per-gram rate resembles an ungrouped principal figure."
+ },
+ {
+  "file": "big204.jpg",
+  "carat": 22,
+  "grossMg": 14100,
+  "stonesMg": 3500,
+  "netMg": 10600,
+  "loanRupees": 583500,
+  "photo": true,
+  "note": "layout D, tilt 3, blur 1.4, shadow True. Trap: Two purity representations share one box while the other boxes contain single numeric values."
+ },
+ {
+  "file": "big205.jpg",
+  "carat": 22,
+  "grossMg": 7360,
+  "stonesMg": 1569,
+  "netMg": 5791,
+  "loanRupees": 523500,
+  "photo": true,
+  "note": "layout A, tilt 7, blur 0.6, shadow False. Trap: The market value uses the same currency format as the sanctioned sum, and purity contains two numbers."
+ },
+ {
+  "file": "big206.jpg",
+  "carat": 18,
+  "grossMg": 60400,
+  "stonesMg": 0,
+  "netMg": 60400,
+  "loanRupees": 570000,
+  "photo": false,
+  "note": "layout B, tilt -4, blur 1.4, shadow False, stones written as Nil. Trap: A textual Nil replaces the numeric deduction, and the principal has no comma separators."
+ },
+ {
+  "file": "big207.jpg",
+  "carat": 22,
+  "grossMg": 69401,
+  "stonesMg": 3262,
+  "netMg": 66139,
+  "loanRupees": 397000,
+  "photo": true,
+  "note": "layout C, tilt 3, blur 0, shadow False. Trap: The bare three-digit fineness sits beside decimal weights in a table, with a separate monetary rate nearby."
+ },
+ {
+  "file": "big208.jpg",
+  "carat": 18,
+  "grossMg": 54780,
+  "stonesMg": null,
+  "netMg": 54490,
+  "loanRupees": 420000,
+  "photo": null,
+  "note": "layout D, tilt 1, blur 0, shadow False, stones missing. Trap: Bilingual box headings occupy extra space, and the deduction field is absent."
+ },
+ {
+  "file": "big209.jpg",
+  "carat": 24,
+  "grossMg": 52370,
+  "stonesMg": 3060,
+  "netMg": 49310,
+  "loanRupees": 212000,
+  "photo": null,
+  "note": "layout E, tilt -6, blur 1.0, shadow False. Trap: Two currency figures and two percentages appear across parallel columns."
+ },
+ {
+  "file": "big210.jpg",
+  "carat": 22,
+  "grossMg": 20393,
+  "stonesMg": 3893,
+  "netMg": 16500,
+  "loanRupees": null,
+  "photo": true,
+  "note": "layout C, tilt 1, blur 0, shadow True, loan missing. Trap: The table uses an indirect gross-weight heading and has no monetary line beneath it."
+ },
+ {
+  "file": "big211.jpg",
+  "carat": 14,
+  "grossMg": 30690,
+  "stonesMg": 1470,
+  "netMg": 29220,
+  "loanRupees": 27000,
+  "photo": false,
+  "note": "layout B, tilt 3, blur 0, shadow False. Trap: An internal colon in the deduction label can split the line incorrectly, and the fee resembles a second principal."
+ },
+ {
+  "file": "big212.jpg",
+  "carat": 22,
+  "grossMg": 42800,
+  "stonesMg": 3500,
+  "netMg": 39300,
+  "loanRupees": 318500,
+  "photo": true,
+  "note": "layout D, tilt 3, blur 0.6, shadow True. Trap: The unusual Touch heading and dual purity notation appear in boxes alongside an ungrouped rupee figure."
+ },
+ {
+  "file": "big213.jpg",
+  "carat": 18,
+  "grossMg": 21733,
+  "stonesMg": 2400,
+  "netMg": 19333,
+  "loanRupees": 367500,
+  "photo": true,
+  "note": "layout A, tilt -6, blur 1.4, shadow True. Trap: The market value uses the same currency formatting as the sanctioned amount."
+ },
+ {
+  "file": "big214.jpg",
+  "carat": 22,
+  "grossMg": 61400,
+  "stonesMg": 1000,
+  "netMg": 60400,
+  "loanRupees": 445500,
+  "photo": false,
+  "note": "layout B, tilt -2, blur 0, shadow False. Trap: The informal label Touch denotes purity and Less Wt denotes the deduction."
+ },
+ {
+  "file": "big215.jpg",
+  "carat": 22,
+  "grossMg": 42380,
+  "stonesMg": 3050,
+  "netMg": 39330,
+  "loanRupees": 315000,
+  "photo": true,
+  "note": "layout C, tilt -2, blur 0.6, shadow False. Trap: The three-digit fineness has no suffix and must be associated with its table header."
+ },
+ {
+  "file": "big216.jpg",
+  "carat": 22,
+  "grossMg": 18120,
+  "stonesMg": 2580,
+  "netMg": 15540,
+  "loanRupees": 616000,
+  "photo": false,
+  "note": "layout D, tilt -6, blur 0, shadow True. Trap: The bilingual labels can wrap inside the narrow form boxes and separate values from their headings."
+ },
+ {
+  "file": "big217.jpg",
+  "carat": 22,
+  "grossMg": 79867,
+  "stonesMg": 0,
+  "netMg": 79867,
+  "loanRupees": 200000,
+  "photo": null,
+  "note": "layout E, tilt -5, blur 0, shadow False, stones written as NIL. Trap: The NIL deduction and the eligible amount in the adjacent column can cause incorrect field associations."
+ },
+ {
+  "file": "big218.jpg",
+  "carat": 22,
+  "grossMg": 69044,
+  "stonesMg": 3791,
+  "netMg": 65253,
+  "loanRupees": null,
+  "photo": true,
+  "note": "layout C, tilt 3, blur 0.6, shadow False, loan missing. Trap: Purity appears as a percentage and the worksheet contains no loan amount."
+ },
+ {
+  "file": "big219.jpg",
+  "carat": 20,
+  "grossMg": 19740,
+  "stonesMg": null,
+  "netMg": 16570,
+  "loanRupees": 68000,
+  "photo": true,
+  "note": "layout E, tilt 7, blur 1.4, shadow False, stones missing. Trap: The deduction is omitted and the processing fee resembles the principal in the opposite column."
+ },
+ {
+  "file": "big220.jpg",
+  "carat": 18,
+  "grossMg": 34600,
+  "stonesMg": 1400,
+  "netMg": 33200,
+  "loanRupees": 486000,
+  "photo": true,
+  "note": "layout D, tilt -2, blur 0.6, shadow False. Trap: The fineness precedes the karat number and the long net-weight label may occupy two lines."
+ },
+ {
+  "file": "big221.jpg",
+  "carat": 14,
+  "grossMg": 72304,
+  "stonesMg": 3281,
+  "netMg": 69023,
+  "loanRupees": 665000,
+  "photo": true,
+  "note": "layout C, tilt -3, blur 1.0, shadow False. Trap: The market value uses the same currency format as the sanctioned sum below the table."
+ },
+ {
+  "file": "big222.jpg",
+  "carat": null,
+  "grossMg": 61000,
+  "stonesMg": 3600,
+  "netMg": 57400,
+  "loanRupees": 282000,
+  "photo": false,
+  "note": "layout B, tilt 1, blur 0, shadow True, carat missing. Trap: The purity field is absent and the remaining labels use informal abbreviations."
+ },
+ {
+  "file": "big223.jpg",
+  "carat": 18,
+  "grossMg": 57560,
+  "stonesMg": 2860,
+  "netMg": 54700,
+  "loanRupees": 288000,
+  "photo": true,
+  "note": "layout D, tilt -7, blur 1.4, shadow False. Trap: Bilingual box headings and a separate eligible sum complicate label-to-value matching."
+ },
+ {
+  "file": "big224.jpg",
+  "carat": 22,
+  "grossMg": 57182,
+  "stonesMg": 0,
+  "netMg": 57182,
+  "loanRupees": 85000,
+  "photo": true,
+  "note": "layout E, tilt 4, blur 0.6, shadow False, stones written as NIL. Trap: The two-column reading order is ambiguous and the deduction is written as NIL."
+ },
+ {
+  "file": "big225.jpg",
+  "carat": 22,
+  "grossMg": 16110,
+  "stonesMg": 1350,
+  "netMg": 14760,
+  "loanRupees": null,
+  "photo": true,
+  "note": "layout A, tilt 0, blur 0, shadow False, loan missing. Trap: The only currency figure is a per-gram rate because the actual loan field is omitted."
+ },
+ {
+  "file": "big226.jpg",
+  "carat": 22,
+  "grossMg": 20890,
+  "stonesMg": 2000,
+  "netMg": 18890,
+  "loanRupees": 525000,
+  "photo": false,
+  "note": "layout B, tilt 6, blur 0, shadow False. Trap: An internal colon in the deduction label can be mistaken for the value separator."
+ },
+ {
+  "file": "big227.jpg",
+  "carat": 22,
+  "grossMg": 11845,
+  "stonesMg": 2205,
+  "netMg": 9640,
+  "loanRupees": 599000,
+  "photo": true,
+  "note": "layout D, tilt 0, blur 1.0, shadow True. Trap: The grade box contains two numeric purity representations and the fee resembles a disbursement figure."
+ },
+ {
+  "file": "big228.jpg",
+  "carat": 22,
+  "grossMg": 30000,
+  "stonesMg": 2100,
+  "netMg": 27900,
+  "loanRupees": 474500,
+  "photo": true,
+  "note": "layout C, tilt -5, blur 1.4, shadow False. Trap: Unconventional table headings require interpreting the article and actual gold figures as gross and net values."
+ },
+ {
+  "file": "big229.jpg",
+  "carat": 24,
+  "grossMg": 74765,
+  "stonesMg": 1555,
+  "netMg": 73210,
+  "loanRupees": 64000,
+  "photo": true,
+  "note": "layout C, tilt -7, blur 1.0, shadow True. Trap: The market value uses the same currency formatting as the sanctioned sum beneath the table."
+ },
+ {
+  "file": "big230.jpg",
+  "carat": 24,
+  "grossMg": 60100,
+  "stonesMg": 1900,
+  "netMg": null,
+  "loanRupees": 575000,
+  "photo": null,
+  "note": "layout B, tilt 6, blur 1.0, shadow False, net missing. Trap: An embedded colon in the deduction label competes with the separator and the net figure is absent."
+ },
+ {
+  "file": "big231.jpg",
+  "carat": 24,
+  "grossMg": 74610,
+  "stonesMg": 1120,
+  "netMg": 73490,
+  "loanRupees": 18500,
+  "photo": true,
+  "note": "layout E, tilt -3, blur 0, shadow False. Trap: Long bilingual labels can disrupt column alignment and bring the eligible amount into the wrong reading order."
+ },
+ {
+  "file": "big232.jpg",
+  "carat": 20,
+  "grossMg": 11853,
+  "stonesMg": 0,
+  "netMg": 11853,
+  "loanRupees": 552500,
+  "photo": null,
+  "note": "layout D, tilt 7, blur 0, shadow False, stones written as NIL. Trap: The deduction box contains text rather than digits and the purity box contains only a three-digit number."
+ },
+ {
+  "file": "big233.jpg",
+  "carat": 22,
+  "grossMg": 17110,
+  "stonesMg": 2750,
+  "netMg": 14360,
+  "loanRupees": 237000,
+  "photo": false,
+  "note": "layout A, tilt -2, blur 1.4, shadow False. Trap: Purity and the processing fee both contain decimal figures while the actual advance has an unconventional label."
+ },
+ {
+  "file": "big234.jpg",
+  "carat": 22,
+  "grossMg": 57554,
+  "stonesMg": 2490,
+  "netMg": 55064,
+  "loanRupees": null,
+  "photo": false,
+  "note": "layout C, tilt 0, blur 0, shadow False, loan missing. Trap: The table uses uncommon weight headings and there is no monetary line below it."
+ },
+ {
+  "file": "big235.jpg",
+  "carat": 24,
+  "grossMg": 60100,
+  "stonesMg": 2700,
+  "netMg": 57400,
+  "loanRupees": 360000,
+  "photo": true,
+  "note": "layout E, tilt -7, blur 0, shadow False. Trap: The per-gram rate and original principal occupy separate columns but share identical currency formatting."
+ },
+ {
+  "file": "big236.jpg",
+  "carat": 20,
+  "grossMg": 51110,
+  "stonesMg": 1640,
+  "netMg": 49470,
+  "loanRupees": 303500,
+  "photo": true,
+  "note": "layout D, tilt 4, blur 1.4, shadow False. Trap: Long labels may wrap inside narrow form boxes and the purity value contains two separate numbers."
+ },
+ {
+  "file": "big237.jpg",
+  "carat": 22,
+  "grossMg": 29309,
+  "stonesMg": 636,
+  "netMg": 28673,
+  "loanRupees": 517000,
+  "photo": true,
+  "note": "layout C, tilt -2, blur 0.6, shadow False. Trap: The three-digit fineness appears beside three-decimal weights, with a separate market value below the table."
+ },
+ {
+  "file": "big238.jpg",
+  "carat": 22,
+  "grossMg": 79200,
+  "stonesMg": 0,
+  "netMg": 79200,
+  "loanRupees": 698500,
+  "photo": null,
+  "note": "layout B, tilt 2, blur 0, shadow True, stones written as NIL. Trap: An internal colon in the deduction label and a textual zero can confuse line-based extraction."
+ },
+ {
+  "file": "big239.jpg",
+  "carat": 22,
+  "grossMg": 54120,
+  "stonesMg": 2580,
+  "netMg": 51540,
+  "loanRupees": 228500,
+  "photo": true,
+  "note": "layout D, tilt 3, blur 0, shadow False. Trap: Bilingual box headings and an eligible amount formatted like the sanctioned sum complicate field matching."
+ },
+ {
+  "file": "big240.jpg",
+  "carat": 22,
+  "grossMg": 63510,
+  "stonesMg": null,
+  "netMg": 61453,
+  "loanRupees": 443000,
+  "photo": true,
+  "note": "layout E, tilt 7, blur 0, shadow False, stones missing. Trap: The two-column layout contains two percentage values and omits the deduction field entirely."
  }
 ]

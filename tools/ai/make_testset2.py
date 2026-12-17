@@ -8,6 +8,9 @@ wrote are replaced, so no real person or place can appear. Every paper says
 The papers go into the DEBUG build only (app/src/debug/assets/testset2), so the
 release APK stays small.
 
+Papers big181 onward come from tools/ai/designs3.json (a second hidden test, designed by a
+different model), when that file exists.
+
 Usage:  python -I tools/ai/make_testset2.py
 Needs:  Pillow
 """
@@ -231,6 +234,13 @@ def main():
         old.unlink()
     rng = random.Random(2026)
     answers = [make(i + 1, d, rng) for i, d in enumerate(designs)]
+    # The second hidden test: designs by a different model, drawn with their own random
+    # stream so papers 1-180 stay exactly as they were.
+    more = HERE / "designs3.json"
+    if more.exists():
+        rng3 = random.Random(2027)
+        start = len(answers)
+        answers += [make(start + i + 1, d, rng3) for i, d in enumerate(json.loads(more.read_text(encoding="utf-8")))]
     (OUT / "expected.json").write_text(json.dumps(answers, indent=1, ensure_ascii=False), encoding="utf-8")
     size = sum(p.stat().st_size for p in OUT.glob("*.jpg")) / 1e6
     print(f"wrote {len(answers)} papers, {size:.1f} MB, to {OUT}")
