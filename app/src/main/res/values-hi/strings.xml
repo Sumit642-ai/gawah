@@ -158,6 +158,9 @@
     <string name="n_photo">फ़ोटो</string>
     <string name="price_label">आज का 22 कैरेट भाव</string>
     <string name="price_you_type">यह आप लिखें</string>
+    <string name="price_help">भाव हर दिन बदलता है। आज का अख़बार देखिए, या किसी सुनार या लेंडर से पूछिए।</string>
+    <string name="price_use_last">%2$s वाला %1$s लें</string>
+    <string name="loan_check_hint">फ़ोटो से मिलाइए: ₹ का निशान कभी-कभी 7 या 1 पढ़ लिया जाता है।</string>
     <string name="mark_cant_read">पढ़ा नहीं जा सका</string>
     <string name="mark_not_on_paper">काग़ज़ पर नहीं</string>
     <string name="confirm_pending">इसे भरिए, या “पढ़ा नहीं जा सका” चुनिए।</string>

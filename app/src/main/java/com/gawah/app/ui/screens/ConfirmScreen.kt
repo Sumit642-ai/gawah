@@ -48,6 +48,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -66,6 +67,7 @@ import com.gawah.app.core.Box as PaperBox
 import com.gawah.app.core.Entry
 import com.gawah.app.core.Format
 import com.gawah.app.core.PaperParser
+import com.gawah.app.core.SavedPrice
 import com.gawah.app.ui.Slot
 import com.gawah.app.ui.SlotState
 import com.gawah.app.ui.parts.GIcon
@@ -134,6 +136,7 @@ fun ConfirmScreen(
     onUndo: () -> Unit,
     onBack: () -> Unit,
     onConfirm: () -> Unit,
+    olderPrice: SavedPrice? = null,
 ) {
     var showPending by remember { mutableStateOf(false) }
     if (slots.size < Slot.entries.size) return
@@ -165,6 +168,7 @@ fun ConfirmScreen(
                 slot = selected,
                 state = slots[selected.ordinal],
                 bitmap = bitmap,
+                olderPrice = olderPrice,
                 showPending = showPending,
                 onSet = { onSet(selected, it) },
                 onConfirm = {
@@ -238,6 +242,7 @@ private fun BottomCard(
     slot: Slot,
     state: SlotState,
     bitmap: Bitmap?,
+    olderPrice: SavedPrice?,
     showPending: Boolean,
     onSet: (Entry<Long>) -> Unit,
     onConfirm: () -> Unit,
@@ -303,6 +308,28 @@ private fun BottomCard(
             }
         }
 
+        // A loan read from the photo: the recogniser has no ₹ sign and may read it as a 7 or a 1.
+        if (slot == Slot.Loan && state.box != null && state.entry is Entry.Value) {
+            Text(stringResource(R.string.loan_check_hint), style = Type.Small, modifier = Modifier.padding(horizontal = 10.dp))
+        }
+        if (slot == Slot.Price) {
+            Text(stringResource(R.string.price_help), style = Type.Small, modifier = Modifier.padding(horizontal = 10.dp))
+            // An older price is never used by itself: the person sees its date and chooses it.
+            if (olderPrice != null && state.entry == Entry.NotRead) {
+                val locale = LocalConfiguration.current.locales[0]
+                val day = remember(olderPrice.day, locale) {
+                    runCatching {
+                        java.time.LocalDate.ofEpochDay(olderPrice.day)
+                            .format(java.time.format.DateTimeFormatter.ofPattern("d MMM", locale))
+                    }.getOrDefault("")
+                }
+                GlassPill(
+                    stringResource(R.string.price_use_last, Format.rupees(olderPrice.rupees), day),
+                    onClick = { onSet(Entry.Value(olderPrice.rupees)) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
         if (slot != Slot.Price) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 GlassPill(stringResource(R.string.mark_cant_read), onClick = { onSet(Entry.CantRead) }, modifier = Modifier.weight(1f))

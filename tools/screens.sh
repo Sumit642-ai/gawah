@@ -22,7 +22,7 @@ rotate 0
 # In Hindi and Marathi the sample is a Hindi paper: both readers load their models, so wait longer.
 wait_for() {
   case "$1" in
-    scan|confirm|result) case "$2" in hi|mr) sleep 100 ;; *) sleep 40 ;; esac ;;
+    scan|confirm|confirm-*|result) case "$2" in hi|mr) sleep 100 ;; *) sleep 40 ;; esac ;;
     *) sleep 6 ;;
   esac
 }
@@ -37,7 +37,7 @@ crashes() { adb logcat -d -s AndroidRuntime:E | grep -c "FATAL EXCEPTION" || tru
 
 # ---- 1. Every screen, English and Hindi ----
 for lang in en hi; do
-  for screen in home record scan confirm result next parts lock words; do
+  for screen in home record scan confirm confirm-loan confirm-price result next parts lock words; do
     open_screen $screen $lang; shot "$lang-$screen"
   done
 done
@@ -49,11 +49,12 @@ for lang in mr bn ta te kn ml; do
   open_screen record $lang; shot "$lang-record"   # the app lock switch must fit
   open_screen lock $lang; shot "$lang-lock"
   open_screen words $lang; shot "$lang-words"
+  case $lang in ta|ml) open_screen confirm-price $lang; shot "$lang-confirm-price" ;; esac  # longest words
 done
 
 # ---- 2. Big text: every screen at font scale 1.3 ----
 adb shell settings put system font_scale 1.3
-for screen in home record scan confirm result next lock; do
+for screen in home record scan confirm confirm-price result next lock; do
   open_screen $screen en; shot "en-$screen-font130"
 done
 adb shell settings put system font_scale 1.0

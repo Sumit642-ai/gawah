@@ -92,6 +92,23 @@ fun GawahApp(
                     model.setScan(bmp, bmp?.let { com.gawah.app.ui.screens.readPaper(it) })
                     if (debugScreen == "result") { model.confirm(); nav.go(Routes.RESULT) } else nav.go(Routes.CONFIRM)
                 }
+                // Screenshots of the loan card (with its ₹ hint) and of the price card as for a real
+                // paper, with a price typed yesterday offered.
+                "confirm-loan" -> {
+                    model.startCheck(sample = true)
+                    val bmp = Images.fromAsset(context, sampleAsset(context))
+                    model.setScan(bmp, bmp?.let { com.gawah.app.ui.screens.readPaper(it) })
+                    model.selected = Slot.Loan
+                    nav.go(Routes.CONFIRM)
+                }
+                "confirm-price" -> {
+                    model.debugPriceFromYesterday(9_850)
+                    model.startCheck(sample = false)
+                    val bmp = Images.fromAsset(context, sampleAsset(context))
+                    model.setScan(bmp, bmp?.let { com.gawah.app.ui.screens.readPaper(it) })
+                    model.selected = Slot.Price
+                    nav.go(Routes.CONFIRM)
+                }
             }
         }
     }
@@ -175,6 +192,7 @@ fun GawahApp(
                 onUndo = model::undo,
                 onBack = { nav.popBackStack() },
                 onConfirm = { model.confirm(); nav.go(Routes.RESULT) },
+                olderPrice = if (model.isSample) null else model.olderPrice(),
             )
         }
         composable(Routes.RESULT) {

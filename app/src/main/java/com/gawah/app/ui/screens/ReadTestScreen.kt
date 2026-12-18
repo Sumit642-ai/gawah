@@ -93,6 +93,8 @@ fun ReadTestScreen(onBack: () -> Unit, onParts: () -> Unit, autoRun: Boolean = f
     var results by remember { mutableStateOf<List<PaperScore>>(emptyList()) }
     var notes by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
     var failed by remember { mutableStateOf(false) }
+    // The most memory the app used during the run, in MB (proportional set size), for real-phone numbers.
+    var peakMb by remember { mutableIntStateOf(0) }
     val running = runId > 0 && total > 0 && done < total
 
     LaunchedEffect(runId) {
@@ -100,6 +102,7 @@ fun ReadTestScreen(onBack: () -> Unit, onParts: () -> Unit, autoRun: Boolean = f
         failed = false
         results = emptyList()
         done = 0
+        peakMb = 0
         // Each result also goes to a file in the app's private folder, so CI can read it with
         // "run-as" even when the system log drops lines.
         val file = java.io.File(context.filesDir, "$tag.txt")
@@ -144,11 +147,13 @@ fun ReadTestScreen(onBack: () -> Unit, onParts: () -> Unit, autoRun: Boolean = f
             record("$tag ${e.file} ${ms}ms " + TestItem.entries.joinToString(" ") {
                 "${it.name.lowercase()}=${s.scores[it]}(${s.read[it]})"
             })
+            peakMb = maxOf(peakMb, runCatching { (android.os.Debug.getPss() / 1024).toInt() }.getOrDefault(0))
             out += s
             results = out.toList()
             done = out.size
         }
         val t = ReadTest.tally(out)
+        record("$tag PHONE ${phoneName()} android=${android.os.Build.VERSION.RELEASE} slowest=${out.maxOf { it.ms }}ms memory=${peakMb}MB")
         record("$tag DONE " + TestItem.entries.joinToString(" ") {
             val x = t.getValue(it); "${it.name.lowercase()}=${x.correct}/${x.wrong}/${x.notRead}"
         } + " (correct/wrong/not read)")
@@ -179,6 +184,14 @@ fun ReadTestScreen(onBack: () -> Unit, onParts: () -> Unit, autoRun: Boolean = f
                     stringResource(R.string.rt_time, String.format(java.util.Locale.US, "%.1f", avg)),
                     style = Type.Body, modifier = Modifier.padding(horizontal = 4.dp),
                 )
+                // Which phone, the slowest paper and the most memory used: proof for a real-phone test.
+                Text(
+                    stringResource(
+                        R.string.rt_phone, phoneName(), android.os.Build.VERSION.RELEASE ?: "?",
+                        String.format(java.util.Locale.US, "%.1f", results.maxOf { it.ms } / 1000.0), peakMb,
+                    ),
+                    style = Type.Small, modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp),
+                )
                 val wrong = results.flatMap { r ->
                     r.scores.filter { it.value == Score.Wrong }.map { (item, _) -> Triple(r.file, item, r.read[item]) }
                 }
@@ -204,6 +217,10 @@ fun ReadTestScreen(onBack: () -> Unit, onParts: () -> Unit, autoRun: Boolean = f
         }
     }
 }
+
+/** The phone's maker and model, as Android reports them. */
+private fun phoneName(): String =
+    "${android.os.Build.MANUFACTURER.orEmpty().replaceFirstChar { it.uppercase() }} ${android.os.Build.MODEL.orEmpty()}".trim()
 
 @Composable
 private fun itemLabel(item: TestItem): String = stringResource(

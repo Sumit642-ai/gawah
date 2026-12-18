@@ -81,11 +81,35 @@ jobs:
           echo "OK: no INTERNET or ACCESS_NETWORK_STATE."
           cp "$APK" gawah.apk
 
+      - name: Make the smaller phone-only APK
+        run: |
+          # The text reader's engine is copied for four kinds of processor. Phones use ARM; the two
+          # x86 copies are only for PC emulators. Same app, same code, about 23 MB smaller.
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          cp gawah.apk phone-unaligned.apk
+          zip -q -d phone-unaligned.apk 'lib/x86/*' 'lib/x86_64/*'
+          "$BT/zipalign" -P 16 -f 4 phone-unaligned.apk phone-aligned.apk || "$BT/zipalign" -p -f 4 phone-unaligned.apk phone-aligned.apk
+          "$BT/apksigner" sign --ks keystore/gawah-test.p12 --ks-type pkcs12 \
+            --ks-pass pass:gawah-test-only --key-pass pass:gawah-test-only --ks-key-alias gawahtest \
+            --out gawah-phone.apk phone-aligned.apk
+          "$BT/apksigner" verify --print-certs gawah-phone.apk
+          "$BT/zipalign" -c -P 16 4 gawah-phone.apk || "$BT/zipalign" -c -p 4 gawah-phone.apk
+          # Same certificate as the full APK, so either installs over the other.
+          [ "$("$BT/apksigner" verify --print-certs gawah.apk | grep SHA-256)" = "$("$BT/apksigner" verify --print-certs gawah-phone.apk | grep SHA-256)" ]
+          if "$BT/aapt2" dump permissions gawah-phone.apk | grep -E "android.permission.(INTERNET|ACCESS_NETWORK_STATE)"; then
+            echo "::error::The phone APK asks for network access."; exit 1
+          fi
+          unzip -l gawah-phone.apk | grep -c "^.*lib/arm" 
+          if unzip -l gawah-phone.apk | grep -q "lib/x86"; then echo "::error::x86 libraries left in"; exit 1; fi
+          ls -l gawah.apk gawah-phone.apk
+          echo "::notice title=APK sizes::full $(du -m gawah.apk | cut -f1) MB, phone-only $(du -m gawah-phone.apk | cut -f1) MB"
+
       - uses: actions/upload-artifact@v4
         with:
           name: gawah-apk
           path: |
             gawah.apk
+            gawah-phone.apk
             permissions.txt
             corpus.txt
 
@@ -96,7 +120,7 @@ jobs:
         run: |
           SHORT=$(echo "$GITHUB_SHA" | cut -c1-7)
           gh release delete dev-latest --cleanup-tag --yes || true
-          gh release create dev-latest gawah.apk corpus.txt \
+          gh release create dev-latest gawah.apk gawah-phone.apk corpus.txt \
             --prerelease \
             --target "$GITHUB_SHA" \
             --title "Gawah dev build ($SHORT)" \
@@ -109,11 +133,13 @@ jobs:
         run: |
           TAG="${GITHUB_REF#refs/tags/}"
           cp gawah.apk "gawah-$TAG.apk"
+          cp gawah-phone.apk "gawah-$TAG-phone.apk"
           {
-            echo "Gawah $TAG. Install: open this page on an Android phone (Android 8 or newer) and tap gawah-$TAG.apk."
+            echo "Gawah $TAG. Install: open this page on an Android phone (Android 8 or newer) and tap gawah-$TAG-phone.apk (smaller, for phones)."
+            echo "gawah-$TAG.apk is the same app with extra parts for PC emulators."
             echo
             echo "- Works offline. The app has no internet permission; nothing leaves the phone."
             echo "- Signed with the debug-only test key in this repo (see README). Not a store build."
             echo "- Built from commit ${GITHUB_SHA:0:7} by GitHub Actions; unit tests and the permission check passed."
           } > notes.md
-          gh release create "$TAG" "gawah-$TAG.apk" --title "Gawah $TAG" --notes-file notes.md --verify-tag
+          gh release create "$TAG" "gawah-$TAG-phone.apk" "gawah-$TAG.apk" --title "Gawah $TAG" --notes-file notes.md --verify-tag

@@ -1,6 +1,7 @@
 package com.gawah.app.ui
 
 import android.app.Application
+import android.content.Context
 import android.graphics.Bitmap
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -17,6 +18,7 @@ import com.gawah.app.core.Outcome
 import com.gawah.app.core.Paper
 import com.gawah.app.core.ParsedPaper
 import com.gawah.app.core.Sample
+import com.gawah.app.core.SavedPrice
 import com.gawah.app.core.WheelValues
 import com.gawah.app.data.Files
 import com.gawah.app.data.GawahDb
@@ -47,6 +49,30 @@ data class RecordDraft(
 
 class GawahModel(app: Application) : AndroidViewModel(app) {
     private val dao = GawahDb.get(app).records()
+    private val prefs = app.getSharedPreferences("settings", Context.MODE_PRIVATE)
+
+    /** The last gold price typed for a real paper, and its day. Kept on the phone only. */
+    private var savedPrice: SavedPrice? = runCatching {
+        val r = prefs.getLong("price", 0L)
+        if (r > 0 && prefs.contains("price_day")) SavedPrice(r, prefs.getLong("price_day", 0L)) else null
+    }.getOrNull()
+
+    private fun today(): Long = java.time.LocalDate.now().toEpochDay()
+
+    /** An older price the person may choose to use again (never filled in by itself). */
+    fun olderPrice(): SavedPrice? = savedPrice?.offerOn(today())
+
+    /** Debug screenshots only: pretend a price was typed yesterday (not written to storage). */
+    fun debugPriceFromYesterday(rupees: Long) {
+        if (com.gawah.app.BuildConfig.DEBUG) savedPrice = SavedPrice(rupees, today() - 1)
+    }
+
+    private fun rememberPrice(typed: Long) {
+        val next = SavedPrice.after(savedPrice, typed, today())
+        if (next == null || next == savedPrice) return
+        savedPrice = next
+        prefs.edit().putLong("price", next.rupees).putLong("price_day", next.day).apply()
+    }
 
     // If the database cannot be opened (for example, the phone is full), behave as if no record was saved.
     val record: StateFlow<RecordEntity?> = dao.observe()
@@ -195,8 +221,12 @@ class GawahModel(app: Application) : AndroidViewModel(app) {
             return SlotState(e, e, found?.box)
         }
         val photo: Entry<Long> = when (p?.photo) { true -> Entry.Value(1L); false -> Entry.Value(0L); null -> Entry.NotRead }
-        // Gold price: typed by the user. Empty for a real paper; only the sample starts at 10,000.
-        val price: Entry<Long> = if (isSample && p != null) Entry.Value(Sample.paper.pricePerGram!!.toLong()) else Entry.NotRead
+        // Gold price: typed by the user. The sample starts at 10,000; a real paper gets the price
+        // typed earlier today, if any. An older price is only offered on the Confirm screen.
+        val price: Entry<Long> = when {
+            isSample -> if (p != null) Entry.Value(Sample.paper.pricePerGram!!.toLong()) else Entry.NotRead
+            else -> savedPrice?.fillOn(today())?.let { Entry.Value(it) } ?: Entry.NotRead
+        }
         slots.clear()
         slots.addAll(
             listOf(
@@ -214,6 +244,7 @@ class GawahModel(app: Application) : AndroidViewModel(app) {
         history.add(slots.toList())
         slots[s.ordinal] = slots[s.ordinal].copy(entry = e)
         canUndo = true
+        if (s == Slot.Price && !isSample && e is Entry.Value) rememberPrice(e.value)
     }
 
     fun undo() {

@@ -170,6 +170,9 @@
     <string name="n_photo">Photo</string>
     <string name="price_label">Today’s 22 carat price</string>
     <string name="price_you_type">You type this</string>
+    <string name="price_help">The price changes every day. Look in today’s newspaper, or ask a jeweller or the lender.</string>
+    <string name="price_use_last">Use %1$s from %2$s</string>
+    <string name="loan_check_hint">Check it against the photo: the ₹ sign is sometimes read as a 7 or a 1.</string>
     <string name="mark_cant_read">Can’t read</string>
     <string name="mark_not_on_paper">Not on paper</string>
     <string name="confirm_pending">Fill this, or mark it can’t read.</string>
@@ -222,6 +225,7 @@
     <string name="rt_notread">Not read</string>
     <string name="rt_total">All entries</string>
     <string name="rt_time">About %1$s seconds a paper.</string>
+    <string name="rt_phone" translatable="false">%1$s · Android %2$s · slowest paper %3$s s · memory up to %4$d MB</string>
     <string name="rt_wrong_list">Read wrong</string>
     <string name="rt_parts">Parts</string>
     <string name="rt_failed">Could not open the test papers.</string>
