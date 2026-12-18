@@ -9,8 +9,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -84,7 +82,6 @@ fun rememberPhoto(path: String?): ImageBitmap? {
     return bmp
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun RecordScreen(
     draft: RecordDraft,
@@ -131,6 +128,14 @@ fun RecordScreen(
         FitColumn(Modifier.fillMaxWidth().padding(horizontal = Dimens.Edge, vertical = 18.dp)) { screenH ->
             Column {
                 TopBar(onBack = onBack) {
+                    // App lock: a small lock, gold when on. TalkBack reads "App lock: On/Off".
+                    com.gawah.app.ui.parts.RoundGlassButton(
+                        if (lock.on) com.gawah.app.ui.parts.GIcons.Lock else com.gawah.app.ui.parts.GIcons.Unlocked,
+                        stringResource(if (lock.on) R.string.lock_on else R.string.lock_off),
+                        onClick = lock.onToggle,
+                        tint = if (lock.on) Palette.Gold else Palette.Ivory,
+                    )
+                    Spacer(Modifier.width(10.dp))
                     GlassPill(stringResource(if (draft.photoPath == null) R.string.record_take else R.string.record_retake), onClick = onTakePhoto)
                 }
                 if (photo == null) {
@@ -164,13 +169,8 @@ fun RecordScreen(
                         modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, textAlign = TextAlign.Center,
                     )
                 }
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    GlassPill(stringResource(if (lock.on) R.string.lock_on else R.string.lock_off), onClick = lock.onToggle)
-                    if (saved != null && !justSaved) GlassPill(stringResource(R.string.record_delete), onClick = onDelete)
+                if (saved != null && !justSaved) {
+                    GlassPill(stringResource(R.string.record_delete), onClick = onDelete, modifier = Modifier.align(Alignment.CenterHorizontally))
                 }
                 if (lock.note != null) {
                     Text(

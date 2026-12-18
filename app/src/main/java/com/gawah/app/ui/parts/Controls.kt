@@ -78,6 +78,8 @@ object GIcons {
     ).build()
 
     val Back = stroke("back", "M15 5l-7 7 7 7")
+    val Lock = stroke("lock", "M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3")
+    val Unlocked = stroke("unlocked", "M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 6.8-1.2")
     val Arrow = stroke("arrow", "M5 12h14M13 6l6 6-6 6", 2f)
     val Minus = stroke("minus", "M6 12h12")
     val Plus = stroke("plus", "M6 12h12M12 6v12")
@@ -159,7 +161,7 @@ fun GlassPill(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, 
 
 /** Round 48 dp glass button with an icon, e.g. Back, Torch. [label] is read by TalkBack. */
 @Composable
-fun RoundGlassButton(icon: ImageVector, label: String, onClick: () -> Unit, modifier: Modifier = Modifier, size: Dp = 48.dp) {
+fun RoundGlassButton(icon: ImageVector, label: String, onClick: () -> Unit, modifier: Modifier = Modifier, size: Dp = 48.dp, tint: Color = Palette.Ivory) {
     Box(
         modifier
             .size(size)
@@ -167,7 +169,7 @@ fun RoundGlassButton(icon: ImageVector, label: String, onClick: () -> Unit, modi
             .clickable(role = Role.Button, onClick = onClick)
             .semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
-    ) { GIcon(icon, Palette.Ivory, if (size > 48.dp) 26.dp else 22.dp) }
+    ) { GIcon(icon, tint, if (size > 48.dp) 26.dp else 22.dp) }
 }
 
 // ---------------- Switch with a moving highlight ----------------
