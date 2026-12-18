@@ -268,7 +268,13 @@ private fun BottomCard(
             Text(label, style = Type.Label.copy(color = Color(0xFF1D241F), fontSize = 17.sp), modifier = Modifier.weight(1f))
             val strip = rememberStrip(bitmap, state.box)
             when {
-                slot == Slot.Price -> Text(stringResource(R.string.price_you_type), style = Type.Label.copy(color = Color(0xFF1D241F), fontWeight = FontWeight.SemiBold))
+                // Kept narrow, so a long label in Tamil or Malayalam still has room beside it.
+                slot == Slot.Price -> Text(
+                    stringResource(R.string.price_you_type),
+                    style = Type.Label.copy(color = Color(0xFF1D241F), fontWeight = FontWeight.SemiBold),
+                    textAlign = TextAlign.End,
+                    modifier = Modifier.padding(start = 8.dp).widthIn(max = 130.dp),
+                )
                 strip != null -> Image(
                     strip, stringResource(R.string.scan_paper_desc),
                     Modifier.height(40.dp).widthIn(max = 170.dp).clip(RoundedCornerShape(8.dp)),
@@ -294,7 +300,15 @@ private fun BottomCard(
                     val big = if (slot == Slot.Photo && v != null) stringResource(if (v == 1L) R.string.yes else R.string.no) else slotText(slot, state.entry)
                     Text(
                         big,
-                        style = Type.Title.copy(fontSize = if (slot == Slot.Loan || slot == Slot.Price) 34.sp else 40.sp, lineHeight = 48.sp),
+                        // "Not read" or "not typed" can be long words in some languages: smaller than a number.
+                        style = Type.Title.copy(
+                            fontSize = when {
+                                state.entry !is Entry.Value && slot != Slot.Photo -> 26.sp
+                                slot == Slot.Loan || slot == Slot.Price -> 34.sp
+                                else -> 40.sp
+                            },
+                            lineHeight = if (state.entry !is Entry.Value && slot != Slot.Photo) 34.sp else 48.sp,
+                        ),
                         textAlign = TextAlign.Center,
                         modifier = Modifier
                             .clickable(enabled = slot != Slot.Photo, onClickLabel = stringResource(R.string.type_number)) { typing = true }
