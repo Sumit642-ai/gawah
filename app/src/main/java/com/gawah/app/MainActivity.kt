@@ -79,7 +79,7 @@ class MainActivity : ComponentActivity() {
         reduceMotion = systemReducesMotion(this)
         unlock = PhoneUnlock(this, ::unlockResult)
         lockOn = prefs.getBoolean("lock", false)
-        setLocked(
+        changeLocked(
             when {
                 debugScreen == "lock" -> true
                 debugScreen != null -> false
@@ -124,7 +124,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        if (LockMemory.timer.cameBack(lockOn, SystemClock.elapsedRealtime())) setLocked(true)
+        if (LockMemory.timer.cameBack(lockOn, SystemClock.elapsedRealtime())) changeLocked(true)
     }
 
     override fun onResume() {
@@ -156,13 +156,13 @@ class MainActivity : ComponentActivity() {
             ?: AppLanguage.of(Locale.getDefault().language)
             ?: AppLanguage.English
 
-    private fun setLocked(value: Boolean) {
+    private fun changeLocked(value: Boolean) {
         if (value && !locked) askedOnOpen = false
         locked = value
         LockMemory.locked = value
     }
 
-    private fun setLockOn(value: Boolean) {
+    private fun changeLockOn(value: Boolean) {
         lockOn = value
         prefs.edit().putBoolean("lock", value).apply()
         hideFromRecents(value)
@@ -181,7 +181,7 @@ class MainActivity : ComponentActivity() {
     private fun toggleLock() {
         lockNote = null
         if (lockOn) {
-            setLockOn(false)
+            changeLockOn(false)
             lockNote = R.string.lock_turned_off
         } else {
             // Turning it on needs one good unlock first, so nobody is locked out by mistake.
@@ -194,18 +194,18 @@ class MainActivity : ComponentActivity() {
         if (askingToTurnOn) {
             askingToTurnOn = false
             when (r) {
-                PhoneUnlock.Result.Passed -> { setLockOn(true); lockNote = R.string.lock_turned_on }
+                PhoneUnlock.Result.Passed -> { changeLockOn(true); lockNote = R.string.lock_turned_on }
                 PhoneUnlock.Result.NoScreenLock -> lockNote = R.string.lock_need_screen_lock
                 PhoneUnlock.Result.Cancelled -> Unit
             }
             return
         }
         when (r) {
-            PhoneUnlock.Result.Passed -> setLocked(false)
+            PhoneUnlock.Result.Passed -> changeLocked(false)
             // The phone's screen lock was removed. Never lock a person out of their own record.
             PhoneUnlock.Result.NoScreenLock -> {
-                if (lockOn) { setLockOn(false); lockNote = R.string.lock_removed }
-                setLocked(false)
+                if (lockOn) { changeLockOn(false); lockNote = R.string.lock_removed }
+                changeLocked(false)
             }
             PhoneUnlock.Result.Cancelled -> Unit // stay locked; the Unlock button asks again
         }
