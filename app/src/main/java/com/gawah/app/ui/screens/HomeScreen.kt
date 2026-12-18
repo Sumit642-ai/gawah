@@ -84,7 +84,7 @@ fun HomeScreen(
             }
 
             // The bangle drifts in front of the large, faint word गवाह.
-            BoxWithConstraints(Modifier.fillMaxWidth().height((screenH * 0.46f).coerceIn(240.dp, 430.dp))) {
+            BoxWithConstraints(Modifier.fillMaxWidth().height((screenH * 0.40f).coerceIn(200.dp, 400.dp))) {
                 val ringW = min(maxWidth * 0.82f, 330.dp)
                 Text(
                     stringResource(R.string.wordmark_hi),
