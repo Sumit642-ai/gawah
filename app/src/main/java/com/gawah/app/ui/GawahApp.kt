@@ -40,6 +40,7 @@ object Routes {
     const val NEXT = "next"
     const val PARTS = "parts"
     const val READ_TEST = "readtest/{auto}"
+    const val WORDS = "words"
 }
 
 private fun NavHostController.go(route: String) = navigate(route) { launchSingleTop = true }
@@ -84,6 +85,7 @@ fun GawahApp(
                 "readtest2" -> nav.go("readtest/2")
                 "readtest3" -> nav.go("readtest/3")
                 "next" -> nav.go(Routes.NEXT)
+                "words" -> nav.go(Routes.WORDS)
                 "confirm", "result" -> {
                     model.startCheck(sample = true)
                     val bmp = Images.fromAsset(context, "sample_certificate.png")
@@ -103,6 +105,15 @@ fun GawahApp(
                 onRecord = { model.openRecord(); nav.go(Routes.RECORD) },
                 onSample = { model.startCheck(sample = true); nav.go("scan/1") },
                 onTitleTap = { nav.go("readtest/0") },
+                onWords = { nav.go(Routes.WORDS) },
+            )
+        }
+        composable(Routes.WORDS) {
+            DisposableEffect(Unit) { onDispose { speaker.stop() } }
+            com.gawah.app.ui.screens.WordsScreen(
+                onBack = { nav.popBackStack() },
+                speaking = speaker.state == Speaker.State.Speaking,
+                onSay = { if (it.isEmpty()) speaker.stop() else speaker.toggle(it, context) },
             )
         }
         composable(Routes.RECORD) {

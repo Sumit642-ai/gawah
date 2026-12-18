@@ -62,6 +62,7 @@ fun HomeScreen(
     onRecord: () -> Unit,
     onSample: () -> Unit,
     onTitleTap: () -> Unit,
+    onWords: () -> Unit = {},
 ) {
     val reduce = LocalReduceMotion.current
     Room(
@@ -129,6 +130,10 @@ fun HomeScreen(
                     GlassButton(stringResource(R.string.home_record), onClick = onRecord, modifier = Modifier.weight(1f))
                     GlassButton(stringResource(R.string.home_sample), onClick = onSample, modifier = Modifier.weight(1f))
                 }
+                com.gawah.app.ui.parts.GlassPill(
+                    stringResource(R.string.words_open), onClick = onWords,
+                    modifier = Modifier.align(Alignment.CenterHorizontally),
+                )
                 Text(
                     stringResource(R.string.home_foot), style = Type.Small, textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().padding(top = 4.dp),

@@ -31,7 +31,7 @@ crashes() { adb logcat -d -s AndroidRuntime:E | grep -c "FATAL EXCEPTION" || tru
 
 # ---- 1. Every screen, English and Hindi ----
 for lang in en hi; do
-  for screen in home record scan confirm result next parts lock; do
+  for screen in home record scan confirm result next parts lock words; do
     open_screen $screen $lang; shot "$lang-$screen"
   done
 done
@@ -42,6 +42,7 @@ for lang in mr bn ta te kn ml; do
   open_screen result $lang; shot "$lang-result"
   open_screen record $lang; shot "$lang-record"   # the app lock switch must fit
   open_screen lock $lang; shot "$lang-lock"
+  open_screen words $lang; shot "$lang-words"
 done
 
 # ---- 2. Big text: every screen at font scale 1.3 ----
