@@ -19,18 +19,41 @@ object HindiWords {
 
     fun hasDevanagari(text: String): Boolean = devanagariLetter.containsMatchIn(text)
 
-    /** Devanagari digits to 0-9, the nukta dropped (वज़न = वजन), the danda to a space. */
+    /** Stands for a digit that cannot be trusted; a word with one is not read as a number. */
+    const val BAD_DIGIT = '\uFFFD'
+
+    /**
+     * Devanagari digits to 0-9, the nukta dropped (वज़न = वजन), the danda to a space, and the
+     * visarga (ः) to a colon, as papers use it. The recogniser sometimes gives a Bengali digit that
+     * looks the same as a Devanagari one: ০ is 0, ৭ looks like १ and ৪ like ८. Any other foreign
+     * digit makes its number unreadable, so "४,७३,५?০" is never read as 4,73,5.
+     */
     fun plain(text: String): String {
         val sb = StringBuilder()
         for (c in Normalizer.normalize(text, Normalizer.Form.NFD)) {
             when (c) {
                 in '\u0966'..'\u096F' -> sb.append('0' + (c - '\u0966'))
+                '\u09E6' -> sb.append('0')
+                '\u09ED' -> sb.append('1')
+                '\u09EA' -> sb.append('8')
                 '\u093C' -> Unit // nukta
                 '\u0964', '\u0965' -> sb.append(' ')
-                else -> sb.append(c)
+                '\u0903' -> sb.append(':')
+                else -> sb.append(if (c.isDigit() && c !in '0'..'9') BAD_DIGIT else c)
             }
         }
         return Normalizer.normalize(sb.toString(), Normalizer.Form.NFC)
+    }
+
+    /** How many digits on these lines are Devanagari (or look-alikes), and how many are 0-9. */
+    fun digitCounts(lines: List<RawText>): Pair<Int, Int> {
+        var dev = 0
+        var latin = 0
+        for (l in lines) for (c in l.text) when {
+            c in '\u0966'..'\u096F' || c in '\u09E6'..'\u09EF' -> dev++
+            c in '0'..'9' -> latin++
+        }
+        return dev to latin
     }
 
     /** Whole words, after [plain]. Empty means the word is dropped (का, की, के ...). */
@@ -39,14 +62,14 @@ object HindiWords {
         // ---- the five entries ----
         add("Gross", "सकल", "ग्रॉस", "ग्रास", "सकळ")
         add("Total", "कुल", "एकूण", "एकुण", "एकूण")
-        add("wt", "वजन", "भार", "वजनः")
-        add("Net", "शुद्ध", "नेट", "निव्वळ", "निवळ", "निव्वल", "खालिस")
+        add("wt", "वजन", "भार", "कजन", "वञजन")
+        add("Net", "शुद्ध", "नेट", "निव्वळ", "निवळ", "निव्वल", "निख्बळ", "खालिस")
         add("Stones", "नग", "नगों", "नगो", "नगीना", "नगीने", "खडे", "खडा", "खड़े", "हीरे", "मोती")
         add("Deduction", "कटौती", "घट", "घटाव", "घटत", "वजावट", "मैल", "कमी")
         add("Purity", "शुद्धता", "खरापन", "खरापण", "शुद्धी", "शुध्दता", "शुद्धतेचे")
         add("Carat", "कैरेट", "कैरट", "कॅरेट", "कॅरट", "कैरेट्स", "कॅरेटचे")
         add("Touch", "टंच", "टंचा", "तंच")
-        add("Loan", "ऋण", "कर्ज", "कर्जा", "लोन", "उधार")
+        add("Loan", "ऋण", "कर्ज", "कर्जा", "लोन", "उधार", "ऋरण")
         add("Sanctioned", "स्वीकृत", "मंजूर", "मंजुर", "मंजूरी", "मंजुरी")
         add("Advance", "अग्रिम")
         add("Principal", "मूलधन", "मुद्दल")
@@ -74,7 +97,8 @@ object HindiWords {
         add("Code", "कोड")
         add("page", "पृष्ठ", "पान")
         // ---- units, money, nil, photo ----
-        add("g", "ग्राम", "ग्रा", "ग्रॅम", "ग्रम", "ग्रॅ")
+        // Also the ways the recogniser misreads them (ग्रॅम as ग्रेम, ग्रँम, प्रेम; ग्रा. as प्रा.).
+        add("g", "ग्राम", "ग्रा", "ग्रॅम", "ग्रम", "ग्रॅ", "ग्र", "ग्रेम", "ग्रँम", "ग्रैम", "गरा", "प्रेम", "प्रा")
         add("Rs", "रु", "रू", "रुपये", "रुपए", "रुपया", "रुपय", "रूपये", "रुपयांचे")
         add("Nil", "शून्य", "निल", "शुन्य")
         add("not", "नहीं", "नही", "नाही")
@@ -92,14 +116,43 @@ object HindiWords {
         "शुद्धत" to "Purity",
     )
 
+    /** Known words the recogniser may get one letter wrong (करेट for कैरेट): not the joining words. */
+    private val fuzzyTargets: List<Pair<String, String>> = exact.filter { (k, v) -> v.isNotEmpty() && k.length >= 3 }.toList()
+
+    private fun distance(a: String, b: String): Int {
+        if (kotlin.math.abs(a.length - b.length) > 1) return 2
+        var prev = IntArray(b.length + 1) { it }
+        for (i in 1..a.length) {
+            val cur = IntArray(b.length + 1)
+            cur[0] = i
+            for (j in 1..b.length) {
+                cur[j] = minOf(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + if (a[i - 1] == b[j - 1]) 0 else 1)
+            }
+            prev = cur
+        }
+        return prev[b.length]
+    }
+
+    /** One letter off a known word, and only one meaning possible: that word. */
+    private fun nearWord(w: String): String? {
+        if (w.length < 4) return null
+        val near = fuzzyTargets.filter { distance(w, it.first) == 1 }.map { it.second }.distinct()
+        return near.singleOrNull()
+    }
+
     private fun mapWord(w: String): String =
-        exact[w] ?: prefixes.firstOrNull { w.startsWith(it.first) && w.length <= it.first.length + 4 }?.second ?: w
+        exact[w] ?: prefixes.firstOrNull { w.startsWith(it.first) && w.length <= it.first.length + 4 }?.second
+            ?: nearWord(w) ?: w
 
     /** Every Devanagari run inside a word, mapped ("(सकल" -> "(Gross", "पत्थर/नग" -> "Stones/Stones"). */
     fun word(text: String): String =
         devanagariWord.replace(plain(text)) { mapWord(it.value) }.let { t ->
-            // A word that was only a joining word leaves its punctuation behind: drop that too.
-            if (t.any { it.isLetterOrDigit() }) t else ""
+            when {
+                BAD_DIGIT in t -> "?"
+                // A word that was only a joining word leaves its punctuation behind: drop that too.
+                t.any { it.isLetterOrDigit() } -> t
+                else -> ""
+            }
         }
 
     private class Phrase(val parts: List<Pair<Set<String>, Boolean>>, val english: String)
@@ -185,7 +238,35 @@ object TwoReaders {
     fun pick(latin: ParsedPaper, devanagari: List<RawText>?, width: Int, height: Int): ParsedPaper {
         if (devanagari == null || !needsSecond(latin)) return latin
         if (devanagari.none { HindiWords.hasDevanagari(it.text) }) return latin
-        val hindi = Deskew.parse(HindiWords.lines(devanagari), width, height)
+        val (dev, lat) = HindiWords.digitCounts(devanagari)
+        val hindi = careful(Deskew.parse(HindiWords.lines(devanagari), width, height), devanagariDigits = dev > lat)
         return if (hindi.count > latin.count) hindi else latin
+    }
+
+    /**
+     * A wrong value is worse than a missing one. On a Hindi paper:
+     * - a value that cannot be true is dropped: stones or net heavier than the gross weight;
+     * - when the paper is written in Devanagari digits, the recogniser can mix up ९ and ६, or ८
+     *   and ५, and still look sure. The weights are kept only if gross - stones = net holds
+     *   exactly, and the loan, which nothing can confirm, is left for the person to enter.
+     *   The carat stays: no carat or fineness changes into another under those mix-ups.
+     */
+    fun careful(p: ParsedPaper, devanagariDigits: Boolean): ParsedPaper {
+        val f = p.found.toMutableMap()
+        val gross = f[Field.Gross]?.value
+        if (gross != null) {
+            if ((f[Field.Stones]?.value ?: 0L) > gross) f.remove(Field.Stones)
+            if ((f[Field.Net]?.value ?: 0L) > gross) f.remove(Field.Net)
+        }
+        if (devanagariDigits) {
+            val g = f[Field.Gross]?.value
+            val s = f[Field.Stones]?.value
+            val n = f[Field.Net]?.value
+            if (g == null || s == null || n == null || g - s != n) {
+                f.remove(Field.Gross); f.remove(Field.Stones); f.remove(Field.Net)
+            }
+            f.remove(Field.Loan)
+        }
+        return p.copy(found = f)
     }
 }

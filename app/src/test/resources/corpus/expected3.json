@@ -1,0 +1,402 @@
+[
+ {
+  "file": "hin001.jpg",
+  "carat": 22,
+  "grossMg": 61660,
+  "stonesMg": 2200,
+  "netMg": 59460,
+  "loanRupees": 424000,
+  "photo": true,
+  "note": "hi, layout A, latin digits, tilt 0, blur 0.6, shadow False. Trap: The market value line uses the same rupee format as the loan amount and carries a larger number."
+ },
+ {
+  "file": "hin002.jpg",
+  "carat": 18,
+  "grossMg": 39009,
+  "stonesMg": 1341,
+  "netMg": 37668,
+  "loanRupees": 620000,
+  "photo": false,
+  "note": "mr, layout B, latin digits, tilt -6, blur 0.6, shadow True. Trap: Three-decimal weights in Marathi labels are easy to misalign when lines run close together."
+ },
+ {
+  "file": "hin003.jpg",
+  "carat": 14,
+  "grossMg": 18700,
+  "stonesMg": 2900,
+  "netMg": 15800,
+  "loanRupees": 473500,
+  "photo": true,
+  "note": "hi, layout C, devanagari digits, tilt -1, blur 0, shadow False. Trap: Devanagari digits in a table, with purity written only as a fineness number and a per-gram rate that looks like money."
+ },
+ {
+  "file": "hin004.jpg",
+  "carat": 20,
+  "grossMg": 68980,
+  "stonesMg": 370,
+  "netMg": 68610,
+  "loanRupees": 84000,
+  "photo": null,
+  "note": "hi, layout D, latin digits, tilt -2, blur 1.0, shadow True. Trap: The processing fee box uses the same ₹ and .00 format as the loan amount box."
+ },
+ {
+  "file": "hin005.jpg",
+  "carat": 22,
+  "grossMg": 24740,
+  "stonesMg": 0,
+  "netMg": 24740,
+  "loanRupees": 270000,
+  "photo": null,
+  "note": "hi, layout E, latin digits, tilt -5, blur 0, shadow False, stones written as निल. Trap: Stone weight is written as the word निल instead of a number, and the two-column layout can mix values between columns."
+ },
+ {
+  "file": "hin006.jpg",
+  "carat": 20,
+  "grossMg": 28640,
+  "stonesMg": 1340,
+  "netMg": null,
+  "loanRupees": 146500,
+  "photo": true,
+  "note": "mr, layout A, devanagari digits, tilt -5, blur 0.6, shadow True, net missing. Trap: Net weight is missing, so a reader may wrongly take the gross weight or compute it, and the market value looks like the loan amount."
+ },
+ {
+  "file": "hin007.jpg",
+  "carat": 22,
+  "grossMg": 65383,
+  "stonesMg": null,
+  "netMg": 62984,
+  "loanRupees": 418000,
+  "photo": true,
+  "note": "hi, layout B, latin digits, tilt -6, blur 1.0, shadow False, stones missing. Trap: The stone deduction line is absent, and the eligible amount is printed just like the sanctioned loan amount."
+ },
+ {
+  "file": "hin008.jpg",
+  "carat": 22,
+  "grossMg": 77700,
+  "stonesMg": 1100,
+  "netMg": 76600,
+  "loanRupees": 508000,
+  "photo": true,
+  "note": "hi, layout D, latin digits, tilt 3, blur 0, shadow False"
+ },
+ {
+  "file": "hin009.jpg",
+  "carat": 22,
+  "grossMg": 27710,
+  "stonesMg": 1400,
+  "netMg": 26310,
+  "loanRupees": 115000,
+  "photo": null,
+  "note": "hi, layout A, latin digits, tilt 6, blur 0.6, shadow False. Trap: Purity is written only as a bare fineness number like 916 with no carat word, so it can look like an ID number."
+ },
+ {
+  "file": "hin010.jpg",
+  "carat": 22,
+  "grossMg": 69216,
+  "stonesMg": 3393,
+  "netMg": 65823,
+  "loanRupees": 412000,
+  "photo": true,
+  "note": "hi, layout B, latin digits, tilt -3, blur 0, shadow False. Trap: The rate-per-gram line carries a rupee amount and the word gram, so it can be mistaken for the loan amount or a weight."
+ },
+ {
+  "file": "hin011.jpg",
+  "carat": 18,
+  "grossMg": 68380,
+  "stonesMg": 340,
+  "netMg": 68040,
+  "loanRupees": 440500,
+  "photo": true,
+  "note": "mr, layout C, devanagari digits, tilt -2, blur 1.4, shadow False. Trap: All numbers use Devanagari digits inside a table, so OCR must map ०-९ and align each header with the value cell below it."
+ },
+ {
+  "file": "hin012.jpg",
+  "carat": 18,
+  "grossMg": 20900,
+  "stonesMg": 1200,
+  "netMg": 19700,
+  "loanRupees": 264000,
+  "photo": true,
+  "note": "hi, layout D, devanagari digits, tilt 3, blur 1.4, shadow False. Trap: The eligible amount box looks just like the loan amount box and uses the same Devanagari money format."
+ },
+ {
+  "file": "hin013.jpg",
+  "carat": 22,
+  "grossMg": 10900,
+  "stonesMg": 0,
+  "netMg": 10900,
+  "loanRupees": 145000,
+  "photo": true,
+  "note": "hi, layout E, latin digits, tilt -5, blur 0, shadow False, stones written as निल. Trap: Stone weight is written as the word निल instead of a number, and gross and net weights are therefore equal."
+ },
+ {
+  "file": "hin014.jpg",
+  "carat": 22,
+  "grossMg": 76400,
+  "stonesMg": 3000,
+  "netMg": null,
+  "loanRupees": 568000,
+  "photo": true,
+  "note": "mr, layout B, latin digits, tilt -1, blur 0, shadow False, net missing. Trap: Net weight is absent and has to be derived from gross minus the घट line, while a per-gram rate can be confused with the loan amount."
+ },
+ {
+  "file": "hin015.jpg",
+  "carat": 22,
+  "grossMg": 51916,
+  "stonesMg": 1460,
+  "netMg": 50456,
+  "loanRupees": null,
+  "photo": true,
+  "note": "hi, layout A, latin digits, tilt -4, blur 0.6, shadow False, loan missing. Trap: The loan amount is missing and the only rupee figure on the paper is the market value, which must not be read as the loan."
+ },
+ {
+  "file": "hin016.jpg",
+  "carat": 18,
+  "grossMg": 54830,
+  "stonesMg": 310,
+  "netMg": 54520,
+  "loanRupees": 274000,
+  "photo": true,
+  "note": "hi, layout C, latin digits, tilt 6, blur 0, shadow False. Trap: The loan amount has no Indian commas and sits on its own line below the table, away from its header row."
+ },
+ {
+  "file": "hin017.jpg",
+  "carat": 18,
+  "grossMg": 53560,
+  "stonesMg": 2390,
+  "netMg": 51170,
+  "loanRupees": 427500,
+  "photo": false,
+  "note": "hi, layout A, latin digits, tilt 5, blur 1.0, shadow False. Trap: The market value line uses the same rupee format as the sanctioned loan and is larger."
+ },
+ {
+  "file": "hin018.jpg",
+  "carat": 22,
+  "grossMg": 20995,
+  "stonesMg": 3689,
+  "netMg": 17306,
+  "loanRupees": 572500,
+  "photo": true,
+  "note": "hi, layout B, devanagari digits, tilt 6, blur 0, shadow False. Trap: Purity is a percentage in Devanagari digits, and the deduction label does not mention stones."
+ },
+ {
+  "file": "hin019.jpg",
+  "carat": 22,
+  "grossMg": 32520,
+  "stonesMg": 2180,
+  "netMg": 30340,
+  "loanRupees": 585000,
+  "photo": false,
+  "note": "mr, layout D, latin digits, tilt 3, blur 0, shadow True. Trap: The rate per gram box looks like a money value and sits next to the weight boxes."
+ },
+ {
+  "file": "hin020.jpg",
+  "carat": 14,
+  "grossMg": 79000,
+  "stonesMg": null,
+  "netMg": 75700,
+  "loanRupees": 173000,
+  "photo": true,
+  "note": "hi, layout C, latin digits, tilt 2, blur 0, shadow False, stones missing. Trap: The stone column is absent from the table, so gross and net sit side by side, and the processing fee is written like the loan amount."
+ },
+ {
+  "file": "hin021.jpg",
+  "carat": 18,
+  "grossMg": 28310,
+  "stonesMg": 0,
+  "netMg": 28310,
+  "loanRupees": 547000,
+  "photo": true,
+  "note": "hi, layout D, latin digits, tilt -7, blur 0.6, shadow False, stones written as निल. Trap: Stones are written as the word निल, and gross equals net."
+ },
+ {
+  "file": "hin022.jpg",
+  "carat": 22,
+  "grossMg": 35467,
+  "stonesMg": 1386,
+  "netMg": 34081,
+  "loanRupees": 647000,
+  "photo": null,
+  "note": "mr, layout E, devanagari digits, tilt -1, blur 1.4, shadow True. Trap: The eligible limit in the other column is a larger Devanagari-digit money value that can be mistaken for the loan."
+ },
+ {
+  "file": "hin023.jpg",
+  "carat": 22,
+  "grossMg": 32560,
+  "stonesMg": 800,
+  "netMg": 31760,
+  "loanRupees": null,
+  "photo": true,
+  "note": "hi, layout B, latin digits, tilt -2, blur 0, shadow False, loan missing. Trap: The loan amount is missing, but an estimated value in rupees appears where a reader might expect it."
+ },
+ {
+  "file": "hin024.jpg",
+  "carat": 14,
+  "grossMg": 57400,
+  "stonesMg": 3600,
+  "netMg": 53800,
+  "loanRupees": 107000,
+  "photo": null,
+  "note": "hi, layout A, latin digits, tilt 4, blur 0, shadow False. Trap: The per-gram rate and the interest line are written with the same rupee word as the loan amount."
+ },
+ {
+  "file": "hin025.jpg",
+  "carat": 14,
+  "grossMg": 72650,
+  "stonesMg": 780,
+  "netMg": 71870,
+  "loanRupees": 341500,
+  "photo": false,
+  "note": "hi, layout A, latin digits, tilt 0, blur 0, shadow False. Trap: A market value in the same rupee format sits next to the sanctioned loan amount."
+ },
+ {
+  "file": "hin026.jpg",
+  "carat": 24,
+  "grossMg": 55814,
+  "stonesMg": 2645,
+  "netMg": 53169,
+  "loanRupees": 71000,
+  "photo": true,
+  "note": "mr, layout B, devanagari digits, tilt 4, blur 0, shadow False. Trap: Devanagari digits with three-decimal weights must be converted correctly."
+ },
+ {
+  "file": "hin027.jpg",
+  "carat": 18,
+  "grossMg": 25680,
+  "stonesMg": 430,
+  "netMg": 25250,
+  "loanRupees": 260000,
+  "photo": true,
+  "note": "hi, layout C, latin digits, tilt 0, blur 1.4, shadow True. Trap: Purity is only a bare fineness number like 916, and a per-gram rate looks like a money amount."
+ },
+ {
+  "file": "hin028.jpg",
+  "carat": 18,
+  "grossMg": 26100,
+  "stonesMg": 0,
+  "netMg": 26100,
+  "loanRupees": 38000,
+  "photo": null,
+  "note": "hi, layout D, devanagari digits, tilt 1, blur 1.4, shadow False, stones written as निल. Trap: Stone weight is written as the word निल instead of a number."
+ },
+ {
+  "file": "hin029.jpg",
+  "carat": 20,
+  "grossMg": 29230,
+  "stonesMg": null,
+  "netMg": 26100,
+  "loanRupees": 350000,
+  "photo": null,
+  "note": "hi, layout E, latin digits, tilt -1, blur 1.0, shadow False, stones missing. Trap: The stone weight is absent and an eligible amount in the other column mimics the loan amount."
+ },
+ {
+  "file": "hin030.jpg",
+  "carat": 22,
+  "grossMg": 67340,
+  "stonesMg": 2300,
+  "netMg": 65040,
+  "loanRupees": 221500,
+  "photo": null,
+  "note": "mr, layout A, latin digits, tilt -1, blur 0, shadow True. Trap: Purity is a percentage that could be confused with the interest rate, and market value resembles the loan."
+ },
+ {
+  "file": "hin031.jpg",
+  "carat": 22,
+  "grossMg": 50605,
+  "stonesMg": 2202,
+  "netMg": 48403,
+  "loanRupees": 538500,
+  "photo": true,
+  "note": "hi, layout B, latin digits, tilt -6, blur 1.4, shadow False. Trap: The loan amount has no commas and a small processing fee uses the same रु prefix."
+ },
+ {
+  "file": "hin032.jpg",
+  "carat": null,
+  "grossMg": 12400,
+  "stonesMg": 400,
+  "netMg": 12000,
+  "loanRupees": 657500,
+  "photo": true,
+  "note": "hi, layout C, latin digits, tilt -3, blur 0, shadow False, carat missing. Trap: The purity column is missing from the table, so the reader must not borrow another number for it."
+ },
+ {
+  "file": "hin033.jpg",
+  "carat": 14,
+  "grossMg": 56600,
+  "stonesMg": 170,
+  "netMg": 56430,
+  "loanRupees": 574000,
+  "photo": false,
+  "note": "hi, layout A, latin digits, tilt 7, blur 0, shadow True. Trap: The market value is written in the same rupee format as the sanctioned loan and is larger, so a reader may take it for the loan amount."
+ },
+ {
+  "file": "hin034.jpg",
+  "carat": 24,
+  "grossMg": 59740,
+  "stonesMg": 2172,
+  "netMg": 57568,
+  "loanRupees": 649500,
+  "photo": true,
+  "note": "hi, layout C, devanagari digits, tilt -1, blur 0, shadow False. Trap: Devanagari digits in a table, with a per-gram rate that looks like a small loan amount."
+ },
+ {
+  "file": "hin035.jpg",
+  "carat": 22,
+  "grossMg": 27070,
+  "stonesMg": 2540,
+  "netMg": 24530,
+  "loanRupees": 40000,
+  "photo": false,
+  "note": "mr, layout B, latin digits, tilt 2, blur 1.4, shadow False. Trap: The deduction label 'घट' is a very short word that OCR can easily drop or misread."
+ },
+ {
+  "file": "hin036.jpg",
+  "carat": 24,
+  "grossMg": 9810,
+  "stonesMg": 2220,
+  "netMg": 7590,
+  "loanRupees": 20000,
+  "photo": null,
+  "note": "hi, layout D, latin digits, tilt 4, blur 0, shadow True. Trap: The processing fee box uses the same ₹…​.00 format as the loan amount box."
+ },
+ {
+  "file": "hin037.jpg",
+  "carat": 22,
+  "grossMg": 64800,
+  "stonesMg": 0,
+  "netMg": 64800,
+  "loanRupees": 301000,
+  "photo": true,
+  "note": "hi, layout E, devanagari digits, tilt 5, blur 0, shadow False, stones written as निल. Trap: Stone weight is written as the word 'निल', and the two side-by-side columns can be read across the wrong way."
+ },
+ {
+  "file": "hin038.jpg",
+  "carat": 22,
+  "grossMg": 34730,
+  "stonesMg": 80,
+  "netMg": null,
+  "loanRupees": 654000,
+  "photo": true,
+  "note": "hi, layout B, latin digits, tilt -5, blur 1.0, shadow True, net missing. Trap: Net weight is missing, and the eligible amount is written in the same plain rupee format as the sanctioned loan."
+ },
+ {
+  "file": "hin039.jpg",
+  "carat": 22,
+  "grossMg": 45254,
+  "stonesMg": 1518,
+  "netMg": 43736,
+  "loanRupees": null,
+  "photo": false,
+  "note": "mr, layout A, latin digits, tilt -2, blur 1.0, shadow False, loan missing. Trap: The loan amount is absent, so the only rupee figure on the paper is the market value, which must not be reported as the loan."
+ },
+ {
+  "file": "hin040.jpg",
+  "carat": 24,
+  "grossMg": 22040,
+  "stonesMg": 1970,
+  "netMg": 20070,
+  "loanRupees": 23500,
+  "photo": true,
+  "note": "hi, layout C, latin digits, tilt -6, blur 0, shadow False"
+ }
+]

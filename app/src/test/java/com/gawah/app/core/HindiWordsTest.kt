@@ -85,14 +85,51 @@ class HindiWordsTest {
         assertEquals(125000L, p.found[Field.Loan]?.value)
     }
 
-    @Test fun devanagariDigitsOnThePaper() {
+    @Test fun devanagariDigitsNeedWeightsThatAddUp() {
+        // Devanagari digits: weights only when gross - stones = net; the loan is left to the person.
+        val good = listOf(
+            line(100, "सकल", "वजन:", "२०.९९५", "ग्रा."),
+            line(160, "कटौती:", "३.६८९", "ग्रा."),
+            line(220, "नेट", "वजन:", "१७.३०६", "ग्रा."),
+            line(280, "स्वीकृत", "ऋण:", "४,७३,५००", "रुपये"),
+        )
+        val p = TwoReaders.pick(ParsedPaper(emptyMap(), null), good, 1080, 1400)
+        assertEquals(20995L, p.found[Field.Gross]?.value)
+        assertEquals(3689L, p.found[Field.Stones]?.value)
+        assertEquals(17306L, p.found[Field.Net]?.value)
+        assertNull(p.found[Field.Loan])
+        // ९ read as ६: 20.665 - 3.686 is not 17.306, so no weight is given.
+        val misread = listOf(
+            line(100, "सकल", "वजन:", "२०.६६५", "ग्रा."),
+            line(160, "कटौती:", "३.६८६", "ग्रा."),
+            line(220, "नेट", "वजन:", "१७.३०६", "ग्रा."),
+        )
+        assertTrue(TwoReaders.pick(ParsedPaper(emptyMap(), null), misread, 1080, 1400).found.isEmpty())
+    }
+
+    @Test fun foreignDigitNeverSplitsANumber() {
+        assertEquals("1,46,500", HindiWords.plain("१,४६,५০০"))
+        assertEquals("?", HindiWords.line(line(100, "४,७३,५\u09E8০")).text)
+    }
+
+    @Test fun impossibleStonesAreDropped() {
         val paper = listOf(
-            line(100, "सकल", "वजन:", "१८.७", "ग्रा."),
-            line(160, "स्वीकृत", "ऋण:", "४,७३,५००", "रुपये"),
+            line(100, "सकल", "वजन:", "50.605", "gms"),
+            line(160, "पत्थर", "का", "वजन:", "2202", "gms"),
+            line(220, "नेट", "वजन:", "48.403", "gms"),
         )
         val p = TwoReaders.pick(ParsedPaper(emptyMap(), null), paper, 1080, 1400)
-        assertEquals(18700L, p.found[Field.Gross]?.value)
-        assertEquals(473500L, p.found[Field.Loan]?.value)
+        assertEquals(50605L, p.found[Field.Gross]?.value)
+        assertNull(p.found[Field.Stones])
+        assertEquals(48403L, p.found[Field.Net]?.value)
+    }
+
+    @Test fun misreadLabelsAndVisarga() {
+        assertEquals("Carat: 22K", text("करेट:", "22K"))
+        assertEquals("Touch: 22K", text("टंचः", "22K"))
+        assertEquals("Net wt", text("निव्बळ", "वजन"))
+        assertEquals("Photo: attached", text("फोटो:", "संलग्र"))
+        assertEquals("30.34 g", text("30.34", "ग्रेम"))
     }
 
     @Test fun englishPaperIsLeftToTheLatinReader() {
