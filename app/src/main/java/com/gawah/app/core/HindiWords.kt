@@ -228,7 +228,7 @@ object HindiWords {
  * Two readers on the phone: the Latin one for English papers (it found every result in the
  * English tests) and the Devanagari one for Hindi and Marathi papers. The second runs only when
  * the first found fewer than [ENOUGH] of the five entries, and its result is used only when the
- * paper really has Devanagari writing and it found more entries.
+ * paper really has Devanagari writing and it found at least as many entries.
  */
 object TwoReaders {
     const val ENOUGH = 3
@@ -240,7 +240,8 @@ object TwoReaders {
         if (devanagari.none { HindiWords.hasDevanagari(it.text) }) return latin
         val (dev, lat) = HindiWords.digitCounts(devanagari)
         val hindi = careful(Deskew.parse(HindiWords.lines(devanagari), width, height), devanagariDigits = dev > lat)
-        return if (hindi.count > latin.count) hindi else latin
+        // A tie (often none of the five on either) goes to the Hindi reading: it also knows the photo line.
+        return if (hindi.count >= latin.count) hindi else latin
     }
 
     /**
