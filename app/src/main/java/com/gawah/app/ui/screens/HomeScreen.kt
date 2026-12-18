@@ -83,9 +83,12 @@ fun HomeScreen(
                 LanguageSwitch(language, onLanguage)
             }
 
-            // The bangle drifts in front of the large, faint word गवाह.
-            BoxWithConstraints(Modifier.fillMaxWidth().height((screenH * 0.40f).coerceIn(200.dp, 400.dp))) {
-                val ringW = min(maxWidth * 0.82f, 330.dp)
+            // The bangle drifts in front of the large, faint word गवाह. Tamil and Malayalam titles
+            // take four lines, so the bangle gives them some of its room.
+            val longTitle = language == AppLanguage.Tamil || language == AppLanguage.Malayalam
+            val ringShare = if (longTitle) 0.30f else 0.40f
+            BoxWithConstraints(Modifier.fillMaxWidth().height((screenH * ringShare).coerceIn(180.dp, 400.dp))) {
+                val ringW = min(maxWidth * (if (longTitle) 0.66f else 0.82f), 330.dp)
                 Text(
                     stringResource(R.string.wordmark_hi),
                     style = TextStyle(
