@@ -144,7 +144,8 @@ fun RecordScreen(
                         modifier = Modifier.fillMaxWidth().padding(top = 12.dp), textAlign = TextAlign.Center,
                     )
                 }
-                Spacer(Modifier.height((screenH * 0.30f).coerceIn(80.dp, 250.dp)))
+                val share = androidx.compose.ui.res.integerResource(R.integer.record_photo_share) / 100f
+                Spacer(Modifier.height((screenH * share).coerceIn(60.dp, 250.dp)))
                 TwoPartTitle(
                     stringResource(R.string.record_title_a), stringResource(R.string.record_title_b),
                     Type.Title.copy(fontSize = Type.Title.fontSize * (38f / 39f)), newLine = false,
