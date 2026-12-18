@@ -88,7 +88,7 @@ fun GawahApp(
                 "words" -> nav.go(Routes.WORDS)
                 "confirm", "result" -> {
                     model.startCheck(sample = true)
-                    val bmp = Images.fromAsset(context, "sample_certificate.png")
+                    val bmp = Images.fromAsset(context, sampleAsset(context))
                     model.setScan(bmp, bmp?.let { com.gawah.app.ui.screens.readPaper(it) })
                     if (debugScreen == "result") { model.confirm(); nav.go(Routes.RESULT) } else nav.go(Routes.CONFIRM)
                 }

@@ -66,6 +66,14 @@ object Ocr {
     }
 }
 
+/**
+ * The made-up sample paper for "Try a sample": in Hindi when the app is in Hindi or Marathi
+ * (values-hi, values-mr), so the Hindi reader can be seen; the values are the same in both.
+ * [context] must be the screen's context, which carries the app's language.
+ */
+fun sampleAsset(context: Context): String =
+    if (context.resources.getBoolean(com.gawah.app.R.bool.hindi_sample)) "sample_certificate_hi.png" else "sample_certificate.png"
+
 /** Loads photos upright and no bigger than needed. */
 object Images {
     private const val MAX_SIDE = 2000

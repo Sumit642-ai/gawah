@@ -3,4 +3,5 @@
     <!-- How much of the screen the photo area above the Record title takes, in percent.
          Tamil and Malayalam titles are longer, so they get less (values-ta, values-ml). -->
     <integer name="record_photo_share">30</integer>
+    <bool name="hindi_sample">false</bool>
 </resources>

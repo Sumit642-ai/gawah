@@ -138,7 +138,7 @@ fun ScanScreen(
     // Sample: the bundled made-up certificate, read for real by the on-phone recogniser.
     LaunchedEffect(sample) {
         if (alreadyRead != null) return@LaunchedEffect
-        if (sample) process(Images.fromAsset(context, "sample_certificate.png"))
+        if (sample) process(Images.fromAsset(context, com.gawah.app.ui.sampleAsset(context)))
         else if (!permission.granted && !permission.asked) permission.request()
     }
 

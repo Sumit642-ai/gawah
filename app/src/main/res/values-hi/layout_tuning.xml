@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "Try a sample" shows the Hindi sample paper in Hindi and Marathi. -->
+    <bool name="hindi_sample">true</bool>
+</resources>

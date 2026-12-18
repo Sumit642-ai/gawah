@@ -16,7 +16,7 @@ When gold is pledged, the lender writes down its purity (carat), its weights and
 
 **Latest test build:** `https://github.com/Sumit642-ai/gawah/releases/download/dev-latest/gawah.apk` (every push to `main` replaces it).
 
-To try it without any paper: open the app and tap **Try a sample**. It reads a made-up certificate bundled in the app.
+To try it without any paper: open the app and tap **Try a sample**. It reads a made-up certificate bundled in the app. With the app in Hindi or Marathi, the sample paper is in Hindi (same values), read by the on-phone Hindi reader.
 
 ## Screens
 
