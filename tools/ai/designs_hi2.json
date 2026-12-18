@@ -1,0 +1,1694 @@
+[
+ {
+  "language": "hi",
+  "title": "स्वर्ण आभूषण मूल्यांकन प्रमाणपत्र",
+  "layout": "C",
+  "labels": {
+   "carat": "शुद्धता",
+   "gross": "सकल वजन (Gross Wt)",
+   "stones": "पत्थर/नग का वजन",
+   "net": "शुद्ध वजन (Net Wt)",
+   "loan": "स्वीकृत ऋण"
+  },
+  "digits": "latin",
+  "carat_format": "{k} कैरेट ({fine})",
+  "unit": "ग्राम",
+  "weight_decimals": 3,
+  "money_format": "रु. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "प्रमाणपत्र क्रमांक",
+    "value": "स्वमू-0472/25"
+   },
+   {
+    "label": "मूल्यांकन दिनांक",
+    "value": "14/08/2025"
+   },
+   {
+    "label": "आभूषण विवरण",
+    "value": "2 चूड़ियाँ, 1 चेन"
+   },
+   {
+    "label": "बाज़ार मूल्य",
+    "value": "रु. 2,10,000/-"
+   },
+   {
+    "label": "पैकेट क्रमांक",
+    "value": "पै-0386"
+   }
+  ],
+  "trap": "Bilingual table headers and a separate market value can confuse column and amount extraction."
+ },
+ {
+  "language": "hi",
+  "title": "गिरवी रसीद",
+  "layout": "A",
+  "labels": {
+   "carat": "टंच",
+   "gross": "कुल भार",
+   "stones": "कटौती",
+   "net": "साफ सोने का भार",
+   "loan": "दी गई राशि"
+  },
+  "digits": "devanagari",
+  "carat_format": "{fine}",
+  "unit": "ग्रा.",
+  "weight_decimals": 2,
+  "money_format": "{indian} रुपये",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "रसीद नं.",
+    "value": "गि-०२८७"
+   },
+   {
+    "label": "तारीख",
+    "value": "०६-११-२०२५"
+   },
+   {
+    "label": "गहनों का ब्यौरा",
+    "value": "१ हार, २ अँगूठियाँ"
+   },
+   {
+    "label": "मासिक ब्याज",
+    "value": "१.५० प्रतिशत"
+   }
+  ],
+  "trap": "Devanagari numerals and a bare fineness number make purity harder to identify."
+ },
+ {
+  "language": "mr",
+  "title": "सोने तारण कर्ज पावती",
+  "layout": "B",
+  "labels": {
+   "carat": "शुद्धता",
+   "gross": "एकूण वजन",
+   "stones": "खड्यांचे वजन",
+   "net": "निव्वळ वजन",
+   "loan": "कर्ज रक्कम"
+  },
+  "digits": "latin",
+  "carat_format": "{k} कॅरेट",
+  "unit": "ग्रॅम",
+  "weight_decimals": 2,
+  "money_format": "रु. {indian}/-",
+  "stones_zero": true,
+  "nil_word": "शून्य",
+  "missing": null,
+  "noise": [
+   {
+    "label": "पावती क्र.",
+    "value": "सोत-0518"
+   },
+   {
+    "label": "दिनांक",
+    "value": "23/07/2025"
+   },
+   {
+    "label": "दागिन्यांचा तपशील",
+    "value": "2 बांगड्या, 1 साखळी"
+   },
+   {
+    "label": "मुदत",
+    "value": "12 महिने"
+   },
+   {
+    "label": "प्रति ग्रॅम दर",
+    "value": "रु. 6,350/-"
+   }
+  ],
+  "trap": "The stone deduction is written as a Marathi word rather than a numeric weight."
+ },
+ {
+  "language": "hi",
+  "title": "सोने पर ऋण स्वीकृति पत्र",
+  "layout": "D",
+  "labels": {
+   "carat": "कैरेट",
+   "gross": "कुल वजन",
+   "stones": "नग की कटौती",
+   "net": "सोने का शुद्ध वजन",
+   "loan": "ऋण राशि"
+  },
+  "digits": "latin",
+  "carat_format": "{k}K",
+  "unit": "g",
+  "weight_decimals": 3,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "stones",
+  "noise": [
+   {
+    "label": "आवेदन क्रमांक",
+    "value": "आवे-0724/25"
+   },
+   {
+    "label": "शाखा संकेत",
+    "value": "शाखा-कख-17"
+   },
+   {
+    "label": "योजना",
+    "value": "सुनहरी सुविधा योजना"
+   },
+   {
+    "label": "वार्षिक ब्याज दर",
+    "value": "11.75%"
+   },
+   {
+    "label": "अवधि",
+    "value": "9 माह"
+   },
+   {
+    "label": "स्वीकृति दिनांक",
+    "value": "18.09.2025"
+   }
+  ],
+  "trap": "The two-by-two box layout omits the stone deduction field entirely."
+ },
+ {
+  "language": "hi",
+  "title": "आभूषण बंधक पर्ची",
+  "layout": "E",
+  "labels": {
+   "carat": "खरापन",
+   "gross": "सकल भार",
+   "stones": "पत्थर का भार",
+   "net": "नेट वजन",
+   "loan": "लोन राशि"
+  },
+  "digits": "latin",
+  "carat_format": "{pct}%",
+  "unit": "gm",
+  "weight_decimals": 1,
+  "money_format": "रु {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "बंधक पर्ची नं.",
+    "value": "बंप-0643"
+   },
+   {
+    "label": "जमा दिनांक",
+    "value": "03/12/2025"
+   },
+   {
+    "label": "वस्तुओं की संख्या",
+    "value": "4"
+   },
+   {
+    "label": "पात्र राशि",
+    "value": "रु 160000"
+   }
+  ],
+  "trap": "Two parallel columns contain competing ungrouped monetary values and percentage-based purity."
+ },
+ {
+  "language": "mr",
+  "title": "सुवर्ण दागिने तपासणी दाखला",
+  "layout": "C",
+  "labels": {
+   "carat": "कस",
+   "gross": "एकूण वजन",
+   "stones": "घट",
+   "net": "सोन्याचे निव्वळ वजन",
+   "loan": "मंजूर कर्ज"
+  },
+  "digits": "devanagari",
+  "carat_format": "{k} कॅरेट ({fine})",
+  "unit": "ग्रॅम",
+  "weight_decimals": 3,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "loan",
+  "noise": [
+   {
+    "label": "दाखला क्रमांक",
+    "value": "सुदा-०३१९"
+   },
+   {
+    "label": "तपासणी दिनांक",
+    "value": "२७/१०/२०२५"
+   },
+   {
+    "label": "दागिन्यांचा प्रकार",
+    "value": "१ मंगळसूत्र, २ अंगठ्या"
+   },
+   {
+    "label": "पाकीट क्र.",
+    "value": "पा-०८४१"
+   }
+  ],
+  "trap": "Short Marathi headers and Devanagari decimals appear in a table with no loan amount below it."
+ },
+ {
+  "language": "hi",
+  "title": "स्वर्ण गिरवी जमा प्रमाण पत्र",
+  "layout": "B",
+  "labels": {
+   "carat": "सोने की शुद्धता (Purity)",
+   "gross": "कुल वजन",
+   "stones": "नग एवं अन्य कटौती",
+   "net": "वास्तविक स्वर्ण भार",
+   "loan": "प्रदत्त राशि (Loan Amount)"
+  },
+  "digits": "latin",
+  "carat_format": "{k} कैरेट",
+  "unit": "gms",
+  "weight_decimals": 2,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "जमा पर्ची क्रमांक",
+    "value": "जप-0916/25"
+   },
+   {
+    "label": "दिनांक",
+    "value": "11-06-2025"
+   },
+   {
+    "label": "प्रोसेसिंग शुल्क",
+    "value": "₹ 500"
+   },
+   {
+    "label": "आभूषणों का विवरण",
+    "value": "1 कड़ा, 2 झुमके, 1 लॉकेट"
+   },
+   {
+    "label": "भुगतान माध्यम",
+    "value": "नकद"
+   }
+  ],
+  "trap": "Long bilingual labels and a processing fee using the same currency symbol can mislead OCR."
+ },
+ {
+  "language": "hi",
+  "title": "गहना परख एवं उधार पावती",
+  "layout": "A",
+  "labels": {
+   "carat": "सोने का टंच",
+   "gross": "गहनों का कुल वजन",
+   "stones": "नग का वजन",
+   "net": "बचा हुआ शुद्ध वजन",
+   "loan": "उधार दी गई रकम"
+  },
+  "digits": "latin",
+  "carat_format": "{k}K ({pct}%)",
+  "unit": "ग्रा.",
+  "weight_decimals": 1,
+  "money_format": "{indian}/- रुपये",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "बही पृष्ठ",
+    "value": "128"
+   },
+   {
+    "label": "पावती नं.",
+    "value": "गप-0562"
+   },
+   {
+    "label": "मियाद",
+    "value": "6 महीने"
+   }
+  ],
+  "trap": "Purity is expressed twice on one line and the currency suffix follows the amount."
+ },
+ {
+  "language": "hi",
+  "title": "स्वर्णाभूषण परख विवरण पत्र",
+  "layout": "A",
+  "labels": {
+   "carat": "खरापन",
+   "gross": "सकल वजन",
+   "stones": "नग एवं लाख की कटौती",
+   "net": "सोने का शुद्ध वजन",
+   "loan": "स्वीकृत ऋण"
+  },
+  "digits": "latin",
+  "carat_format": "{k} कैरेट ({fine})",
+  "unit": "ग्राम",
+  "weight_decimals": 3,
+  "money_format": "रु. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "परख पत्र क्र.",
+    "value": "पर-0847/25"
+   },
+   {
+    "label": "दिनांक",
+    "value": "17/06/2025"
+   },
+   {
+    "label": "आभूषण विवरण",
+    "value": "2 कंगन, 1 हार, 2 अंगूठियाँ"
+   },
+   {
+    "label": "बाज़ार मूल्य",
+    "value": "रु. 2,38,500/-"
+   },
+   {
+    "label": "अवधि",
+    "value": "12 माह"
+   }
+  ],
+  "trap": "The market value uses the same currency format as the sanctioned loan."
+ },
+ {
+  "language": "hi",
+  "title": "जेवर अमानत रसीद",
+  "layout": "B",
+  "labels": {
+   "carat": "टंच",
+   "gross": "कुल तोल",
+   "stones": "नग का तोल",
+   "net": "खालिस सोने का तोल",
+   "loan": "दी गई रकम"
+  },
+  "digits": "devanagari",
+  "carat_format": "{k} कैरेट",
+  "unit": "ग्रा.",
+  "weight_decimals": 2,
+  "money_format": "{indian} रुपये मात्र",
+  "stones_zero": true,
+  "nil_word": "शून्य",
+  "missing": null,
+  "noise": [
+   {
+    "label": "रसीद नं.",
+    "value": "अम-०३८६"
+   },
+   {
+    "label": "तारीख",
+    "value": "०८-०२-२०२५"
+   },
+   {
+    "label": "जेवर का ब्यौरा",
+    "value": "४ चूड़ियाँ, १ चेन"
+   },
+   {
+    "label": "मासिक ब्याज",
+    "value": "१.५०%"
+   },
+   {
+    "label": "मियाद",
+    "value": "६ महीने"
+   }
+  ],
+  "trap": "Devanagari numerals and a spelled-out zero replace familiar numeric patterns."
+ },
+ {
+  "language": "mr",
+  "title": "सुवर्ण तारण मूल्यनिर्धारण पत्रक",
+  "layout": "C",
+  "labels": {
+   "carat": "सोन्याची शुद्धता",
+   "gross": "एकूण वजन",
+   "stones": "खडे व मणी यांचे वजन",
+   "net": "निव्वळ वजन",
+   "loan": "मंजूर कर्ज"
+  },
+  "digits": "latin",
+  "carat_format": "{k} कॅरेट",
+  "unit": "ग्रॅम",
+  "weight_decimals": 3,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "तारण पुडी क्र.",
+    "value": "तापु-527/25"
+   },
+   {
+    "label": "तपासणी दिनांक",
+    "value": "21/07/2025"
+   },
+   {
+    "label": "दागिन्यांचा तपशील",
+    "value": "1 मंगळसूत्र, 2 बांगड्या"
+   },
+   {
+    "label": "प्रति ग्रॅम दर",
+    "value": "₹ 6,780"
+   },
+   {
+    "label": "परतफेड मुदत",
+    "value": "9 महिने"
+   }
+  ],
+  "trap": "A long Marathi table header may wrap above the values while the per-gram rate resembles the loan."
+ },
+ {
+  "language": "hi",
+  "title": "आभूषण जाँच एवं वितरण प्रपत्र",
+  "layout": "D",
+  "labels": {
+   "carat": "शुद्धता (Purity)",
+   "gross": "सकल भार (Gross Wt)",
+   "stones": "पत्थर का भार",
+   "net": "शुद्ध स्वर्ण भार",
+   "loan": "वितरित राशि"
+  },
+  "digits": "latin",
+  "carat_format": "{fine}",
+  "unit": "gms",
+  "weight_decimals": 2,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "stones",
+  "noise": [
+   {
+    "label": "प्रपत्र क्रमांक",
+    "value": "जावि-2916"
+   },
+   {
+    "label": "शाखा संकेत",
+    "value": "श-073"
+   },
+   {
+    "label": "योजना",
+    "value": "सुगम धरोहर योजना"
+   },
+   {
+    "label": "वस्तुओं की संख्या",
+    "value": "3"
+   },
+   {
+    "label": "वार्षिक ब्याज दर",
+    "value": "11.75%"
+   }
+  ],
+  "trap": "The deduction box is absent and purity appears as a standalone three-digit fineness number."
+ },
+ {
+  "language": "hi",
+  "title": "स्वर्ण धरोहर ऋण अनुबंध पर्ची",
+  "layout": "E",
+  "labels": {
+   "carat": "कैरेट",
+   "gross": "कुल वजन",
+   "stones": "नग की कटौती",
+   "net": "नेट वजन",
+   "loan": "लोन राशि"
+  },
+  "digits": "latin",
+  "carat_format": "{k}K",
+  "unit": "gm",
+  "weight_decimals": 1,
+  "money_format": "रु {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "अनुबंध क्र.",
+    "value": "धरो-6258"
+   },
+   {
+    "label": "पैकेट कोड",
+    "value": "पै-0419"
+   },
+   {
+    "label": "पात्र राशि",
+    "value": "रु 175000"
+   },
+   {
+    "label": "जेवर विवरण",
+    "value": "1 कमरबंद, 2 झुमके"
+   },
+   {
+    "label": "देय तिथि",
+    "value": "15-12-2025"
+   },
+   {
+    "label": "ब्याज दर",
+    "value": "13% वार्षिक"
+   }
+  ],
+  "trap": "Two columns contain ungrouped monetary figures for eligibility and actual disbursement."
+ },
+ {
+  "language": "mr",
+  "title": "दागिने गहाण ठेव पावती",
+  "layout": "B",
+  "labels": {
+   "carat": "कस",
+   "gross": "एकंदर वजन",
+   "stones": "खड्यांची घट",
+   "net": "सोन्याचे निव्वळ वजन",
+   "loan": "दिलेली कर्ज रक्कम"
+  },
+  "digits": "devanagari",
+  "carat_format": "{pct}%",
+  "unit": "ग्रॅम",
+  "weight_decimals": 2,
+  "money_format": "रु. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "पावती क्रमांक",
+    "value": "गठे-०७४२"
+   },
+   {
+    "label": "दिनांक",
+    "value": "१२/०४/२०२५"
+   },
+   {
+    "label": "दागिन्यांचा प्रकार",
+    "value": "२ पाटल्या, १ अंगठी"
+   },
+   {
+    "label": "व्याज दर",
+    "value": "दरमहा १.२५%"
+   },
+   {
+    "label": "सोडविण्याची मुदत",
+    "value": "६ महिने"
+   }
+  ],
+  "trap": "Both purity and monthly interest are percentages written in Devanagari digits."
+ },
+ {
+  "language": "hi",
+  "title": "गिरवी माल निरीक्षण पत्रक",
+  "layout": "C",
+  "labels": {
+   "carat": "सोने की शुद्धता",
+   "gross": "कुल भार",
+   "stones": "नग व अन्य घटाव",
+   "net": "वास्तविक स्वर्ण भार",
+   "loan": "प्रदत्त ऋण"
+  },
+  "digits": "latin",
+  "carat_format": "{k} कैरेट",
+  "unit": "g",
+  "weight_decimals": 3,
+  "money_format": "₹ {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "loan",
+  "noise": [
+   {
+    "label": "निरीक्षण क्र.",
+    "value": "नि-3851/25"
+   },
+   {
+    "label": "जाँच तिथि",
+    "value": "03.09.2025"
+   },
+   {
+    "label": "माल का विवरण",
+    "value": "1 बाजूबंद, 1 हार, 2 बालियाँ"
+   },
+   {
+    "label": "प्रसंस्करण शुल्क",
+    "value": "₹ 750/-"
+   }
+  ],
+  "trap": "The processing fee is the only monetary figure because the loan line is missing."
+ },
+ {
+  "language": "hi",
+  "title": "सोना बंधक खाता विवरणी",
+  "layout": "D",
+  "labels": {
+   "carat": "खरापन",
+   "gross": "जेवर का कुल वजन",
+   "stones": "पत्थर व लाख का वजन",
+   "net": "शुद्ध वजन (Net Wt)",
+   "loan": "मंजूर रकम (Loan Amt)"
+  },
+  "digits": "latin",
+  "carat_format": "{k}K ({pct}%)",
+  "unit": "ग्रा.",
+  "weight_decimals": 2,
+  "money_format": "रुपये {indian} मात्र",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "बंधक पंजी क्र.",
+    "value": "बंप-1593"
+   },
+   {
+    "label": "पोटली संख्या",
+    "value": "पोट-806"
+   },
+   {
+    "label": "योजना का नाम",
+    "value": "सरल निधि आवधिक योजना"
+   },
+   {
+    "label": "आभूषण",
+    "value": "2 कड़े, 1 लॉकेट"
+   },
+   {
+    "label": "किस्तों की संख्या",
+    "value": "10"
+   },
+   {
+    "label": "प्रथम किस्त तिथि",
+    "value": "05/11/2025"
+   }
+  ],
+  "trap": "Bilingual box labels and two purity representations compete for the OCR reading order."
+ },
+ {
+  "language": "hi",
+  "title": "स्वर्णाभूषण बंधक मूल्यांकन प्रतिवेदन",
+  "layout": "C",
+  "labels": {
+   "carat": "टंच",
+   "gross": "सकल वजन (Gross Wt)",
+   "stones": "नग की कटौती",
+   "net": "शुद्ध वजन (Net Wt)",
+   "loan": "स्वीकृत ऋण"
+  },
+  "digits": "latin",
+  "carat_format": "{k} कैरेट ({fine})",
+  "unit": "ग्रा.",
+  "weight_decimals": 3,
+  "money_format": "रु. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "मूल्यांकन क्रमांक",
+    "value": "मूप-2847/25"
+   },
+   {
+    "label": "दिनांक",
+    "value": "17/06/2025"
+   },
+   {
+    "label": "आभूषण विवरण",
+    "value": "2 कंगन, 1 हार"
+   },
+   {
+    "label": "बाज़ार मूल्य",
+    "value": "रु. 2,18,750/-"
+   },
+   {
+    "label": "अवधि",
+    "value": "12 माह"
+   }
+  ],
+  "trap": "Bilingual table headers and a separate market value compete with the actual loan entry."
+ },
+ {
+  "language": "hi",
+  "title": "जेवर रहन रखने की पावती",
+  "layout": "B",
+  "labels": {
+   "carat": "खरापन",
+   "gross": "कुल तोल",
+   "stones": "पत्थर की तोल",
+   "net": "सोने की साफ तोल",
+   "loan": "दी गई रकम"
+  },
+  "digits": "devanagari",
+  "carat_format": "{k} कैरेट",
+  "unit": "ग्राम",
+  "weight_decimals": 1,
+  "money_format": "{indian} रुपये",
+  "stones_zero": true,
+  "nil_word": "शून्य",
+  "missing": null,
+  "noise": [
+   {
+    "label": "रहन पर्ची नं.",
+    "value": "रह-०७३६"
+   },
+   {
+    "label": "तारीख",
+    "value": "०९-०८-२०२५"
+   },
+   {
+    "label": "जेवर का ब्यौरा",
+    "value": "४ चूड़ियाँ, १ जंजीर"
+   },
+   {
+    "label": "मासिक ब्याज",
+    "value": "१.५ प्रतिशत"
+   }
+  ],
+  "trap": "Devanagari digits, colloquial weighing terms and a spelled-out zero replace standard numeric notation."
+ },
+ {
+  "language": "mr",
+  "title": "सोने गहाण कर्ज मंजुरी पत्र",
+  "layout": "D",
+  "labels": {
+   "carat": "सोन्याचा कस",
+   "gross": "एकूण वजन",
+   "stones": "खड्यांचे वजन",
+   "net": "सोन्याचे निव्वळ वजन",
+   "loan": "मंजूर कर्ज"
+  },
+  "digits": "latin",
+  "carat_format": "{k} कॅरेट",
+  "unit": "ग्रॅम",
+  "weight_decimals": 2,
+  "money_format": "रु. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "अर्ज क्रमांक",
+    "value": "सोग-519/25"
+   },
+   {
+    "label": "मंजुरी दिनांक",
+    "value": "23/04/2025"
+   },
+   {
+    "label": "दागिन्यांचा तपशील",
+    "value": "1 मंगळसूत्र, 2 बांगड्या"
+   },
+   {
+    "label": "प्रति ग्रॅम दर",
+    "value": "रु. 6,480"
+   },
+   {
+    "label": "परतफेड मुदत",
+    "value": "9 महिने"
+   }
+  ],
+  "trap": "Paired form boxes separate labels from values, and the per-gram rate looks like a disbursed amount."
+ },
+ {
+  "language": "hi",
+  "title": "स्वर्ण प्रतिभूति जमा चालान",
+  "layout": "A",
+  "labels": {
+   "carat": "शुद्धता",
+   "gross": "कुल भार",
+   "stones": "नग व अन्य कटौती",
+   "net": "स्वर्ण का शुद्ध भार",
+   "loan": "वितरित राशि"
+  },
+  "digits": "latin",
+  "carat_format": "{fine}",
+  "unit": "gm",
+  "weight_decimals": 3,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "loan",
+  "noise": [
+   {
+    "label": "चालान संख्या",
+    "value": "सप्र-60831"
+   },
+   {
+    "label": "पैकेट क्रमांक",
+    "value": "पै-0148"
+   },
+   {
+    "label": "जमा दिनांक",
+    "value": "11.02.2025"
+   },
+   {
+    "label": "पात्र राशि",
+    "value": "₹1,46,500.00"
+   },
+   {
+    "label": "मुहरों की संख्या",
+    "value": "3"
+   }
+  ],
+  "trap": "The disbursed amount is absent, leaving the eligible amount as a tempting false match."
+ },
+ {
+  "language": "hi",
+  "title": "गिरवी आभूषण ऋण वितरण ज्ञापन",
+  "layout": "E",
+  "labels": {
+   "carat": "कैरेट",
+   "gross": "कुल वजन",
+   "stones": "पत्थर/नग का वजन",
+   "net": "नेट वजन",
+   "loan": "लोन राशि"
+  },
+  "digits": "latin",
+  "carat_format": "{k}K",
+  "unit": "gms",
+  "weight_decimals": 2,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "प्रकरण सं.",
+    "value": "गिआ-9274"
+   },
+   {
+    "label": "शाखा संकेत",
+    "value": "शाखा-झम-42"
+   },
+   {
+    "label": "योजना",
+    "value": "सुनहरी सुविधा-6"
+   },
+   {
+    "label": "वार्षिक ब्याज दर",
+    "value": "11.75%"
+   },
+   {
+    "label": "आभूषणों की संख्या",
+    "value": "5"
+   },
+   {
+    "label": "वितरण दिनांक",
+    "value": "28/07/2025"
+   }
+  ],
+  "trap": "Two parallel columns can cause OCR to associate a label with the value in the opposite column."
+ },
+ {
+  "language": "mr",
+  "title": "तारण दागिन्यांची नोंद चिठ्ठी",
+  "layout": "B",
+  "labels": {
+   "carat": "शुद्धता",
+   "gross": "दागिन्यांचे एकूण वजन",
+   "stones": "घट",
+   "net": "निव्वळ वजन",
+   "loan": "दिलेले कर्ज"
+  },
+  "digits": "devanagari",
+  "carat_format": "{pct}%",
+  "unit": "ग्रॅम",
+  "weight_decimals": 2,
+  "money_format": "रु. {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "stones",
+  "noise": [
+   {
+    "label": "चिठ्ठी क्र.",
+    "value": "ताद-३८२"
+   },
+   {
+    "label": "नोंद दिनांक",
+    "value": "१५/०९/२०२५"
+   },
+   {
+    "label": "दागिन्यांचे वर्णन",
+    "value": "२ अंगठ्या, १ गोफ"
+   },
+   {
+    "label": "पुड्याचा क्रमांक",
+    "value": "पु-०५७"
+   },
+   {
+    "label": "मुदत",
+    "value": "६ महिने"
+   }
+  ],
+  "trap": "Percentage purity and an ungrouped rupee amount use Devanagari digits, while the deduction field is omitted."
+ },
+ {
+  "language": "hi",
+  "title": "सुनार का आभूषण परख प्रमाण पत्र",
+  "layout": "C",
+  "labels": {
+   "carat": "सोने का टंच",
+   "gross": "सकल भार",
+   "stones": "मीनाकारी व नग का भार",
+   "net": "खालिस सोने का भार",
+   "loan": "प्रदत्त ऋण (Loan Amount)"
+  },
+  "digits": "latin",
+  "carat_format": "{k} कैरेट / {fine}",
+  "unit": "g",
+  "weight_decimals": 3,
+  "money_format": "रु {plain}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "परख पंजी क्र.",
+    "value": "पप-7506"
+   },
+   {
+    "label": "जाँच की तारीख",
+    "value": "06-03-2025"
+   },
+   {
+    "label": "जेवर का प्रकार",
+    "value": "1 बाजूबंद, 2 झुमके"
+   },
+   {
+    "label": "परख शुल्क",
+    "value": "रु 450"
+   }
+  ],
+  "trap": "The purity cell contains two numbers, and the appraisal fee shares the loan's ungrouped currency format."
+ },
+ {
+  "language": "hi",
+  "title": "सोना गिरवी लेनदेन पत्रक",
+  "layout": "D",
+  "labels": {
+   "carat": "खरापन प्रतिशत",
+   "gross": "जेवर का कुल वजन",
+   "stones": "अन्य सामग्री की कटौती",
+   "net": "सोने का शुद्ध वजन",
+   "loan": "उधार दी गई राशि"
+  },
+  "digits": "latin",
+  "carat_format": "{pct}%",
+  "unit": "ग्राम",
+  "weight_decimals": 1,
+  "money_format": "{indian}/- रुपये",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "बही पृष्ठ",
+    "value": "128"
+   },
+   {
+    "label": "लेनदेन क्रमांक",
+    "value": "सग-4062"
+   },
+   {
+    "label": "जेवर विवरण",
+    "value": "1 हँसली, 2 बालियाँ"
+   },
+   {
+    "label": "छुड़ाने की अंतिम तारीख",
+    "value": "19/12/2025"
+   },
+   {
+    "label": "ब्याज प्रति माह",
+    "value": "1.25%"
+   }
+  ],
+  "trap": "The monthly interest and gold purity both appear as percentages in a paired-box form."
+ },
+ {
+  "language": "hi",
+  "title": "स्वर्ण ऋण सुपुर्दगी पत्रक",
+  "layout": "A",
+  "labels": {
+   "carat": "खरापन",
+   "gross": "कुल भार",
+   "stones": "नगों का भार",
+   "net": "सोने का शुद्ध भार",
+   "loan": "वितरित ऋण राशि"
+  },
+  "digits": "latin",
+  "carat_format": "{k} कैरेट ({fine})",
+  "unit": "ग्राम",
+  "weight_decimals": 3,
+  "money_format": "रु. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "पोटली क्रमांक",
+    "value": "सुप-4827"
+   },
+   {
+    "label": "दिनांक",
+    "value": "14/08/2025"
+   },
+   {
+    "label": "जेवर का विवरण",
+    "value": "2 कंगन, 1 गले की चेन"
+   },
+   {
+    "label": "बाज़ार मूल्य",
+    "value": "रु. 2,34,600/-"
+   },
+   {
+    "label": "अवधि",
+    "value": "12 माह"
+   }
+  ],
+  "trap": "The market value uses the same currency format as the disbursed loan."
+ },
+ {
+  "language": "hi",
+  "title": "जेवर गिरवी बही की प्रतिलिपि",
+  "layout": "B",
+  "labels": {
+   "carat": "टंच",
+   "gross": "जेवर का कुल वजन",
+   "stones": "कटौती",
+   "net": "बाकी सोने का वजन",
+   "loan": "दी गई रकम"
+  },
+  "digits": "devanagari",
+  "carat_format": "{pct}%",
+  "unit": "ग्रा.",
+  "weight_decimals": 1,
+  "money_format": "{indian} रुपये",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "बही पृष्ठ",
+    "value": "१७३"
+   },
+   {
+    "label": "रसीद क्र.",
+    "value": "गब-०८४२"
+   },
+   {
+    "label": "गिरवी की तारीख",
+    "value": "०७-११-२०२५"
+   },
+   {
+    "label": "मासिक ब्याज",
+    "value": "१.२५%"
+   },
+   {
+    "label": "जेवर",
+    "value": "३ अंगूठियाँ, १ हार"
+   }
+  ],
+  "trap": "Both purity and monthly interest appear as percentages in Devanagari digits."
+ },
+ {
+  "language": "mr",
+  "title": "सोन्याच्या दागिन्यांचे तारण खत",
+  "layout": "C",
+  "labels": {
+   "carat": "सोन्याचा कस",
+   "gross": "एकूण वजन",
+   "stones": "खड्यांचे वजन",
+   "net": "निव्वळ वजन",
+   "loan": "मंजूर कर्ज"
+  },
+  "digits": "latin",
+  "carat_format": "{k} कॅरेट",
+  "unit": "ग्रॅम",
+  "weight_decimals": 2,
+  "money_format": "रु. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "पिशवी क्रमांक",
+    "value": "तख-6319"
+   },
+   {
+    "label": "तारण दिनांक",
+    "value": "23/06/2025"
+   },
+   {
+    "label": "दागिन्यांचा तपशील",
+    "value": "2 बांगड्या, 1 मंगळसूत्र"
+   },
+   {
+    "label": "प्रति ग्रॅम दर",
+    "value": "रु. 6,480/-"
+   },
+   {
+    "label": "परतफेड मुदत",
+    "value": "9 महिने"
+   }
+  ],
+  "trap": "The per-gram rate resembles the loan amount printed separately below the table."
+ },
+ {
+  "language": "hi",
+  "title": "स्वर्ण आभूषण ऋण गणना प्रपत्र",
+  "layout": "D",
+  "labels": {
+   "carat": "शुद्धता",
+   "gross": "सकल वजन (Gross Wt)",
+   "stones": "पत्थर व मोती का वजन",
+   "net": "शुद्ध वजन (Net Wt)",
+   "loan": "स्वीकृत ऋण"
+  },
+  "digits": "latin",
+  "carat_format": "{k}K",
+  "unit": "gms",
+  "weight_decimals": 3,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "stones",
+  "noise": [
+   {
+    "label": "आवेदन सं.",
+    "value": "सग-92518"
+   },
+   {
+    "label": "शाखा संकेत",
+    "value": "शक-047"
+   },
+   {
+    "label": "योजना",
+    "value": "सुनहरी फसल योजना"
+   },
+   {
+    "label": "वार्षिक ब्याज दर",
+    "value": "10.75%"
+   }
+  ],
+  "trap": "The deduction box is absent and the two weight labels contain English abbreviations."
+ },
+ {
+  "language": "hi",
+  "title": "गहना जमा एवं अग्रिम भुगतान पर्ची",
+  "layout": "E",
+  "labels": {
+   "carat": "कैरेट",
+   "gross": "कुल वजन",
+   "stones": "नग की कटौती",
+   "net": "नेट वजन",
+   "loan": "अग्रिम दी गई राशि"
+  },
+  "digits": "latin",
+  "carat_format": "{k} कैरेट",
+  "unit": "gm",
+  "weight_decimals": 2,
+  "money_format": "रु {plain}",
+  "stones_zero": true,
+  "nil_word": "निल",
+  "missing": null,
+  "noise": [
+   {
+    "label": "जमा पर्ची नं.",
+    "value": "जप-3706"
+   },
+   {
+    "label": "जमा दिनांक",
+    "value": "19.09.2025"
+   },
+   {
+    "label": "सामान का ब्यौरा",
+    "value": "1 सादी चेन, 2 सादे कड़े"
+   },
+   {
+    "label": "वस्तुओं की संख्या",
+    "value": "3"
+   },
+   {
+    "label": "प्रोसेसिंग शुल्क",
+    "value": "रु 450"
+   }
+  ],
+  "trap": "The deduction is written as a word and the fee shares the loan's ungrouped currency format."
+ },
+ {
+  "language": "mr",
+  "title": "सुवर्ण कर्ज वाटप नोंदपत्र",
+  "layout": "B",
+  "labels": {
+   "carat": "शुद्धता",
+   "gross": "दागिन्यांचे एकूण वजन",
+   "stones": "खडे व मण्यांची घट",
+   "net": "सोन्याचे निव्वळ वजन",
+   "loan": "वाटप केलेली कर्ज रक्कम"
+  },
+  "digits": "devanagari",
+  "carat_format": "{fine}",
+  "unit": "ग्रॅम",
+  "weight_decimals": 3,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "नोंद क्र.",
+    "value": "सवा-२१८६"
+   },
+   {
+    "label": "वाटप दिनांक",
+    "value": "१२/१२/२०२५"
+   },
+   {
+    "label": "दागिन्यांचा प्रकार",
+    "value": "१ हार, २ कानातली, १ अंगठी"
+   },
+   {
+    "label": "वार्षिक व्याजदर",
+    "value": "११.५०%"
+   },
+   {
+    "label": "कर्ज कालावधी",
+    "value": "६ महिने"
+   }
+  ],
+  "trap": "Purity is a bare three-digit fineness value among several Devanagari numbers."
+ },
+ {
+  "language": "hi",
+  "title": "स्वर्ण बंधक पात्रता निर्धारण पत्र",
+  "layout": "C",
+  "labels": {
+   "carat": "सोने की शुद्धता (Purity)",
+   "gross": "सकल भार",
+   "stones": "अन्य धातु व नग का भार",
+   "net": "निवल भार",
+   "loan": "लोन राशि (Loan Amount)"
+  },
+  "digits": "latin",
+  "carat_format": "{k}K ({fine})",
+  "unit": "g",
+  "weight_decimals": 2,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "loan",
+  "noise": [
+   {
+    "label": "प्रकरण क्रमांक",
+    "value": "सपा-54791"
+   },
+   {
+    "label": "परीक्षण तिथि",
+    "value": "28-10-2025"
+   },
+   {
+    "label": "आभूषण विवरण",
+    "value": "1 जड़ाऊ हार, 2 झुमके"
+   },
+   {
+    "label": "पात्र राशि",
+    "value": "₹ 1,68,500"
+   }
+  ],
+  "trap": "The eligible amount is present even though the actual loan amount is omitted."
+ },
+ {
+  "language": "hi",
+  "title": "रहन जेवरात की जमा सनद",
+  "layout": "D",
+  "labels": {
+   "carat": "सोने का खरापन",
+   "gross": "जेवरात का कुल वजन",
+   "stones": "पत्थर/नग का वजन",
+   "net": "खालिस सोने का वजन",
+   "loan": "उधार दी गई रकम"
+  },
+  "digits": "latin",
+  "carat_format": "{pct}%",
+  "unit": "ग्रा.",
+  "weight_decimals": 1,
+  "money_format": "रु. {indian} मात्र",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "सनद नं.",
+    "value": "रज-8063"
+   },
+   {
+    "label": "रहन तारीख",
+    "value": "03/01/2026"
+   },
+   {
+    "label": "मियाद",
+    "value": "8 माह"
+   },
+   {
+    "label": "जेवरात की किस्म",
+    "value": "1 बाजूबंद, 2 बालियाँ"
+   },
+   {
+    "label": "पैकेट संकेत",
+    "value": "पक-361"
+   },
+   {
+    "label": "छुड़ाने की अंतिम तारीख",
+    "value": "03/09/2026"
+   }
+  ],
+  "trap": "Long traditional Hindi labels wrap inside narrow boxes above single-decimal values."
+ },
+ {
+  "language": "hi",
+  "title": "स्वर्ण आभूषण जमानत स्वीकार पत्र",
+  "layout": "A",
+  "labels": {
+   "carat": "सोने का खरापन",
+   "gross": "जेवरों का कुल वजन",
+   "stones": "नग आदि की कटौती",
+   "net": "सोने का शुद्ध वजन",
+   "loan": "मंजूर ऋण"
+  },
+  "digits": "latin",
+  "carat_format": "{k} कैरेट ({fine})",
+  "unit": "ग्राम",
+  "weight_decimals": 3,
+  "money_format": "रु. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "पैकेट क्र.",
+    "value": "सज-0472"
+   },
+   {
+    "label": "जमा दिनांक",
+    "value": "17/08/2025"
+   },
+   {
+    "label": "आभूषण विवरण",
+    "value": "2 कंगन, 1 अंगूठी"
+   },
+   {
+    "label": "बाज़ार मूल्य",
+    "value": "रु. 2,36,500/-"
+   },
+   {
+    "label": "अवधि",
+    "value": "9 माह"
+   }
+  ],
+  "trap": "The market value uses exactly the same currency formatting as the approved loan."
+ },
+ {
+  "language": "hi",
+  "title": "रहन चिट्ठी एवं ब्याज विवरण",
+  "layout": "B",
+  "labels": {
+   "carat": "टंच",
+   "gross": "मय नग कुल भार",
+   "stones": "नग का भार",
+   "net": "खालिस सोने का भार",
+   "loan": "उधार दी गई रकम"
+  },
+  "digits": "devanagari",
+  "carat_format": "{pct}%",
+  "unit": "ग्रा.",
+  "weight_decimals": 1,
+  "money_format": "{indian} रुपये",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "net",
+  "noise": [
+   {
+    "label": "चिट्ठी क्रमांक",
+    "value": "रच-०८३"
+   },
+   {
+    "label": "तारीख",
+    "value": "०६-११-२०२५"
+   },
+   {
+    "label": "माल का ब्योरा",
+    "value": "१ हार, २ बालियाँ"
+   },
+   {
+    "label": "मासिक ब्याज",
+    "value": "१.५ प्रतिशत"
+   }
+  ],
+  "trap": "The net gold weight is absent and all printed numbers use Devanagari digits."
+ },
+ {
+  "language": "mr",
+  "title": "सोने तारण व्यवहाराची पोच",
+  "layout": "C",
+  "labels": {
+   "carat": "सोन्याचा कस",
+   "gross": "एकूण वजन",
+   "stones": "खड्यांचे वजन",
+   "net": "निव्वळ वजन",
+   "loan": "दिलेली कर्ज रक्कम"
+  },
+  "digits": "latin",
+  "carat_format": "{k} कॅरेट",
+  "unit": "ग्रॅम",
+  "weight_decimals": 2,
+  "money_format": "रु. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "पुड्याचा क्रमांक",
+    "value": "सत-312"
+   },
+   {
+    "label": "व्यवहार दिनांक",
+    "value": "23/09/2025"
+   },
+   {
+    "label": "दागिन्यांचा तपशील",
+    "value": "2 बांगड्या, 1 मंगळसूत्र"
+   },
+   {
+    "label": "प्रति ग्रॅम दर",
+    "value": "रु. 6,840/-"
+   },
+   {
+    "label": "परतफेडीची मुदत",
+    "value": "12 महिने"
+   }
+  ],
+  "trap": "The per-gram rate and the disbursed amount both appear outside the weight table."
+ },
+ {
+  "language": "hi",
+  "title": "स्वर्ण ऋण निरीक्षण कार्ड",
+  "layout": "D",
+  "labels": {
+   "carat": "शुद्धता",
+   "gross": "सकल वजन (Gross Wt)",
+   "stones": "पत्थर एवं अन्य कटौती",
+   "net": "नेट वजन (Net Wt)",
+   "loan": "लोन राशि"
+  },
+  "digits": "latin",
+  "carat_format": "{k}K",
+  "unit": "gms",
+  "weight_decimals": 3,
+  "money_format": "₹{indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "शाखा संकेत",
+    "value": "सव-27"
+   },
+   {
+    "label": "निरीक्षण दिनांक",
+    "value": "04/12/2025"
+   },
+   {
+    "label": "योजना",
+    "value": "सुविधा चक्र-6"
+   },
+   {
+    "label": "वस्तुओं की संख्या",
+    "value": "4"
+   }
+  ],
+  "trap": "Bilingual labels occupy two lines inside adjacent form boxes."
+ },
+ {
+  "language": "hi",
+  "title": "आभूषण धरोहर की कच्ची रसीद",
+  "layout": "E",
+  "labels": {
+   "carat": "कैरेट",
+   "gross": "कुल तौल",
+   "stones": "नग की तौल",
+   "net": "साफ सोने की तौल",
+   "loan": "दी गई राशि"
+  },
+  "digits": "latin",
+  "carat_format": "{k} कैरेट",
+  "unit": "gm",
+  "weight_decimals": 2,
+  "money_format": "रु {plain}",
+  "stones_zero": true,
+  "nil_word": "शून्य",
+  "missing": null,
+  "noise": [
+   {
+    "label": "रसीद नं.",
+    "value": "धक-196"
+   },
+   {
+    "label": "जेवर का प्रकार",
+    "value": "1 सादी चेन, 2 छल्ले"
+   },
+   {
+    "label": "छुड़ाने की मियाद",
+    "value": "6 महीने"
+   },
+   {
+    "label": "लिखाई शुल्क",
+    "value": "रु 250"
+   }
+  ],
+  "trap": "A word replaces the stone deduction number and the writing fee resembles the loan amount."
+ },
+ {
+  "language": "mr",
+  "title": "दागिने गहाण व्यवहार नोंद उतारा",
+  "layout": "A",
+  "labels": {
+   "carat": "शुद्धता",
+   "gross": "दागिन्यांचे एकूण वजन",
+   "stones": "खडे व मण्यांची घट",
+   "net": "सोन्याचे निव्वळ वजन",
+   "loan": "मंजूर कर्ज"
+  },
+  "digits": "devanagari",
+  "carat_format": "{fine}",
+  "unit": "ग्रॅम",
+  "weight_decimals": 3,
+  "money_format": "रु. {indian}/-",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "नोंद क्र.",
+    "value": "दग-०५८"
+   },
+   {
+    "label": "नोंदणी दिनांक",
+    "value": "१४/०७/२०२५"
+   },
+   {
+    "label": "दागिन्यांची संख्या",
+    "value": "३"
+   },
+   {
+    "label": "वार्षिक व्याजदर",
+    "value": "११.७५ टक्के"
+   },
+   {
+    "label": "मुदत",
+    "value": "९ महिने"
+   }
+  ],
+  "trap": "Purity is a bare three-digit fineness number written in Devanagari."
+ },
+ {
+  "language": "hi",
+  "title": "सोने के जेवरों की परख तालिका",
+  "layout": "C",
+  "labels": {
+   "carat": "धातु की शुद्धता",
+   "gross": "सकल भार",
+   "stones": "अशुद्ध अंश की कटौती",
+   "net": "शुद्ध स्वर्ण भार",
+   "loan": "स्वीकृत ऋण राशि"
+  },
+  "digits": "latin",
+  "carat_format": "{k}K ({fine})",
+  "unit": "g",
+  "weight_decimals": 2,
+  "money_format": "₹ {indian}",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": "loan",
+  "noise": [
+   {
+    "label": "परख पर्ची क्र.",
+    "value": "पज-624"
+   },
+   {
+    "label": "परख दिनांक",
+    "value": "28-10-2025"
+   },
+   {
+    "label": "वस्तु विवरण",
+    "value": "1 बाजूबंद, 2 झुमके"
+   },
+   {
+    "label": "पात्र राशि",
+    "value": "₹ 1,84,000"
+   },
+   {
+    "label": "पैकेट संकेत",
+    "value": "क-39"
+   }
+  ],
+  "trap": "The eligible amount is present but the actual loan amount is missing."
+ },
+ {
+  "language": "hi",
+  "title": "गिरवी सोना अग्रिम भुगतान वाउचर",
+  "layout": "D",
+  "labels": {
+   "carat": "सोने की शुद्धता (Purity)",
+   "gross": "कुल वजन",
+   "stones": "नग व लाख का वजन",
+   "net": "वास्तविक स्वर्ण वजन",
+   "loan": "वितरित ऋण (Loan Amount)"
+  },
+  "digits": "latin",
+  "carat_format": "{pct}%",
+  "unit": "ग्राम",
+  "weight_decimals": 1,
+  "money_format": "रु. {indian}.00",
+  "stones_zero": false,
+  "nil_word": null,
+  "missing": null,
+  "noise": [
+   {
+    "label": "वाउचर क्रमांक",
+    "value": "अभ-0837"
+   },
+   {
+    "label": "भुगतान तिथि",
+    "value": "09/01/2026"
+   },
+   {
+    "label": "भुगतान माध्यम",
+    "value": "नकद"
+   },
+   {
+    "label": "आभूषण",
+    "value": "2 लाख भरे कड़े, 1 अंगूठी"
+   },
+   {
+    "label": "वार्षिक ब्याज दर",
+    "value": "13.5%"
+   },
+   {
+    "label": "किस्तों की संख्या",
+    "value": "12"
+   }
+  ],
+  "trap": "Both the purity and annual interest rate are decimal percentages in the boxed form."
+ }
+]
