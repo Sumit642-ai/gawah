@@ -199,4 +199,18 @@
     <string name="rt_parts">பகுதிகள்</string>
     <string name="rt_failed">சோதனைப் பேப்பர்களைத் திறக்க முடியவில்லை.</string>
     <string name="lang_choose">மொழியைத் தேர்ந்தெடுங்கள்</string>
+    <string name="lock_title_a">உங்கள் பதிவு</string>
+    <string name="lock_title_b">பூட்டப்பட்டுள்ளது.</string>
+    <string name="lock_line">உங்களால் மட்டுமே Gawah-ஐத் திறக்க முடியும். உங்கள் கைரேகை, முகம் அல்லது ஃபோன் PIN-ஐப் பயன்படுத்துங்கள்.</string>
+    <string name="lock_unlock">பூட்டைத் திறக்கவும்</string>
+    <string name="lock_prompt_open">Gawah-ஐத் திறக்கவும்</string>
+    <string name="lock_prompt_on">ஆப் பூட்டை ஆன் செய்யவும்</string>
+    <string name="lock_prompt_line">உங்கள் கைரேகை, முகம் அல்லது ஃபோன் PIN-ஐப் பயன்படுத்துங்கள்</string>
+    <string name="lock_use_pin">PIN-ஐப் பயன்படுத்தவும்</string>
+    <string name="lock_off">ஆப் பூட்டு: ஆஃப்</string>
+    <string name="lock_on">ஆப் பூட்டு: ஆன்</string>
+    <string name="lock_need_screen_lock">முதலில் உங்கள் ஃபோனில் திரைப் பூட்டை அமைக்கவும். பூட்டிய நிலையில் இருக்க Gawah அதைப் பயன்படுத்துகிறது.</string>
+    <string name="lock_turned_on">ஆப் பூட்டு ஆனில் உள்ளது. Gawah உங்கள் கைரேகை, முகம் அல்லது PIN-ஐக் கேட்கும்.</string>
+    <string name="lock_turned_off">ஆப் பூட்டு ஆஃபில் உள்ளது.</string>
+    <string name="lock_removed">இந்த ஃபோனில் இப்போது திரைப் பூட்டு இல்லை, அதனால் ஆப் பூட்டு ஆஃப் செய்யப்பட்டது.</string>
 </resources>

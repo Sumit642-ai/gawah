@@ -64,6 +64,7 @@ fun GawahApp(
     blur: Pair<Boolean, Boolean>,
     onToggleBlur: () -> Unit,
     debugScreen: String? = null,
+    lock: LockUi = LockUi(),
 ) {
     val nav = rememberNavController()
     val model: GawahModel = viewModel()
@@ -117,6 +118,7 @@ fun GawahApp(
                 saveState = model.saveState,
                 onDelete = model::deleteRecord,
                 onUndoDelete = model::undoDelete,
+                lock = lock,
             )
         }
         composable(Routes.CAPTURE) { entry ->

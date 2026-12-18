@@ -65,12 +65,14 @@ app/src/main/java/com/gawah/app/
     ReadTest.kt     Scores the reading test (correct / wrong / not read)
     OcrDump.kt      Saves what the text recogniser saw (debug builds), so the reader can be re-run on a computer
     Format.kt       Grams, Indian digit grouping (1,50,000), rupees
+    LockTimer.kt    When the app lock closes again (after 30 s away)
   data/        Room database: the one home record, and its photos in app-private storage
   ui/
     GawahApp.kt     Navigation between the screens
     GawahModel.kt   Screen state: the record draft, what was read, the confirmed paper, the result
     Platform.kt     On-phone text recognition (ML Kit, bundled model), images, text-to-speech
-    screens/        Home, Record, Scan, Confirm, Result, Next, the hidden reading test
+    PhoneUnlock.kt  App lock: asks for the phone's own fingerprint, face or PIN
+    screens/        Home, Record, Scan, Confirm, Result, Next, Lock, the hidden reading test
     parts/          Glass surfaces, buttons, number wheel, language switch and list
     theme/          Colours, type (Hind, Tiro Devanagari Hindi), motion, the eight languages
 app/src/main/res/values-*/strings.xml   The words of each language
@@ -79,6 +81,7 @@ app/src/main/res/values-*/strings.xml   The words of each language
 - One activity, Jetpack Compose and Navigation Compose. CameraX for the camera.
 - Text recognition runs on the phone with ML Kit's **bundled** Latin model: nothing is downloaded, nothing is sent.
 - The reader pairs each label (Purity / Karat / Fineness, Gross wt, Stone wt / Deduction / Less, Net wt, Loan amount / Sanctioned) with the value on its right, or below it in a table or a form box. It accepts `g`, `gm`, `gms`, `grams`, `Rs`, `Rs.`, `₹`, `INR`, `1,50,000`, `/-`, and purity as `22K`, `916` or `91.6%`. It fixes O/0, l/1 and S/5 only inside numbers. When two readings are possible it leaves the entry **not read**: a wrong value is worse than a missing one.
+- App lock (off until you turn it on, on the Record screen): Gawah opens only after the phone's own fingerprint, face, PIN, pattern or password. It uses Android's built-in prompt (`BiometricPrompt`, and the screen-lock page on Android 8), so Gawah never sees or stores a fingerprint or PIN, and there is no account or password to forget. It locks when Gawah is opened and after 30 seconds away. Turning it on needs one good unlock first; if the phone's screen lock is later removed, the app lock turns itself off so nobody is locked out of their own record. With the lock on, Android 13+ shows a blank card for Gawah in recent apps.
 - Voice: Android text-to-speech in the chosen language (hi-IN, ta-IN and so on). The bars move only while it is really speaking. If the phone has no voice for the language, one line says so, and tapping it opens the phone's voice settings.
 
 ## Test results
@@ -176,6 +179,7 @@ Not tested by CI: a real camera, the torch, the gallery picker, spoken voice, Ta
 - The APK has no network permission.
 - `android:allowBackup="false"`. No analytics, ads or accounts.
 - Photos and the record stay in the app's private storage on the phone.
+- Optional app lock with the phone's own fingerprint, face or PIN. No login, no password stored by Gawah.
 - Every certificate in this repo is made up and marked "Sample, not a real document". No real lender, person or paper.
 
 ## Open-source libraries and licenses

@@ -199,4 +199,18 @@
     <string name="rt_failed">పరీక్ష కాగితాలు తెరవడం కుదరలేదు.</string>
     <string name="lang_choose">భాష ఎంచుకోండి</string>
     <string name="effect_line">దీని వల్ల మీరు గరిష్ఠంగా తీసుకోగల రుణ మొత్తం %1$s తగ్గవచ్చు (22 క్యారెట్, గ్రాముకు %2$s చొప్పున).</string>
+    <string name="lock_title_a">మీ రికార్డు</string>
+    <string name="lock_title_b">లాక్ అయి ఉంది.</string>
+    <string name="lock_line">Gawahను మీరు మాత్రమే తెరవగలరు. మీ వేలిముద్ర, ముఖం లేదా ఫోన్ PIN ఉపయోగించండి.</string>
+    <string name="lock_unlock">అన్‌లాక్ చేయండి</string>
+    <string name="lock_prompt_open">Gawah తెరవండి</string>
+    <string name="lock_prompt_on">యాప్ లాక్ ఆన్ చేయండి</string>
+    <string name="lock_prompt_line">మీ వేలిముద్ర, ముఖం లేదా ఫోన్ PIN ఉపయోగించండి</string>
+    <string name="lock_use_pin">PIN ఉపయోగించండి</string>
+    <string name="lock_off">యాప్ లాక్: ఆఫ్</string>
+    <string name="lock_on">యాప్ లాక్: ఆన్</string>
+    <string name="lock_need_screen_lock">ముందుగా మీ ఫోన్‌లో స్క్రీన్ లాక్ సెట్ చేయండి. లాక్‌లో ఉండటానికి Gawah దాన్ని ఉపయోగిస్తుంది.</string>
+    <string name="lock_turned_on">యాప్ లాక్ ఆన్‌లో ఉంది. Gawah మీ వేలిముద్ర, ముఖం లేదా PIN అడుగుతుంది.</string>
+    <string name="lock_turned_off">యాప్ లాక్ ఆఫ్‌లో ఉంది.</string>
+    <string name="lock_removed">ఈ ఫోన్‌లో ఇప్పుడు స్క్రీన్ లాక్ లేదు, కాబట్టి యాప్ లాక్ ఆఫ్ చేయబడింది.</string>
 </resources>

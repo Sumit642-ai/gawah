@@ -199,4 +199,18 @@
     <string name="rt_parts">भाग</string>
     <string name="rt_failed">चाचणीचे कागद उघडता आले नाहीत.</string>
     <string name="lang_choose">भाषा निवडा</string>
+    <string name="lock_title_a">तुमची नोंद</string>
+    <string name="lock_title_b">लॉक आहे.</string>
+    <string name="lock_line">फक्त तुम्हीच गवाह उघडू शकता. तुमच्या बोटाचा ठसा, चेहरा किंवा फोनचा पिन वापरा.</string>
+    <string name="lock_unlock">अनलॉक करा</string>
+    <string name="lock_prompt_open">गवाह उघडा</string>
+    <string name="lock_prompt_on">ॲप लॉक चालू करा</string>
+    <string name="lock_prompt_line">तुमच्या बोटाचा ठसा, चेहरा किंवा फोनचा पिन वापरा</string>
+    <string name="lock_use_pin">पिन वापरा</string>
+    <string name="lock_off">ॲप लॉक: बंद</string>
+    <string name="lock_on">ॲप लॉक: चालू</string>
+    <string name="lock_need_screen_lock">आधी तुमच्या फोनवर स्क्रीन लॉक लावा. गवाह लॉक राहण्यासाठी त्याचा वापर करते.</string>
+    <string name="lock_turned_on">ॲप लॉक चालू आहे. गवाह तुमच्या बोटाचा ठसा, चेहरा किंवा पिन मागेल.</string>
+    <string name="lock_turned_off">ॲप लॉक बंद आहे.</string>
+    <string name="lock_removed">या फोनवर आता स्क्रीन लॉक नाही, म्हणून ॲप लॉक बंद करण्यात आले.</string>
 </resources>

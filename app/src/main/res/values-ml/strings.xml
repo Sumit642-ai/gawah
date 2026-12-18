@@ -199,4 +199,18 @@
     <string name="rt_failed">ടെസ്റ്റ് പേപ്പറുകൾ തുറക്കാൻ പറ്റിയില്ല.</string>
     <string name="lang_choose">ഭാഷ തിരഞ്ഞെടുക്കുക</string>
     <string name="scan_hold">അത് നിരപ്പായി പിടിക്കുക.</string>
+    <string name="lock_title_a">നിങ്ങളുടെ രേഖ</string>
+    <string name="lock_title_b">ലോക്ക് ചെയ്തിരിക്കുന്നു.</string>
+    <string name="lock_line">നിങ്ങൾക്ക് മാത്രമേ Gawah തുറക്കാൻ കഴിയൂ. നിങ്ങളുടെ വിരലടയാളമോ മുഖമോ ഫോണിന്റെ പിൻ നമ്പറോ ഉപയോഗിക്കുക.</string>
+    <string name="lock_unlock">അൺലോക്ക് ചെയ്യുക</string>
+    <string name="lock_prompt_open">Gawah തുറക്കുക</string>
+    <string name="lock_prompt_on">ആപ്പ് ലോക്ക് ഓണാക്കുക</string>
+    <string name="lock_prompt_line">നിങ്ങളുടെ വിരലടയാളമോ മുഖമോ ഫോണിന്റെ പിൻ നമ്പറോ ഉപയോഗിക്കുക</string>
+    <string name="lock_use_pin">പിൻ ഉപയോഗിക്കുക</string>
+    <string name="lock_off">ആപ്പ് ലോക്ക്: ഓഫ്</string>
+    <string name="lock_on">ആപ്പ് ലോക്ക്: ഓൺ</string>
+    <string name="lock_need_screen_lock">ആദ്യം നിങ്ങളുടെ ഫോണിൽ സ്ക്രീൻ ലോക്ക് സജ്ജമാക്കുക. ലോക്ക് ആയി തുടരാൻ Gawah അത് ഉപയോഗിക്കുന്നു.</string>
+    <string name="lock_turned_on">ആപ്പ് ലോക്ക് ഓണാണ്. Gawah നിങ്ങളുടെ വിരലടയാളമോ മുഖമോ പിൻ നമ്പറോ ചോദിക്കും.</string>
+    <string name="lock_turned_off">ആപ്പ് ലോക്ക് ഓഫാണ്.</string>
+    <string name="lock_removed">ഈ ഫോണിൽ ഇപ്പോൾ സ്ക്രീൻ ലോക്ക് ഇല്ല, അതിനാൽ ആപ്പ് ലോക്ക് ഓഫാക്കി.</string>
 </resources>

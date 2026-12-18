@@ -214,4 +214,18 @@
     <string name="rt_parts">पुर्ज़े</string>
     <string name="rt_failed">जाँच के काग़ज़ नहीं खुले।</string>
     <string name="lang_choose">भाषा चुनें</string>
+    <string name="lock_title_a">आपका रिकॉर्ड</string>
+    <string name="lock_title_b">बंद है।</string>
+    <string name="lock_line">गवाह सिर्फ़ आप खोल सकते हैं। अपनी उँगली की छाप, चेहरा या फ़ोन का PIN लगाएँ।</string>
+    <string name="lock_unlock">खोलें</string>
+    <string name="lock_prompt_open">गवाह खोलें</string>
+    <string name="lock_prompt_on">ऐप लॉक चालू करें</string>
+    <string name="lock_prompt_line">उँगली की छाप, चेहरा या फ़ोन का PIN लगाएँ</string>
+    <string name="lock_use_pin">PIN लगाएँ</string>
+    <string name="lock_off">ऐप लॉक: बंद</string>
+    <string name="lock_on">ऐप लॉक: चालू</string>
+    <string name="lock_need_screen_lock">पहले अपने फ़ोन में स्क्रीन लॉक लगाएँ। गवाह उसी से बंद रहता है।</string>
+    <string name="lock_turned_on">ऐप लॉक चालू है। गवाह खुलने पर उँगली की छाप, चेहरा या PIN माँगेगा।</string>
+    <string name="lock_turned_off">ऐप लॉक बंद है।</string>
+    <string name="lock_removed">इस फ़ोन में अब स्क्रीन लॉक नहीं है, इसलिए ऐप लॉक बंद कर दिया गया।</string>
 </resources>

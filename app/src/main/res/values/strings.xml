@@ -226,4 +226,18 @@
     <string name="rt_parts">Parts</string>
     <string name="rt_failed">Could not open the test papers.</string>
     <string name="lang_choose">Choose a language</string>
+    <string name="lock_title_a">Your record</string>
+    <string name="lock_title_b">is locked.</string>
+    <string name="lock_line">Only you can open Gawah. Use your fingerprint, face or phone PIN.</string>
+    <string name="lock_unlock">Unlock</string>
+    <string name="lock_prompt_open">Open Gawah</string>
+    <string name="lock_prompt_on">Turn on app lock</string>
+    <string name="lock_prompt_line">Use your fingerprint, face or phone PIN</string>
+    <string name="lock_use_pin">Use PIN</string>
+    <string name="lock_off">App lock: Off</string>
+    <string name="lock_on">App lock: On</string>
+    <string name="lock_need_screen_lock">Set a screen lock on your phone first. Gawah uses it to stay locked.</string>
+    <string name="lock_turned_on">App lock is on. Gawah will ask for your fingerprint, face or PIN.</string>
+    <string name="lock_turned_off">App lock is off.</string>
+    <string name="lock_removed">This phone has no screen lock now, so app lock was turned off.</string>
 </resources>

@@ -199,4 +199,18 @@
     <string name="lang_choose">ভাষা বেছে নিন</string>
     <string name="big_unknown">তুলনা করা যায়নি</string>
     <string name="ask_none_cant">জিজ্ঞাসা করার মতো স্পষ্ট কিছু নেই। কিছু এন্ট্রি তুলনা করা যায়নি।</string>
+    <string name="lock_title_a">আপনার রেকর্ড</string>
+    <string name="lock_title_b">লক করা আছে।</string>
+    <string name="lock_line">শুধু আপনিই Gawah খুলতে পারবেন। আপনার আঙুলের ছাপ, মুখ বা ফোনের পিন ব্যবহার করুন।</string>
+    <string name="lock_unlock">আনলক করুন</string>
+    <string name="lock_prompt_open">Gawah খুলুন</string>
+    <string name="lock_prompt_on">অ্যাপ লক চালু করুন</string>
+    <string name="lock_prompt_line">আপনার আঙুলের ছাপ, মুখ বা ফোনের পিন ব্যবহার করুন</string>
+    <string name="lock_use_pin">পিন ব্যবহার করুন</string>
+    <string name="lock_off">অ্যাপ লক: বন্ধ</string>
+    <string name="lock_on">অ্যাপ লক: চালু</string>
+    <string name="lock_need_screen_lock">আগে আপনার ফোনে স্ক্রিন লক সেট করুন। Gawah লক থাকার জন্য এটি ব্যবহার করে।</string>
+    <string name="lock_turned_on">অ্যাপ লক চালু আছে। Gawah আপনার আঙুলের ছাপ, মুখ বা পিন চাইবে।</string>
+    <string name="lock_turned_off">অ্যাপ লক বন্ধ আছে।</string>
+    <string name="lock_removed">এই ফোনে এখন কোনো স্ক্রিন লক নেই, তাই অ্যাপ লক বন্ধ করে দেওয়া হয়েছে।</string>
 </resources>

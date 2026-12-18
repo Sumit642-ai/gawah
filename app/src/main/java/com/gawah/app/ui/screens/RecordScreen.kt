@@ -9,6 +9,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -82,6 +84,7 @@ fun rememberPhoto(path: String?): ImageBitmap? {
     return bmp
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun RecordScreen(
     draft: RecordDraft,
@@ -96,7 +99,10 @@ fun RecordScreen(
     saveState: com.gawah.app.ui.GawahModel.SaveState,
     onDelete: () -> Unit,
     onUndoDelete: () -> Unit,
+    lock: com.gawah.app.ui.LockUi = com.gawah.app.ui.LockUi(),
 ) {
+    // A note about the app lock is shown while this screen is open, then forgotten.
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { lock.onNoteSeen() } }
     val photo = rememberPhoto(draft.photoPath)
     val hallmark = rememberPhoto(draft.hallmarkPath)
     val justSaved = saveState == com.gawah.app.ui.GawahModel.SaveState.Saved
@@ -158,8 +164,19 @@ fun RecordScreen(
                         modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, textAlign = TextAlign.Center,
                     )
                 }
-                if (saved != null && !justSaved) {
-                    GlassPill(stringResource(R.string.record_delete), onClick = onDelete, modifier = Modifier.align(Alignment.CenterHorizontally))
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    GlassPill(stringResource(if (lock.on) R.string.lock_on else R.string.lock_off), onClick = lock.onToggle)
+                    if (saved != null && !justSaved) GlassPill(stringResource(R.string.record_delete), onClick = onDelete)
+                }
+                if (lock.note != null) {
+                    Text(
+                        stringResource(lock.note), style = Type.Small,
+                        modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, textAlign = TextAlign.Center,
+                    )
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     GlassButton(

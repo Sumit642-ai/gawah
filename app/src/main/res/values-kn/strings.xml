@@ -199,4 +199,18 @@
     <string name="rt_parts">ಭಾಗಗಳು</string>
     <string name="rt_failed">ಟೆಸ್ಟ್ ಕಾಗದಗಳು ತೆರೆಯಲಿಲ್ಲ.</string>
     <string name="lang_choose">ಭಾಷೆ ಆರಿಸಿ</string>
+    <string name="lock_title_a">ನಿಮ್ಮ ದಾಖಲೆ</string>
+    <string name="lock_title_b">ಲಾಕ್ ಆಗಿದೆ.</string>
+    <string name="lock_line">ನೀವು ಮಾತ್ರ ಗವಾಹ್ ತೆರೆಯಬಹುದು. ನಿಮ್ಮ ಬೆರಳಚ್ಚು, ಮುಖ ಅಥವಾ ಫೋನ್ ಪಿನ್ ಬಳಸಿ.</string>
+    <string name="lock_unlock">ಅನ್‌ಲಾಕ್ ಮಾಡಿ</string>
+    <string name="lock_prompt_open">ಗವಾಹ್ ತೆರೆಯಿರಿ</string>
+    <string name="lock_prompt_on">ಆ್ಯಪ್ ಲಾಕ್ ಆನ್ ಮಾಡಿ</string>
+    <string name="lock_prompt_line">ನಿಮ್ಮ ಬೆರಳಚ್ಚು, ಮುಖ ಅಥವಾ ಫೋನ್ ಪಿನ್ ಬಳಸಿ</string>
+    <string name="lock_use_pin">ಪಿನ್ ಬಳಸಿ</string>
+    <string name="lock_off">ಆ್ಯಪ್ ಲಾಕ್: ಆಫ್</string>
+    <string name="lock_on">ಆ್ಯಪ್ ಲಾಕ್: ಆನ್</string>
+    <string name="lock_need_screen_lock">ಮೊದಲು ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಸ್ಕ್ರೀನ್ ಲಾಕ್ ಹೊಂದಿಸಿ. ಲಾಕ್ ಆಗಿ ಉಳಿಯಲು ಗವಾಹ್ ಅದನ್ನು ಬಳಸುತ್ತದೆ.</string>
+    <string name="lock_turned_on">ಆ್ಯಪ್ ಲಾಕ್ ಆನ್ ಆಗಿದೆ. ಗವಾಹ್ ನಿಮ್ಮ ಬೆರಳಚ್ಚು, ಮುಖ ಅಥವಾ ಪಿನ್ ಕೇಳುತ್ತದೆ.</string>
+    <string name="lock_turned_off">ಆ್ಯಪ್ ಲಾಕ್ ಆಫ್ ಆಗಿದೆ.</string>
+    <string name="lock_removed">ಈ ಫೋನ್‌ನಲ್ಲಿ ಈಗ ಸ್ಕ್ರೀನ್ ಲಾಕ್ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಆ್ಯಪ್ ಲಾಕ್ ಆಫ್ ಮಾಡಲಾಗಿದೆ.</string>
 </resources>
