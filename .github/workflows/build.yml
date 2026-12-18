@@ -105,8 +105,8 @@ jobs:
             --out gawah-phone.apk phone-aligned.apk
           run "verify" "$BT/apksigner" verify --print-certs gawah-phone.apk
           # Same certificate as the full APK, so either installs over the other.
-          A=$("$BT/apksigner" verify --print-certs gawah.apk | grep "certificate SHA-256" | sort -u)
-          B=$("$BT/apksigner" verify --print-certs gawah-phone.apk | grep "certificate SHA-256" | sort -u)
+          A=$("$BT/apksigner" verify --print-certs gawah.apk | grep "certificate SHA-256" | grep -oE "[0-9a-f]{64}" | sort -u)
+          B=$("$BT/apksigner" verify --print-certs gawah-phone.apk | grep "certificate SHA-256" | grep -oE "[0-9a-f]{64}" | sort -u)
           if [ -z "$A" ] || [ "$A" != "$B" ]; then echo "::error title=Phone APK::certificates differ: [$A] [$B]"; exit 1; fi
           if "$BT/aapt2" dump permissions gawah-phone.apk | grep -E "android.permission.(INTERNET|ACCESS_NETWORK_STATE)"; then
             echo "::error::The phone APK asks for network access."; exit 1
