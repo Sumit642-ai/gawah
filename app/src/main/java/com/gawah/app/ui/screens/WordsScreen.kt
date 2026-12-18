@@ -65,7 +65,11 @@ fun WordsScreen(
 ) {
     // Which word is being read, so only its button says "Stop".
     var saying by rememberSaveable { mutableStateOf<String?>(null) }
-    if (!speaking && saying != null) saying = null
+    // Forget the word when the voice has stopped. The voice starts a moment after a tap (and when
+    // switching words it stops first), so wait briefly: if it starts again, this is cancelled.
+    androidx.compose.runtime.LaunchedEffect(speaking) {
+        if (!speaking) { kotlinx.coroutines.delay(800); saying = null }
+    }
     Room(background = {}) {
         Column(
             Modifier
