@@ -12,7 +12,7 @@ When gold is pledged, the lender writes down its purity (carat), its weights and
 
 ## Install
 
-**Version 1.0:** open the [latest release](https://github.com/Sumit642-ai/gawah/releases/latest) on an Android phone (Android 8 or newer) and tap the `.apk` file. Android will ask to allow installs from the browser once. (Until version 1.0 is out, use the latest test build below.)
+**Version 1.0:** open the [latest release](https://github.com/Sumit642-ai/gawah/releases/latest) on an Android phone (Android 8 or newer) and tap the `.apk` file. Android will ask to allow installs from the browser once.
 
 **Latest test build:** `https://github.com/Sumit642-ai/gawah/releases/download/dev-latest/gawah.apk` (every push to `main` replaces it).
 
