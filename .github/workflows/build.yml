@@ -86,21 +86,33 @@ jobs:
           # The text reader's engine is copied for four kinds of processor. Phones use ARM; the two
           # x86 copies are only for PC emulators. Same app, same code, about 23 MB smaller.
           BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          # Each stage reports its own failure as an annotation, readable without the full log.
+          run() {
+            local name="$1"; shift
+            if ! "$@" > stage.log 2>&1; then
+              echo "::error title=Phone APK failed at: $name::$(tail -8 stage.log | sed ':a;N;$!ba;s/\n/%0A/g')"
+              exit 1
+            fi
+            cat stage.log
+          }
           cp gawah.apk phone-unaligned.apk
-          zip -q -d phone-unaligned.apk 'lib/x86/*' 'lib/x86_64/*'
-          "$BT/zipalign" -P 16 -f 4 phone-unaligned.apk phone-aligned.apk || "$BT/zipalign" -p -f 4 phone-unaligned.apk phone-aligned.apk
-          "$BT/apksigner" sign --ks keystore/gawah-test.p12 --ks-type pkcs12 \
+          run "remove x86" zip -d phone-unaligned.apk 'lib/x86/*' 'lib/x86_64/*'
+          if ! "$BT/zipalign" -P 16 -f 4 phone-unaligned.apk phone-aligned.apk > stage.log 2>&1; then
+            run "zipalign" "$BT/zipalign" -p -f 4 phone-unaligned.apk phone-aligned.apk
+          fi
+          run "sign" "$BT/apksigner" sign --ks keystore/gawah-test.p12 --ks-type pkcs12 \
             --ks-pass pass:gawah-test-only --key-pass pass:gawah-test-only --ks-key-alias gawahtest \
             --out gawah-phone.apk phone-aligned.apk
-          "$BT/apksigner" verify --print-certs gawah-phone.apk
-          "$BT/zipalign" -c -P 16 4 gawah-phone.apk || "$BT/zipalign" -c -p 4 gawah-phone.apk
+          run "verify" "$BT/apksigner" verify --print-certs gawah-phone.apk
           # Same certificate as the full APK, so either installs over the other.
-          [ "$("$BT/apksigner" verify --print-certs gawah.apk | grep SHA-256)" = "$("$BT/apksigner" verify --print-certs gawah-phone.apk | grep SHA-256)" ]
+          A=$("$BT/apksigner" verify --print-certs gawah.apk | grep "certificate SHA-256" | sort -u)
+          B=$("$BT/apksigner" verify --print-certs gawah-phone.apk | grep "certificate SHA-256" | sort -u)
+          if [ -z "$A" ] || [ "$A" != "$B" ]; then echo "::error title=Phone APK::certificates differ: [$A] [$B]"; exit 1; fi
           if "$BT/aapt2" dump permissions gawah-phone.apk | grep -E "android.permission.(INTERNET|ACCESS_NETWORK_STATE)"; then
             echo "::error::The phone APK asks for network access."; exit 1
           fi
-          unzip -l gawah-phone.apk | grep -c "^.*lib/arm" 
           if unzip -l gawah-phone.apk | grep -q "lib/x86"; then echo "::error::x86 libraries left in"; exit 1; fi
+          if ! unzip -l gawah-phone.apk | grep -q "lib/arm64-v8a/"; then echo "::error::arm64 libraries missing"; exit 1; fi
           ls -l gawah.apk gawah-phone.apk
           echo "::notice title=APK sizes::full $(du -m gawah.apk | cut -f1) MB, phone-only $(du -m gawah-phone.apk | cut -f1) MB"
 
