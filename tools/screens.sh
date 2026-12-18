@@ -22,21 +22,29 @@ rotate 0
 # In Hindi and Marathi the sample is a Hindi paper: both readers load their models, so wait longer.
 # Waits until the app logs "read N of 5" after it was opened (up to 150 s), then lets the screen
 # settle. A fixed wait was too short on a cold start of the emulator.
-read_done() { adb logcat -d -T "$SINCE" -s Gawah:I 2>/dev/null | grep -q "read [0-9] of"; }
+# If the log can't be read this way, it falls back to the old fixed waits for the rest of the run.
+POLL=1
+read_done() { [ -n "$SINCE" ] && adb logcat -d -T "$SINCE" -s Gawah:I 2>/dev/null | grep -q "read [0-9] of"; }
 wait_for() {
   case "$1" in
     scan|confirm|confirm-*|result)
-      local t=0
-      until read_done || [ $t -ge 150 ]; do sleep 3; t=$((t + 3)); done
-      [ $t -ge 150 ] && echo "warning: $1 $2 not read after 150 s"
-      sleep 6 ;;
+      if [ "$POLL" = 1 ]; then
+        local t=0
+        until read_done || [ $t -ge 150 ]; do sleep 3; t=$((t + 3)); done
+        if [ $t -ge 150 ]; then echo "warning: $1 $2 not seen read after 150 s; fixed waits from now on"; POLL=0; fi
+        sleep 6
+      else
+        case "$2" in hi|mr) sleep 100 ;; *) sleep 50 ;; esac
+      fi ;;
     *) sleep 6 ;;
   esac
 }
 open_screen() { # screen lang
   local extra=""
   [ "$1" != home ] && extra="--es gawah.screen $1"
-  SINCE=$(adb shell date +'%m-%d %H:%M:%S.000' | tr -d '\r')
+  # Quoted for the phone's shell too: the format has a space in it.
+  SINCE=$(adb shell "date +'%m-%d %H:%M:%S.000'" | tr -d '\r')
+  echo "open $1 $2 at [$SINCE]"
   adb shell am start -S -W -n $PKG/.MainActivity $extra --es gawah.lang "$2" >/dev/null
   wait_for "$1" "$2"
 }
