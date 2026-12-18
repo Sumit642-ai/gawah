@@ -19,12 +19,18 @@ rotate() { adb shell wm user-rotation lock "$1" >/dev/null 2>&1 || adb shell set
 rotate 0
 
 # Screens that read the sample paper need time: the reader loads its model on each fresh start.
-wait_for() { case "$1" in scan|confirm|result) sleep 40 ;; *) sleep 6 ;; esac; }
+# In Hindi and Marathi the sample is a Hindi paper: both readers load their models, so wait longer.
+wait_for() {
+  case "$1" in
+    scan|confirm|result) case "$2" in hi|mr) sleep 100 ;; *) sleep 40 ;; esac ;;
+    *) sleep 6 ;;
+  esac
+}
 open_screen() { # screen lang
   local extra=""
   [ "$1" != home ] && extra="--es gawah.screen $1"
   adb shell am start -S -W -n $PKG/.MainActivity $extra --es gawah.lang "$2" >/dev/null
-  wait_for "$1"
+  wait_for "$1" "$2"
 }
 shot() { adb exec-out screencap -p > "shots/$1.png"; echo "saved shots/$1.png"; }
 crashes() { adb logcat -d -s AndroidRuntime:E | grep -c "FATAL EXCEPTION" || true; }
