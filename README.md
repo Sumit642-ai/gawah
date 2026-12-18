@@ -29,6 +29,8 @@ Taken on an Android emulator in CI with the bundled sample (`.github/workflows/s
 | <img src="docs/screens/confirm.png" width="240"> | <img src="docs/screens/result.png" width="240"> | <img src="docs/screens/next.png" width="240"> |
 | **Result in Hindi** | **Reading test (hidden)** | **App icon** |
 | <img src="docs/screens/result-hindi.png" width="240"> | <img src="docs/screens/readtest.png" width="240"> | <img src="docs/screens/icon.png" width="240"> |
+| **A Hindi paper, read on the phone** | **Words on your paper** | **App lock** |
+| <img src="docs/screens/scan-hindi.png" width="240"> | <img src="docs/screens/words.png" width="240"> | <img src="docs/screens/lock.png" width="240"> |
 
 **Home in six more languages** (Marathi, Bengali, Tamil, Telugu, Kannada, Malayalam). The switch keeps English one tap away; **अA** opens the full list.
 
