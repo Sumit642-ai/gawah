@@ -12,7 +12,7 @@ When gold is pledged, the lender writes down its purity (carat), its weights and
 
 ## Install
 
-**Version 1.0:** open the [latest release](https://github.com/Sumit642-ai/gawah/releases/latest) on an Android phone (Android 8 or newer) and tap the `.apk` file. Android will ask to allow installs from the browser once.
+**Version 1.0:** open the [latest release](https://github.com/Sumit642-ai/gawah/releases/latest) on an Android phone (Android 8 or newer) and tap the `.apk` file. Android will ask to allow installs from the browser once. (Until version 1.0 is out, use the latest test build below.)
 
 **Latest test build:** `https://github.com/Sumit642-ai/gawah/releases/download/dev-latest/gawah.apk` (every push to `main` replaces it).
 
@@ -97,38 +97,41 @@ app/src/main/res/values-*/strings.xml   The words of each language
 
 The reader was fixed after seeing these same 20 papers, so these numbers are better than a new paper would get. Reading test 2 measures that honestly.
 
-### Reading test 2: 180 harder papers, 60 kept hidden
+### Reading test 2: 240 harder papers, 120 kept hidden
 
-**The papers.** An AI model (Claude Opus 5.5, through OpenRouter) wrote 180 different paper *designs*: the title, the layout, the label words ("Touch", "Nett Wt", "Principal", "Amt. Lent", "Wt. after deduction" and many more), the number formats, unrelated lines such as "Eligible Amount", "Market Value" or "Rate per gram", some bilingual labels, and one trap per paper. The **values and the answer key come from a script, never from the AI** ([`tools/ai/make_testset2.py`](tools/ai/make_testset2.py), fixed seed), so the answers are always right. The script draws each paper and damages it: tilt up to 7°, blur, shadow, JPEG quality 65 to 88. Names are "Sample Name", places are codes, and every paper says "Sample, not a real document". The papers are in [`app/src/debug/assets/testset2/`](app/src/debug/assets/testset2/) (debug builds only). 180 papers × 6 entries = 1,080.
+**The papers.** An AI model (Claude Opus 5.5, through OpenRouter) wrote 180 different paper *designs*: the title, the layout, the label words ("Touch", "Nett Wt", "Principal", "Amt. Lent", "Wt. after deduction" and many more), the number formats, unrelated lines such as "Eligible Amount", "Market Value" or "Rate per gram", some bilingual labels, and one trap per paper. The **values and the answer key come from a script, never from the AI** ([`tools/ai/make_testset2.py`](tools/ai/make_testset2.py), fixed seed), so the answers are always right. The script draws each paper and damages it: tilt up to 7°, blur, shadow, JPEG quality 65 to 88. Names are "Sample Name", places are codes, and every paper says "Sample, not a real document". The papers are in [`app/src/debug/assets/testset2/`](app/src/debug/assets/testset2/) (debug builds only). A second set of 60 papers (big181 to big240) was designed later by a **different** model (GPT-6.3 Astra), after the reader was frozen, to see how it copes with wording no Claude model wrote.
 
 **The method.** The emulator reads every paper with the app's own code, and also saves what the text recogniser saw ([`OcrDump.kt`](app/src/main/java/com/gawah/app/core/OcrDump.kt)). [`CorpusTest.kt`](app/src/test/java/com/gawah/app/core/CorpusTest.kt) re-runs the reader on that saved output in every CI build, so a reader change is scored in minutes. The reader was changed by looking **only at papers 1 to 120** (and the first 20). Papers 121 to 180 stayed hidden until the reader was frozen at commit `7a98b8d`, and were then scored once.
 
+Each paper has 6 entries, so 60 papers = 360 entries. Final numbers are from the emulator run on commit `2685bdd`.
+
 | Papers | Before the changes | After the changes |
 |---|---|---|
-| 1 to 120 (used to make the changes) | 519 correct, 12 wrong, 189 not read (72.1%) | 700 correct, 1 wrong, 19 not read (97.2%) |
-| **121 to 180 (hidden until the end)** | 255 correct, 7 wrong, 98 not read (70.8%) | **332 correct, 2 wrong, 26 not read (92.2%)** |
+| 1 to 120 (used to make the changes) | 519 correct, 12 wrong, 189 not read (72.1%) | 701 correct, 1 wrong, 18 not read (97.4%) |
+| **121 to 180 (hidden until the end)** | 255 correct, 7 wrong, 98 not read (70.8%) | **331 correct, 2 wrong, 27 not read (91.9%)** |
+| **181 to 240 (other designer, made after the freeze)** | not run | **315 correct, 7 wrong, 38 not read (87.5%)** |
 
-The hidden row is the fair number for new papers of this kind: **92% of entries read right, and 2 wrong out of 360**. Every entry is still shown to the user to confirm before anything is checked.
+The hidden rows are the fair numbers for new papers: **about 88 to 92% of entries read right, and about 1 in 80 entries wrong** (9 of 720). Every entry is still shown to the user to confirm before anything is checked. The emulator's text recogniser can differ by an entry from run to run (an earlier run gave 700 and 332 on the first two rows).
 
 What changed in the reader ([`PaperParser.kt`](app/src/main/java/com/gawah/app/core/PaperParser.kt)): many more label words; long phrases first ("Wt. after deduction" is the net weight, not the deduction); a label line with "No.", "Date" or "A/c" is not the entry ("Loan A/c No.", "Sanction Date"); lines about what the gold *could* get, its market value, rates and fees are never read as the loan; the value is taken after the last colon; a row of values read as one line gives each label the words under it; a whole number counts as a weight only with its unit.
 
-**The ₹ sign.** The on-phone recogniser does not know "₹" and reads it as a 7 or a 1 (₹6,70,000 becomes 76,70,000). With no "Rs" or "INR" on the line, a lakh amount that starts with 7, 1 or 2 is left **not read**, so most of the remaining misses are loans. One hidden paper still gave a wrong loan this way (₹38,500 read as 7,38,500), and one gave a weight with the unit "g" read as a last digit (10.1 g read as 10.18). Both would be shown for the user to correct.
+**The ₹ sign.** The on-phone recogniser does not know "₹" and reads it as a 7 or a 1 (₹6,70,000 becomes 76,70,000). With no "Rs" or "INR" on the line, a lakh amount that starts with 7, 1 or 2 is left **not read**, so most of the remaining misses are loans. Two hidden papers still gave a wrong loan this way when the amount was under a lakh (₹38,500 read as 7,38,500). Other wrong reads on the hidden papers: the unit "g" read as a last digit (10.1 g as 10.18), a value taken from a neighbouring column, and wording the reader had never seen ("Cash Advanced", "Actual Gold Wt"). All would be shown for the user to correct.
 
 ### The phone reader against cloud AI models
 
-To see what staying offline costs, the same 200 papers were also read by four cloud AI models through OpenRouter ([`tools/ai/cloud_read.py`](tools/ai/cloud_read.py), scored with the app's own rules). **The app does not use them**: it has no internet permission. This is a benchmark only.
+To see what staying offline costs, the same 260 papers were also read by four cloud AI models through OpenRouter ([`tools/ai/cloud_read.py`](tools/ai/cloud_read.py), scored with the app's own rules). **The app does not use them**: it has no internet permission. This is a benchmark only.
 
-| Reader | Hidden 60 papers: correct | Wrong | Not read | All 200 papers: correct | Time per paper | Cost per paper |
-|---|---|---|---|---|---|---|
-| **Gawah on the phone** (ML Kit + Gawah's reader, offline) | **332 / 360 (92.2%)** | 2 | 26 | 1,151 / 1,200 (95.9%)* | about 4 s (emulator) | ₹0 |
-| Claude Fable 5.2 | 360 / 360 (100%) | 0 | 0 | 1,200 (100%) | 7.1 s | $0.030 |
-| Gemini 3.8 Flash | 360 / 360 (100%) | 0 | 0 | 1,199 (99.9%) | 9.4 s | $0.0025 |
-| GPT-6.3 Astra | 359 / 360 (99.7%) | 0 | 1 | 1,198 (99.8%) | 8.5 s | $0.032 |
-| Claude Haiku 5.5 | 359 / 360 (99.7%) | 0 | 1 | 1,196 (99.7%) | 5.2 s | $0.0004 |
+| Reader | Hidden set 1 (121–180) | Hidden set 2 (181–240) | Wrong, both hidden sets | Time per paper | Cost per paper |
+|---|---|---|---|---|---|
+| **Gawah on the phone** (ML Kit + Gawah's reader, offline) | **91.9%** | **87.5%** | 9 of 720 | about 4 s (emulator) | ₹0 |
+| Claude Fable 5.2 | 100% | 100% | 0 | 7.1 s | $0.030 |
+| Gemini 3.8 Flash | 100% | 100% | 0 | 9.4 s | $0.0025 |
+| GPT-6.3 Astra | 99.7% | 100% | 0 | 8.5 s | $0.032 |
+| Claude Haiku 5.5 | 99.7% | 100% | 0 | 5.2 s | $0.0004 |
 
-\*Includes the 140 papers the reader was tuned on, so it is higher than a new paper would get. Cloud times are the median of 10 papers sent one at a time from a home connection in India; the phone time is the CI emulator.
+On all 260 papers (including the ones the reader was tuned on) the phone reads 1,466 of 1,560 entries right (94.0%). Cloud times are the median of 10 papers sent one at a time from a home connection in India; the phone time is the CI emulator.
 
-The cloud models read about 8 points more entries, but they need the internet and would send a photo of the person's loan paper to a server. Gawah keeps it on the phone and asks the person to confirm each entry instead.
+The cloud models read about 8 to 12 points more entries, but they need the internet and would send a photo of the person's loan paper to a server. Gawah keeps it on the phone and asks the person to confirm each entry instead.
 
 **Robustness** (emulator, debug build, run in CI by [`tools/screens.sh`](tools/screens.sh); screenshots in the `screens-latest` pre-release):
 
@@ -199,13 +202,13 @@ The ring, stone and macro images are original 3D renders made for this project. 
 
 AI tools (Claude) were used to write the code, tests, test papers and documentation in this project. All code was written new for this project.
 
-AI models were also used **at build time** through OpenRouter, with the hackathon's AI credits (about $24 in all):
+AI models were also used **at build time** through OpenRouter, with the hackathon's AI credits (about $28 in all):
 
 | Use | Model | What it made |
 |---|---|---|
-| Test paper designs | Claude Opus 5.5 | 180 paper designs (wording and layout only; the values and answers come from a script) |
+| Test paper designs | Claude Opus 5.5, GPT-6.3 Astra | 180 + 60 paper designs (wording and layout only; the values and answers come from a script) |
 | Translation | Claude Fable 5.2 | Marathi, Bengali, Tamil, Telugu, Kannada and Malayalam strings |
 | Translation check | GPT-6.3 Astra | Back-translation to English and a meaning check of every line |
-| Benchmark | Claude Fable 5.2, GPT-6.3 Astra, Gemini 3.8 Flash, Claude Haiku 5.5 | Read the 200 test papers to compare with the phone reader |
+| Benchmark | Claude Fable 5.2, GPT-6.3 Astra, Gemini 3.8 Flash, Claude Haiku 5.5 | Read the 260 test papers to compare with the phone reader |
 
 The app itself uses no AI service and no network. Its text recognition is Google ML Kit's on-device model.
