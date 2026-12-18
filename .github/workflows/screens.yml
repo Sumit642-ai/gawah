@@ -49,8 +49,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           SHORT=$(echo "$GITHUB_SHA" | cut -c1-7)
-          gh release delete screens-latest --cleanup-tag --yes || true
-          gh release create screens-latest shots/* \
-            --prerelease --target "$GITHUB_SHA" \
-            --title "Screens ($SHORT)" \
-            --notes "Emulator screenshots of every screen, sample data only. Debug build."
+          # GitHub's release API sometimes fails for a moment: try three times, and say why.
+          ok=0
+          for try in 1 2 3; do
+            gh release delete screens-latest --cleanup-tag --yes || true
+            if gh release create screens-latest shots/* \
+                --prerelease --target "$GITHUB_SHA" \
+                --title "Screens ($SHORT)" \
+                --notes "Emulator screenshots of every screen, sample data only. Debug build." 2> publish-err.txt; then ok=1; break; fi
+            echo "::warning title=Publish try $try failed::$(tail -3 publish-err.txt | tr '\n' ' ')"
+            sleep 30
+          done
+          [ "$ok" = 1 ] || { echo "::error title=Publish failed::$(tail -5 publish-err.txt | tr '\n' ' ')"; exit 1; }

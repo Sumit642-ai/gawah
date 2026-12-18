@@ -12,9 +12,9 @@ When gold is pledged, the lender writes down its purity (carat), its weights and
 
 ## Install
 
-**Version 1.0:** open the [latest release](https://github.com/Sumit642-ai/gawah/releases/latest) on an Android phone (Android 8 or newer) and tap the `.apk` file. Android will ask to allow installs from the browser once.
+Open the [latest release](https://github.com/Sumit642-ai/gawah/releases/latest) on an Android phone (Android 8 or newer) and tap the file ending in **`-phone.apk`** (about 33 MB). Android will ask to allow installs from the browser once. The other file (about 57 MB) is the same app with extra parts for PC emulators.
 
-**Latest test build:** `https://github.com/Sumit642-ai/gawah/releases/download/dev-latest/gawah.apk` (every push to `main` replaces it).
+**Latest test build:** `https://github.com/Sumit642-ai/gawah/releases/download/dev-latest/gawah-phone.apk` (every push to `main` replaces it).
 
 To try it without any paper: open the app and tap **Try a sample**. It reads a made-up certificate bundled in the app. With the app in Hindi or Marathi, the sample paper is in Hindi (same values), read by the on-phone Hindi reader.
 
@@ -88,11 +88,13 @@ app/src/main/res/values-*/strings.xml   The words of each language
 - **Words on your paper** (button on Home): 14 words found on gold loan papers (gross and net weight, deduction, purity and 916, hallmark and HUID, gold value, loan to value with RBI's 85 / 80 / 75 % limits, eligible amount, interest, processing fee, tenure, pledge receipt, auction notice), each explained in plain words in the chosen language and read aloud on request. Offline.
 - The reader pairs each label (Purity / Karat / Fineness, Gross wt, Stone wt / Deduction / Less, Net wt, Loan amount / Sanctioned) with the value on its right, or below it in a table or a form box. It accepts `g`, `gm`, `gms`, `grams`, `Rs`, `Rs.`, `₹`, `INR`, `1,50,000`, `/-`, and purity as `22K`, `916` or `91.6%`. It fixes O/0, l/1 and S/5 only inside numbers. When two readings are possible it leaves the entry **not read**: a wrong value is worse than a missing one.
 - App lock (off until you turn it on with the lock button at the top of the Record screen): Gawah opens only after the phone's own fingerprint, face, PIN, pattern or password. It uses Android's built-in prompt (`BiometricPrompt`, and the screen-lock page on Android 8), so Gawah never sees or stores a fingerprint or PIN, and there is no account or password to forget. It locks when Gawah is opened and after 30 seconds away. Turning it on needs one good unlock first; if the phone's screen lock is later removed, the app lock turns itself off so nobody is locked out of their own record. With the lock on, Android 13+ shows a blank card for Gawah in recent apps.
+- **Gold price.** The loan-limit check needs today's 22 carat price, typed by the person (the app has no internet). It is remembered with its date ([`SavedPrice.kt`](app/src/main/java/com/gawah/app/core/SavedPrice.kt)): filled in again for another paper the same day, and on a later day only offered as "Use ₹9,850 from 15 Dec", so an old price is never used without the person choosing it. A line says where to find it (a newspaper, a jeweller or the lender).
+- **The ₹ sign.** Under a loan amount read from the photo, a line asks the person to check it against the photo crop beside it, because the recogniser can read ₹ as a 7 or a 1.
 - Voice: Android text-to-speech in the chosen language (hi-IN, ta-IN and so on). The bars move only while it is really speaking. If the phone has no voice for the language, one line says so, and tapping it opens the phone's voice settings.
 
 ## Test results
 
-**Unit tests:** 104, run by GitHub Actions on every push (`app/src/test`). They cover the five checks, each edge of the 85 / 80 / 75 % limits, missing and unreadable values, stones equal to gross, "Not sure", the brief's sample (limits ₹1,70,000 and ₹1,54,545, effect ₹15,455, only purity differs), the reader's label and value forms, tables, tilt, the reading-test scoring, every reader rule added after the big reading test below, the Hindi words and the Hindi-digit check, and when the app lock closes.
+**Unit tests:** 110, run by GitHub Actions on every push (`app/src/test`). They cover the five checks, each edge of the 85 / 80 / 75 % limits, missing and unreadable values, stones equal to gross, "Not sure", the brief's sample (limits ₹1,70,000 and ₹1,54,545, effect ₹15,455, only purity differs), the reader's label and value forms, tables, tilt, the reading-test scoring, every reader rule added after the big reading test below, the Hindi words and the Hindi-digit check, when the app lock closes, and when a typed gold price is filled in again.
 
 ### Reading test 1: 20 papers
 
@@ -167,6 +169,8 @@ The cloud models read about 8 to 12 points more entries, but they need the inter
 | Phone full (storage at 100%) | Shows "Could not save. The phone may be full…" and never shows "Saved" by mistake. 0 crashes. |
 | Reading test on the emulator | Test 1: 119 right, 0 wrong, 1 not read (of 120). Test 2: see above. |
 
+**On a real phone:** [`docs/PHONE-TEST.md`](docs/PHONE-TEST.md) is the checklist, with [`docs/phone-test/gawah-print-test.pdf`](docs/phone-test/gawah-print-test.pdf): 13 made-up papers to print, fold and photograph (11 from the hidden sets), with an answer key ([`tools/make_print_pack.py`](tools/make_print_pack.py)). The hidden reading-test page also shows the phone's model, the slowest paper and the most memory used.
+
 Not tested by CI: a real camera, the torch, the gallery picker, spoken voice, TalkBack, and vibration. These need a real phone.
 
 ## Limits
@@ -186,6 +190,7 @@ Not tested by CI: a real camera, the torch, the gallery picker, spoken voice, Ta
 - No Android Studio is needed. GitHub Actions runs the unit tests, builds the APK, and fails the build if the APK asks for `INTERNET` or `ACCESS_NETWORK_STATE` (checked with `aapt2 dump permissions`). ML Kit's network permissions are removed in the manifest with `tools:node="remove"`.
 - Gradle is set up by `gradle/actions/setup-gradle` with a fixed Gradle version (see `.github/workflows/build.yml`).
 - Pushing a tag like `v1.0` publishes a normal release with the APK.
+- **Two APKs, one app.** The text recogniser's engine is bundled for four kinds of processor (41 MB of the 57). The build also makes `gawah-phone.apk` with only the two ARM ones that phones use: the same signed APK with the x86 copies removed, aligned and signed again with the same key, then checked (same certificate, no network permission, ARM parts present). About 33 MB.
 - The **Big reading test** workflow (`.github/workflows/readtest2.yml`, [`tools/readtest2.sh`](tools/readtest2.sh)) runs both reading tests on an emulator and publishes the results, the recogniser output and a screenshot in the `readtest2-latest` pre-release. The **Build** workflow publishes the computer re-run of the reader (`corpus.txt`) in `dev-latest`.
 - Build-time AI tools are in [`tools/ai/`](tools/ai/): `design_papers.py` (paper designs), `make_testset2.py` (draws the papers and the answer key), `cloud_read.py`, `timing.py` and `summarize.py` (the cloud benchmark), `translate.py` (translations and the back-translation check), `openrouter.py` (the shared client). They read the OpenRouter key from a local `.env` file, which git ignores. **No key is in the repo or the app.** Every call asks OpenRouter not to let providers keep or train on the data (`data_collection: deny`), and only made-up papers were sent.
 
