@@ -82,6 +82,7 @@ fun GawahApp(
                 "parts" -> nav.go(Routes.PARTS)
                 "readtest" -> nav.go("readtest/1")
                 "readtest2" -> nav.go("readtest/2")
+                "readtest3" -> nav.go("readtest/3")
                 "next" -> nav.go(Routes.NEXT)
                 "confirm", "result" -> {
                     model.startCheck(sample = true)
@@ -199,8 +200,8 @@ fun GawahApp(
             com.gawah.app.ui.screens.ReadTestScreen(
                 onBack = { nav.popBackStack() },
                 onParts = { nav.go(Routes.PARTS) },
-                autoRun = entry.arguments?.getString("auto") in setOf("1", "2"),
-                bigSet = entry.arguments?.getString("auto") == "2",
+                autoRun = entry.arguments?.getString("auto") in setOf("1", "2", "3"),
+                setNumber = entry.arguments?.getString("auto")?.toIntOrNull()?.coerceAtLeast(1) ?: 1,
             )
         }
         composable(Routes.PARTS) {

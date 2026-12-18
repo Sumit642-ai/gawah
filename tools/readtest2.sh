@@ -33,12 +33,25 @@ for i in $(seq 1 60); do
 done
 adb shell run-as $PKG cat files/readtest.txt > shots2/readtest.txt 2>/dev/null || true
 adb shell run-as $PKG cat files/readtest-ocr.txt > shots2/readtest-ocr.txt 2>/dev/null || true
+# The Hindi and Marathi papers (app/src/debug/assets/testset3), read with both readers.
+adb shell am start -S -W -n $PKG/.MainActivity --es gawah.screen readtest3 --es gawah.lang en >/dev/null
+for i in $(seq 1 120); do
+  adb shell run-as $PKG cat files/readtest3.txt 2>/dev/null | grep -qE "readtest3 (DONE|FAILED)" && break
+  if [ "$i" -gt 6 ] && [ -z "$(adb shell pidof $PKG 2>/dev/null | tr -d '\r')" ]; then
+    echo "::warning title=Hindi reading test::the app is not running"; break
+  fi
+  sleep 10
+done
+adb shell run-as $PKG cat files/readtest3.txt > shots2/readtest3.txt 2>/dev/null || true
+adb shell run-as $PKG cat files/readtest3-ocr.txt > shots2/readtest3-ocr.txt 2>/dev/null || true
+adb shell run-as $PKG cat files/readtest3-dev-ocr.txt > shots2/readtest3-dev-ocr.txt 2>/dev/null || true
 echo "ocr dumps: $(grep -c '^P' shots2/readtest2-ocr.txt) + $(grep -c '^P' shots2/readtest-ocr.txt) papers"
 adb exec-out screencap -p > shots2/end.png
 { echo "Gawah log:"; adb logcat -d -s Gawah:I AndroidRuntime:E | tail -400; } > shots2/logcat.txt
 { echo "Crashes (FATAL EXCEPTION count):"; adb logcat -d -s AndroidRuntime:E | grep -c "FATAL EXCEPTION" || true; } > shots2/crashes.txt
 tail -3 shots2/readtest2.txt
 echo "::notice title=Big reading test::$(grep -c '\.jpg' shots2/readtest2.txt) papers read; $(grep -E 'readtest2 (DONE|FAILED)' shots2/readtest2.txt | head -1)"
+echo "::notice title=Hindi and Marathi::$(grep -E 'readtest3 (DONE|FAILED)' shots2/readtest3.txt | head -1)"
 echo "::notice title=Original 20::$(grep -E 'readtest (DONE|FAILED)' shots2/readtest.txt | head -1)"
 echo "::notice title=Crashes::$(tail -1 shots2/crashes.txt); last log lines: $(grep -E 'FATAL|Exception' shots2/logcat.txt | head -3 | tr '\n' ' ')"
 # GitHub refuses empty files in a release.

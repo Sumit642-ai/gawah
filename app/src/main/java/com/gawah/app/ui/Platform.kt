@@ -21,7 +21,9 @@ import com.gawah.app.core.RawText
 import com.gawah.app.ui.theme.AppLanguage
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.devanagari.DevanagariTextRecognizerOptions
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
+import com.gawah.app.core.TwoReaders
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
@@ -34,10 +36,12 @@ import kotlin.coroutines.resumeWithException
 /** Bundled ML Kit text recognition. Runs on the phone; nothing is sent anywhere. */
 object Ocr {
     private val client by lazy { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) }
+    /** Hindi and Marathi papers. Loaded only when a paper needs it. */
+    private val hindiClient by lazy { TextRecognition.getClient(DevanagariTextRecognizerOptions.Builder().build()) }
 
     /** Lines with their four corners and their words, as the recogniser found them on the photo. */
-    suspend fun read(bitmap: Bitmap): List<RawText> = suspendCancellableCoroutine { cont ->
-        client.process(InputImage.fromBitmap(bitmap, 0))
+    suspend fun read(bitmap: Bitmap, devanagari: Boolean = false): List<RawText> = suspendCancellableCoroutine { cont ->
+        (if (devanagari) hindiClient else client).process(InputImage.fromBitmap(bitmap, 0))
             .addOnSuccessListener { text ->
                 fun corners(c: Array<android.graphics.Point>?) = c?.map { Pt(it.x.toDouble(), it.y.toDouble()) }.orEmpty()
                 val lines = text.textBlocks.flatMap { b -> b.lines }.map { l ->
@@ -54,7 +58,11 @@ object Ocr {
         if (com.gawah.app.BuildConfig.DEBUG) raw.forEach { l ->
             android.util.Log.d("Gawah", "line '${l.text}' ${l.corners.firstOrNull()}")
         }
-        return Deskew.parse(raw, bitmap.width, bitmap.height)
+        val latin = Deskew.parse(raw, bitmap.width, bitmap.height)
+        if (!TwoReaders.needsSecond(latin)) return latin
+        // Few entries found: the paper may be in Hindi or Marathi. Read it again in Devanagari.
+        val hindi = runCatching { read(bitmap, devanagari = true) }.getOrNull()
+        return TwoReaders.pick(latin, hindi, bitmap.width, bitmap.height)
     }
 }
 

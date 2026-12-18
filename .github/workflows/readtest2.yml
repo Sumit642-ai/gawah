@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - "app/src/debug/assets/testset2/**"
+      - "app/src/debug/assets/testset3/**"
       - "app/src/main/java/com/gawah/app/core/**"
       - "app/src/main/java/com/gawah/app/ui/Platform.kt"
       - "app/src/main/java/com/gawah/app/ui/screens/ReadTestScreen.kt"

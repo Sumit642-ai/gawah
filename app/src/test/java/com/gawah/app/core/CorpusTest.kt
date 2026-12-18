@@ -106,4 +106,45 @@ class CorpusTest {
             assertTrue("correct on the original 20: ${s.correct}", s.correct >= 118)
         }
     }
+
+    /**
+     * Hindi and Marathi papers: both readers' output replayed through TwoReaders, as on the phone.
+     * Papers hin001-040 are for tuning the Hindi words. Papers from hin041 on are a hidden test,
+     * designed by a different AI model after the Hindi reader was frozen; they stay closed until
+     * a file named HINDI_HOLDOUT_OPEN is put next to the dumps.
+     */
+    @Test fun hindi() {
+        val latin = File(dir, "readtest3-ocr.txt")
+        val dev = File(dir, "readtest3-dev-ocr.txt")
+        val key = File(dir, "expected3.json")
+        if (!latin.exists() || !dev.exists() || !key.exists()) return
+        val exp = expected(key)
+        val devByFile = OcrDump.read(dev.readText()).associateBy { it.file }
+        val papers = OcrDump.read(latin.readText()).mapNotNull { p ->
+            val e = exp[p.file] ?: return@mapNotNull null
+            val first = Deskew.parse(p.lines, p.width, p.height)
+            ReadTest.score(e, TwoReaders.pick(first, devByFile[p.file]?.lines, p.width, p.height))
+        }
+        val open = File(dir, "HINDI_HOLDOUT_OPEN").exists()
+        val tune = papers.filter { number(it.file) <= 40 }
+        val hold = papers.filter { number(it.file) > 40 }
+        // How the Latin reader alone does on the same papers: what the Devanagari reader adds.
+        val latinOnly = OcrDump.read(latin.readText()).mapNotNull { p ->
+            val e = exp[p.file] ?: return@mapNotNull null
+            if (number(p.file) > 40 && !open) return@mapNotNull null
+            ReadTest.score(e, Deskew.parse(p.lines, p.width, p.height))
+        }
+        val report = buildString {
+            append(table("Hindi/Marathi papers 1-40 (tuning)", tune))
+            if (open) append(table("Hindi/Marathi papers 41+ (hidden test, other designer)", hold))
+            else append("== Hindi/Marathi papers 41+ (hidden test): closed (${hold.size} papers)\n")
+            append(table("Same papers, Latin reader only", latinOnly))
+            append("\n-- misses and wrong reads, tuning set --\n")
+            append(details(tune, exp))
+            if (open) append("\n-- hidden test --\n").append(details(hold, exp))
+        }
+        File("build/reports").mkdirs()
+        File("build/reports/corpus-hindi.txt").writeText(report)
+        println(report)
+    }
 }

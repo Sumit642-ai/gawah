@@ -88,6 +88,8 @@ dependencies {
 
     // Bundled text recognition: the model ships inside the APK, nothing is downloaded.
     implementation("com.google.mlkit:text-recognition:16.0.1")
+    // Hindi and Marathi papers (Devanagari), also bundled: works with no internet.
+    implementation("com.google.mlkit:text-recognition-devanagari:16.0.1")
 
     testImplementation("junit:junit:4.13.2")
 }

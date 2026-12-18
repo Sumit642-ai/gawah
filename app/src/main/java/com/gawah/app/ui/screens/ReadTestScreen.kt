@@ -81,10 +81,12 @@ private suspend fun loadExpected(context: Context, set: String): List<Expected> 
  * code the camera path uses and counts correct, wrong and not read for each entry.
  */
 @Composable
-fun ReadTestScreen(onBack: () -> Unit, onParts: () -> Unit, autoRun: Boolean = false, bigSet: Boolean = false) {
+fun ReadTestScreen(onBack: () -> Unit, onParts: () -> Unit, autoRun: Boolean = false, setNumber: Int = 1) {
     val context = LocalContext.current
-    val set = if (bigSet) "testset2" else "testset"
-    val tag = if (bigSet) "readtest2" else "readtest"
+    // 1: the 20 papers in every build; 2: the big English set; 3: Hindi and Marathi papers (debug builds).
+    val set = when (setNumber) { 2 -> "testset2"; 3 -> "testset3"; else -> "testset" }
+    val tag = when (setNumber) { 2 -> "readtest2"; 3 -> "readtest3"; else -> "readtest" }
+    val hindiSet = setNumber == 3
     var runId by remember { mutableIntStateOf(if (autoRun) 1 else 0) }
     var total by remember { mutableIntStateOf(0) }
     var done by remember { mutableIntStateOf(0) }
@@ -106,7 +108,8 @@ fun ReadTestScreen(onBack: () -> Unit, onParts: () -> Unit, autoRun: Boolean = f
             runCatching { file.appendText(line + "\n") }
         }
         val ocrFile = java.io.File(context.filesDir, "$tag-ocr.txt")
-        runCatching { file.delete(); ocrFile.delete() }
+        val devFile = java.io.File(context.filesDir, "$tag-dev-ocr.txt")
+        runCatching { file.delete(); ocrFile.delete(); devFile.delete() }
         val loaded = runCatching { loadExpected(context, set) }
         val expected = loaded.getOrNull()
         if (expected == null) {
@@ -122,10 +125,17 @@ fun ReadTestScreen(onBack: () -> Unit, onParts: () -> Unit, autoRun: Boolean = f
             val t0 = android.os.SystemClock.elapsedRealtime()
             val bmp = Images.fromAsset(context, "$set/${e.file}")
             val raw = bmp?.let { runCatching { Ocr.read(it) }.getOrNull() }
-            val parsed = if (bmp != null && raw != null) runCatching { Deskew.parse(raw, bmp.width, bmp.height) }.getOrNull() else null
+            // The Hindi set reads every paper with both readers and keeps both, so the choice
+            // between them (TwoReaders) can be tested on a computer too.
+            val dev = if (hindiSet && bmp != null) runCatching { Ocr.read(bmp, devanagari = true) }.getOrNull() else null
+            val parsed = if (bmp != null && raw != null) runCatching {
+                val latin = Deskew.parse(raw, bmp.width, bmp.height)
+                if (hindiSet) com.gawah.app.core.TwoReaders.pick(latin, dev, bmp.width, bmp.height) else latin
+            }.getOrNull() else null
             // Debug builds keep what the recogniser saw, so the parser can be tested on it without a phone.
             if (com.gawah.app.BuildConfig.DEBUG && bmp != null && raw != null) runCatching {
                 ocrFile.appendText(OcrDump.write(e.file, bmp.width, bmp.height, raw))
+                if (dev != null) devFile.appendText(OcrDump.write(e.file, bmp.width, bmp.height, dev))
             }
             val ms = android.os.SystemClock.elapsedRealtime() - t0
             val s = if (parsed == null) {
