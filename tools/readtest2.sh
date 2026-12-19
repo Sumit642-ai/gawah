@@ -14,6 +14,11 @@ result() { adb shell run-as $PKG cat files/readtest2.txt 2>/dev/null; }
 for i in $(seq 1 360); do
   r=$(result)
   echo "$r" | grep -qE "readtest2 (DONE|FAILED)" && break
+  # A just-booted emulator can open the app without starting the test: start it again.
+  if [ $((i % 12)) -eq 0 ] && [ "$i" -le 36 ] && ! echo "$r" | grep -q "readtest2 START"; then
+    echo "::warning title=Big reading test::not started after $((i / 6)) min, starting it again"
+    adb shell am start -S -W -n $PKG/.MainActivity --es gawah.screen readtest2 --es gawah.lang en >/dev/null
+  fi
   [ $((i % 6)) -eq 0 ] && echo "after $((i / 6)) min: $(echo "$r" | grep -c '\.jpg') papers"
   if [ "$i" -gt 6 ] && [ -z "$(adb shell pidof $PKG 2>/dev/null | tr -d '\r')" ]; then
     echo "::warning title=Big reading test::the app is not running after $((i / 6)) min"
