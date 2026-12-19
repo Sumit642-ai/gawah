@@ -29,7 +29,7 @@ POLL=1
 read_done() { [ -n "$SINCE" ] && adb logcat -d -T "$SINCE" -s Gawah:I 2>/dev/null | grep -q "read [0-9] of"; }
 wait_for() {
   case "$1" in
-    scan|confirm|confirm-*|result)
+    scan|confirm|confirm-*|result|result-*)
       if [ "$POLL" = 1 ]; then
         local t=0
         until read_done || [ $t -ge 150 ]; do sleep 3; t=$((t + 3)); done
@@ -38,6 +38,8 @@ wait_for() {
       else
         case "$2" in hi|mr) sleep 100 ;; *) sleep 50 ;; esac
       fi ;;
+    # Record reads the saved record first; the first starts after install are slow.
+    record) sleep 12 ;;
     *) sleep 6 ;;
   esac
 }

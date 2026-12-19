@@ -159,6 +159,12 @@ fun HomeScreen(
 /** What the app cannot do, in plain words. Each line is true of the build: see AndroidManifest.xml. */
 @Composable
 private fun CantDoDialog(onDismiss: () -> Unit) {
+    // Read here, not inside the Dialog: a dialog is a new window that does not get the app's
+    // own language, so text looked up inside it came out in English.
+    val title = stringResource(R.string.cant_do_title)
+    val lines = listOf(R.string.cant_internet, R.string.cant_contacts, R.string.cant_location, R.string.cant_account, R.string.cant_photos)
+        .map { stringResource(it) }
+    val done = stringResource(R.string.done)
     androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
         val shape = androidx.compose.foundation.shape.RoundedCornerShape(Dimens.CardCorner)
         Column(
@@ -170,12 +176,10 @@ private fun CantDoDialog(onDismiss: () -> Unit) {
                 .padding(Dimens.CardGap),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text(stringResource(R.string.cant_do_title), style = Type.Label, modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp))
-            listOf(R.string.cant_internet, R.string.cant_contacts, R.string.cant_location, R.string.cant_account, R.string.cant_photos).forEach {
-                Text("•  " + stringResource(it), style = Type.Body, modifier = Modifier.padding(horizontal = 10.dp))
-            }
+            Text(title, style = Type.Label, modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp))
+            lines.forEach { Text("•  $it", style = Type.Body, modifier = Modifier.padding(horizontal = 10.dp)) }
             Spacer(Modifier.height(4.dp))
-            MainButton(stringResource(R.string.done), onClick = onDismiss, modifier = Modifier.fillMaxWidth())
+            MainButton(done, onClick = onDismiss, modifier = Modifier.fillMaxWidth())
         }
     }
 }

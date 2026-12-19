@@ -72,6 +72,8 @@ fun LanguageSwitch(language: AppLanguage, onLanguage: (AppLanguage) -> Unit, mod
 /** Every language the app speaks, each in its own script. */
 @Composable
 fun LanguageDialog(current: AppLanguage, onPick: (AppLanguage) -> Unit, onDismiss: () -> Unit) {
+    // Read outside the Dialog: its window does not get the app's own language.
+    val title = stringResource(R.string.lang_choose)
     Dialog(onDismissRequest = onDismiss) {
         Column(
             Modifier
@@ -83,7 +85,7 @@ fun LanguageDialog(current: AppLanguage, onPick: (AppLanguage) -> Unit, onDismis
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Text(
-                stringResource(R.string.lang_choose),
+                title,
                 style = Type.Label,
                 modifier = Modifier.padding(horizontal = Dimens.TextEdge, vertical = 14.dp),
             )
