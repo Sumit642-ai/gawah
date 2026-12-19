@@ -14,12 +14,14 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -259,35 +261,44 @@ private fun BottomCard(
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         // What the paper says: the cropped strip of the real photo it came from, or the reading.
-        Row(
+        // The strip gets the card's whole width on its own line: it is what the person compares.
+        val strip = rememberStrip(bitmap, state.box)
+        val showStrip = strip != null && slot != Slot.Price
+        Column(
             Modifier
                 .fillMaxWidth()
                 .heightIn(min = 62.dp)
                 .background(Brush.linearGradient(listOf(Color(0xFFF3EBD9), Color(0xFFDCCFB6))), RoundedCornerShape(Dimens.InnerCorner))
                 .padding(horizontal = 20.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
+            verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
         ) {
-            val label = if (slot == Slot.Price) slotName(slot) else stringResource(R.string.on_paper, slotName(slot))
-            Text(label, style = Type.Label.copy(color = Color(0xFF1D241F), fontSize = 17.sp), modifier = Modifier.weight(1f))
-            val strip = rememberStrip(bitmap, state.box)
-            when {
-                // Kept narrow, so a long label in Tamil or Malayalam still has room beside it.
-                slot == Slot.Price -> Text(
-                    stringResource(R.string.price_you_type),
-                    style = Type.Label.copy(color = Color(0xFF1D241F), fontWeight = FontWeight.SemiBold),
-                    textAlign = TextAlign.End,
-                    modifier = Modifier.padding(start = 8.dp).widthIn(max = 130.dp),
-                )
-                strip != null -> Image(
-                    strip, stringResource(R.string.scan_paper_desc),
-                    Modifier.height(40.dp).widthIn(max = 170.dp).clip(RoundedCornerShape(8.dp)),
-                    contentScale = ContentScale.Fit,
-                )
-                else -> Text(
-                    slotText(slot, state.original),
-                    style = Type.Label.copy(color = Color(0xFF1D241F), fontWeight = FontWeight.SemiBold, fontSize = 20.sp),
-                )
+            Row(Modifier.fillMaxWidth().heightIn(min = if (showStrip) 0.dp else 46.dp), verticalAlignment = Alignment.CenterVertically) {
+                val label = if (slot == Slot.Price) slotName(slot) else stringResource(R.string.on_paper, slotName(slot))
+                Text(label, style = Type.Label.copy(color = Color(0xFF1D241F), fontSize = 17.sp), modifier = Modifier.weight(1f))
+                when {
+                    // Kept narrow, so a long label in Tamil or Malayalam still has room beside it.
+                    slot == Slot.Price -> Text(
+                        stringResource(R.string.price_you_type),
+                        style = Type.Label.copy(color = Color(0xFF1D241F), fontWeight = FontWeight.SemiBold),
+                        textAlign = TextAlign.End,
+                        modifier = Modifier.padding(start = 8.dp).widthIn(max = 130.dp),
+                    )
+                    showStrip -> Unit
+                    else -> Text(
+                        slotText(slot, state.original),
+                        style = Type.Label.copy(color = Color(0xFF1D241F), fontWeight = FontWeight.SemiBold, fontSize = 20.sp),
+                    )
+                }
             }
+            if (showStrip && strip != null) Image(
+                strip, stringResource(R.string.scan_paper_desc),
+                Modifier
+                    .fillMaxWidth()
+                    // As wide as the card; a short, wide strip is not made taller than a fifth of its width.
+                    .aspectRatio((strip.width.toFloat() / strip.height).coerceIn(5f, 40f))
+                    .clip(RoundedCornerShape(8.dp)),
+                contentScale = ContentScale.Fit,
+            )
         }
 
         // Minus, the value (tap to type), plus.
@@ -323,6 +334,21 @@ private fun BottomCard(
             StepButton(GIcons.Plus, stringResource(R.string.higher)) {
                 if (v != null) onSet(Entry.Value(step(slot, v, 1))) else if (slot == Slot.Photo) onSet(Entry.Value(1)) else typing = true
             }
+        }
+        // Said in words too: people did not guess that the number itself can be tapped to type.
+        if (slot != Slot.Photo && !typing) {
+            Text(
+                stringResource(R.string.type_number),
+                style = Type.Small.copy(color = Palette.Gold, textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline),
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .clip(RoundedCornerShape(8.dp))
+                    .clickable(role = Role.Button) { typing = true }
+                    .heightIn(min = 48.dp)
+                    .wrapContentHeight()
+                    .padding(horizontal = 16.dp),
+            )
         }
 
         // Learned from this person's earlier corrections: offered, never filled in.
