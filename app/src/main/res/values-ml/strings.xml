@@ -258,4 +258,15 @@
     <string name="learned_forgot">മറന്നു. പഠിച്ചതൊന്നും ഇപ്പോൾ സൂക്ഷിച്ചിട്ടില്ല.</string>
     <string name="confirm_price_yes">അതെ, ഈ വില ഉപയോഗിക്കുക</string>
     <string name="price_use_mine">%2$s-ൽ നിങ്ങൾ ടൈപ്പ് ചെയ്ത %1$s ഉപയോഗിക്കുക</string>
+    <string name="cant_do_open">ഈ ആപ്പിന് ചെയ്യാൻ കഴിയാത്ത കാര്യങ്ങൾ</string>
+    <string name="cant_do_title">Gawah-ന് ചെയ്യാൻ കഴിയാത്ത കാര്യങ്ങൾ</string>
+    <string name="cant_internet">ഇന്റർനെറ്റ് ഇല്ല. അത് ഉപയോഗിക്കാൻ ആപ്പിന് അനുമതിയില്ല, അതിനാൽ ഇതിന് ഒന്നും അയയ്ക്കാൻ കഴിയില്ല.</string>
+    <string name="cant_contacts">കോൺടാക്റ്റുകൾ ഇല്ല. നിങ്ങളുടെ ഫോണിലുള്ള ആളുകളെ ഇതിന് കാണാൻ കഴിയില്ല.</string>
+    <string name="cant_location">ലൊക്കേഷൻ ഇല്ല. നിങ്ങൾ എവിടെയാണെന്ന് ഇതിന് അറിയാൻ കഴിയില്ല.</string>
+    <string name="cant_account">അക്കൗണ്ട് ഇല്ല. സൈൻ-അപ്പ് ഇല്ല, പേരില്ല, ഫോൺ നമ്പറില്ല.</string>
+    <string name="cant_photos">ഫോട്ടോകൾ ഈ ഫോണിൽ തന്നെ ഇരിക്കും. അവ ബാക്കപ്പ് ചെയ്യുന്നില്ല, എവിടേക്കും അയയ്ക്കുന്നുമില്ല.</string>
+    <string name="how_open">ഇത് എങ്ങനെയാണ് കണക്കാക്കുന്നത്?</string>
+    <string name="how_value">നിങ്ങളുടെ %1$s ഗ്രാം സ്വർണ്ണത്തിന് %3$d കാരറ്റിൽ %2$s, അല്ലെങ്കിൽ %5$d കാരറ്റിൽ %4$s വിലയുണ്ട്.</string>
+    <string name="how_rbi">ഇത്രയും തുകയുടെ വായ്പയ്ക്ക്, സ്വർണ്ണത്തിന്റെ വിലയുടെ %1$s വരെ നൽകാൻ വായ്പ നൽകുന്നവർക്ക് RBI അനുമതി നൽകുന്നു.</string>
+    <string name="how_diff">ഓരോന്നിന്റെയും %1$s എന്നത് %2$s അല്ലെങ്കിൽ %3$s ആണ്. വ്യത്യാസം %4$s.</string>
 </resources>

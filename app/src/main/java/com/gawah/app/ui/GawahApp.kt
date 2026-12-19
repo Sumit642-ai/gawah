@@ -86,11 +86,11 @@ fun GawahApp(
                 "readtest3" -> nav.go("readtest/3")
                 "next" -> nav.go(Routes.NEXT)
                 "words" -> nav.go(Routes.WORDS)
-                "confirm", "result" -> {
+                "confirm", "result", "result-how" -> {
                     model.startCheck(sample = true)
                     val bmp = Images.fromAsset(context, sampleAsset(context))
                     model.setScan(bmp, bmp?.let { com.gawah.app.ui.screens.readPaper(it) })
-                    if (debugScreen == "result") { model.confirm(); nav.go(Routes.RESULT) } else nav.go(Routes.CONFIRM)
+                    if (debugScreen == "result" || debugScreen == "result-how") { model.confirm(); nav.go(Routes.RESULT) } else nav.go(Routes.CONFIRM)
                 }
                 // Screenshots of the loan card (with its ₹ hint) and of the price card as for a real
                 // paper, with a price typed yesterday offered.
@@ -133,6 +133,7 @@ fun GawahApp(
                 onSample = { model.startCheck(sample = true); nav.go("scan/1") },
                 onTitleTap = { nav.go("readtest/0") },
                 onWords = { nav.go(Routes.WORDS) },
+                privacyOpen = debugScreen == "home-privacy",
             )
         }
         composable(Routes.WORDS) {
@@ -229,6 +230,7 @@ fun GawahApp(
                     onBack = { nav.popBackStack() },
                     onNext = { nav.go(Routes.NEXT) },
                     onRecord = { model.openRecord(); nav.go(Routes.RECORD) },
+                    howOpen = debugScreen == "result-how",
                 )
             }
         }

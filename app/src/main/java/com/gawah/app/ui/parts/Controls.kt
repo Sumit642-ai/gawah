@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
@@ -326,4 +327,20 @@ fun SayAloudRow(label: String, stopLabel: String, playing: Boolean, onToggle: ()
 @Composable
 fun Line(text: String, style: TextStyle, modifier: Modifier = Modifier, align: TextAlign? = null) {
     Text(text, style = style, modifier = modifier, textAlign = align)
+}
+
+/** A small underlined text that does something when tapped, at least 48 dp tall. */
+@Composable
+fun TextLink(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Text(
+        text,
+        style = Type.Small.copy(color = Palette.Gold, textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline),
+        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+        modifier = modifier
+            .clip(RoundedCornerShape(8.dp))
+            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
+            .heightIn(min = 48.dp)
+            .wrapContentHeight()
+            .padding(horizontal = 16.dp),
+    )
 }

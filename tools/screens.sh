@@ -55,7 +55,7 @@ crashes() { adb logcat -d -s AndroidRuntime:E | grep -c "FATAL EXCEPTION" || tru
 
 # ---- 1. Every screen, English and Hindi ----
 for lang in en hi; do
-  for screen in home record scan confirm confirm-loan confirm-price confirm-learned result next parts lock words; do
+  for screen in home record scan confirm confirm-loan confirm-price confirm-learned result result-how next parts lock words home-privacy; do
     open_screen $screen $lang; shot "$lang-$screen"
   done
 done
@@ -67,7 +67,11 @@ for lang in mr bn ta te kn ml; do
   open_screen record $lang; shot "$lang-record"   # the app lock switch must fit
   open_screen lock $lang; shot "$lang-lock"
   open_screen words $lang; shot "$lang-words"
-  case $lang in ta|ml) open_screen confirm-price $lang; shot "$lang-confirm-price" ;; esac  # longest words
+  case $lang in ta|ml)  # longest words
+    open_screen confirm-price $lang; shot "$lang-confirm-price"
+    open_screen result-how $lang; shot "$lang-result-how"
+    open_screen home-privacy $lang; shot "$lang-home-privacy" ;;
+  esac
 done
 
 # ---- 2. Big text: every screen at font scale 1.3 ----
@@ -75,6 +79,12 @@ adb shell settings put system font_scale 1.3
 for screen in home record scan confirm confirm-price result next lock; do
   open_screen $screen en; shot "en-$screen-font130"
 done
+# The longest words at large text: the save button on Record must be whole.
+for lang in ta ml te; do
+  open_screen record $lang; shot "$lang-record-font130"
+done
+open_screen result-how ta; shot "ta-result-how-font130"
+open_screen home-privacy ta; shot "ta-home-privacy-font130"
 adb shell settings put system font_scale 1.0
 note "font scale 1.3: screenshots en-*-font130.png, crashes so far: $(crashes)"
 

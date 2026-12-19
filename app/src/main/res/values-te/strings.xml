@@ -258,4 +258,15 @@
     <string name="learned_forgot">మర్చిపోయింది. నేర్చుకున్నది ఏదీ ఇప్పుడు ఉంచలేదు.</string>
     <string name="price_use_mine">మీరు %2$s న టైప్ చేసిన %1$s ను వాడండి</string>
     <string name="confirm_price_yes">అవును, ఈ ధరను వాడండి</string>
+    <string name="cant_do_open">ఈ యాప్ చేయలేని పనులు</string>
+    <string name="cant_do_title">Gawah చేయలేని పనులు</string>
+    <string name="cant_internet">ఇంటర్నెట్ లేదు. ఇంటర్నెట్ వాడటానికి ఈ యాప్‌కు అనుమతి లేదు, కాబట్టి ఇది ఏదీ పంపలేదు.</string>
+    <string name="cant_contacts">కాంటాక్ట్‌లు లేవు. మీ ఫోన్‌లో ఉన్న వ్యక్తులను ఇది చూడలేదు.</string>
+    <string name="cant_location">లొకేషన్ లేదు. మీరు ఎక్కడ ఉన్నారో ఇది తెలుసుకోలేదు.</string>
+    <string name="cant_account">ఖాతా లేదు. సైన్-అప్ లేదు, పేరు లేదు, ఫోన్ నంబర్ లేదు.</string>
+    <string name="cant_photos">ఫోటోలు ఈ ఫోన్‌లోనే ఉంటాయి. వాటిని బ్యాకప్ చేయడం గానీ, ఎక్కడికైనా పంపడం గానీ జరగదు.</string>
+    <string name="how_open">దీన్ని ఎలా లెక్కిస్తారు?</string>
+    <string name="how_value">మీ %1$s గ్రాముల బంగారం విలువ %3$d క్యారెట్ అయితే %2$s, లేదా %5$d క్యారెట్ అయితే %4$s.</string>
+    <string name="how_rbi">ఇంత మొత్తం లోన్‌కు, అప్పు ఇచ్చేవారు బంగారం విలువలో %1$s వరకు ఇవ్వడానికి RBI అనుమతిస్తుంది.</string>
+    <string name="how_diff">ఒక్కొక్క దానిలో %1$s అంటే %2$s లేదా %3$s. తేడా %4$s.</string>
 </resources>

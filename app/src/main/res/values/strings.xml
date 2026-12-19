@@ -286,4 +286,15 @@
     <string name="w_receipt_d">Your proof that you gave the gold. Keep it safe: you need it to get your gold back.</string>
     <string name="w_auction">Auction notice</string>
     <string name="w_auction_d">If a loan is not paid back, the lender may sell the gold after sending you a notice. Keep your address up to date and read any notice at once.</string>
+    <string name="cant_do_open">What this app can’t do</string>
+    <string name="cant_do_title">What Gawah can’t do</string>
+    <string name="cant_internet">No internet. The app has no permission to use it, so it can’t send anything.</string>
+    <string name="cant_contacts">No contacts. It can’t see the people on your phone.</string>
+    <string name="cant_location">No location. It can’t tell where you are.</string>
+    <string name="cant_account">No account. No sign-up, no name, no phone number.</string>
+    <string name="cant_photos">Photos stay on this phone. They are not backed up or sent anywhere.</string>
+    <string name="how_open">How is this worked out?</string>
+    <string name="how_value">Your %1$s g of gold is worth %2$s at %3$d carat, or %4$s at %5$d carat.</string>
+    <string name="how_rbi">RBI lets a lender give up to %1$s of the gold’s value for a loan of this size.</string>
+    <string name="how_diff">%1$s of each is %2$s or %3$s. The difference is %4$s.</string>
 </resources>

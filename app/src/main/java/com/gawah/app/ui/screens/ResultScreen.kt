@@ -38,6 +38,8 @@ import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.gawah.app.R
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import com.gawah.app.core.Ask
 import com.gawah.app.core.CheckId
 import com.gawah.app.core.Format
@@ -146,6 +148,7 @@ fun ResultScreen(
     onBack: () -> Unit,
     onNext: () -> Unit,
     onRecord: () -> Unit,
+    howOpen: Boolean = false,
 ) {
     val room = roomFor(outcome.headline)
     Room(
@@ -190,7 +193,7 @@ fun ResultScreen(
                 TwoPartTitle(a, b, Type.Title, accent = room.accent, newLine = false, modifier = Modifier.padding(start = 4.dp))
                 Spacer(Modifier.height(12.dp))
                 BigRow(bigNumbers(outcome, record, paper))
-                EffectLine(outcome, paper)
+                EffectLine(outcome, record, paper, howOpen)
                 if (outcome.headline == Headline.NoRecord) {
                     Text(stringResource(R.string.result_norecord_line), style = Type.Body.copy(color = Color(0xFFD8C9C2)), modifier = Modifier.padding(4.dp))
                     Spacer(Modifier.height(8.dp))
@@ -223,7 +226,7 @@ private fun BigRow(items: List<Big>) {
 }
 
 @Composable
-private fun EffectLine(o: Outcome, p: Paper) {
+private fun EffectLine(o: Outcome, r: HomeRecord?, p: Paper, howOpen: Boolean) {
     val effect = o.effectRupees ?: return
     val price = p.pricePerGram ?: return
     val amount = Format.rupees(effect)
@@ -237,6 +240,31 @@ private fun EffectLine(o: Outcome, p: Paper) {
         style = Type.Label.copy(color = Color(0xFFD8C9C2), lineHeight = 25.sp),
         modifier = Modifier.padding(start = 4.dp, top = 16.dp),
     )
+    // The same sum as Checks.effect, in three lines, with the person's own numbers.
+    val mine = r?.carat
+    val theirs = p.carat.valueOrNull()
+    val net = p.netMg.valueOrNull()
+    val loan = p.loanRupees.valueOrNull()
+    if (mine == null || theirs == null || net == null || loan == null) return
+    var open by remember { mutableStateOf(howOpen) }
+    com.gawah.app.ui.parts.TextLink(
+        stringResource(R.string.how_open), onClick = { open = !open },
+        modifier = Modifier.padding(top = 4.dp),
+    )
+    if (open) {
+        val pct = com.gawah.app.core.RbiLimits.percentFor(loan)
+        fun value(c: Int) = Format.rupees(com.gawah.app.core.RbiLimits.limitRupees(net, price, c, 100))
+        fun limit(c: Int) = Format.rupees(com.gawah.app.core.RbiLimits.limitRupees(net, price, c, pct))
+        val style = Type.Label.copy(color = Color(0xFFD8C9C2), lineHeight = 25.sp)
+        Column(
+            Modifier.padding(start = 4.dp, top = 4.dp).semantics(mergeDescendants = true) { },
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text("1.  " + stringResource(R.string.how_value, Format.grams(net), value(mine), mine, value(theirs), theirs), style = style)
+            Text("2.  " + stringResource(R.string.how_rbi, "$pct%"), style = style)
+            Text("3.  " + stringResource(R.string.how_diff, "$pct%", limit(mine), limit(theirs), amount), style = style)
+        }
+    }
 }
 
 @Composable

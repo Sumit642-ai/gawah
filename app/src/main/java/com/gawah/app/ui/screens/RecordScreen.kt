@@ -52,13 +52,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.unit.dp
 import com.gawah.app.R
+import androidx.compose.foundation.verticalScroll
 import com.gawah.app.core.PaperParser
 import com.gawah.app.core.WheelValues
 import com.gawah.app.data.RecordEntity
 import com.gawah.app.ui.Images
 import com.gawah.app.ui.RecordDraft
 import com.gawah.app.ui.gallery.TwoPartTitle
-import com.gawah.app.ui.parts.FitColumn
 import com.gawah.app.ui.parts.GlassButton
 import com.gawah.app.ui.parts.GlassPill
 import com.gawah.app.ui.parts.MainButton
@@ -125,8 +125,12 @@ fun RecordScreen(
             }
         },
     ) {
-        FitColumn(Modifier.fillMaxWidth().padding(horizontal = Dimens.Edge, vertical = 18.dp)) { screenH ->
-            Column {
+        // The buttons stay at the bottom, always whole; what is above them scrolls. Long words
+        // (Tamil, Malayalam) and large text made the save button start below the screen.
+        androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+        val screenH = maxHeight
+        Column(Modifier.fillMaxSize().padding(horizontal = Dimens.Edge, vertical = 18.dp)) {
+            Column(Modifier.weight(1f).verticalScroll(androidx.compose.foundation.rememberScrollState())) {
                 TopBar(onBack = onBack) {
                     // App lock: a small lock, gold when on. TalkBack reads "App lock: On/Off".
                     com.gawah.app.ui.parts.RoundGlassButton(
@@ -191,6 +195,7 @@ fun RecordScreen(
                     )
                 }
             }
+        }
         }
 
         // Undo in place of an "are you sure?" box: 5 seconds.

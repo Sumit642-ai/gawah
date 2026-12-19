@@ -258,4 +258,15 @@
     <string name="learned_forgot">ಮರೆತುಬಿಡಲಾಗಿದೆ. ಕಲಿತ ಯಾವುದನ್ನೂ ಈಗ ಇಟ್ಟುಕೊಂಡಿಲ್ಲ.</string>
     <string name="price_use_mine">%2$s ರಂದು ನೀವು ಟೈಪ್ ಮಾಡಿದ %1$s ಅನ್ನು ಬಳಸಿ</string>
     <string name="confirm_price_yes">ಹೌದು, ಈ ಬೆಲೆಯನ್ನು ಬಳಸಿ</string>
+    <string name="cant_do_open">ಈ ಆ್ಯಪ್ ಏನೇನು ಮಾಡಲು ಆಗುವುದಿಲ್ಲ</string>
+    <string name="cant_do_title">ಗವಾಹ್ ಏನೇನು ಮಾಡಲು ಆಗುವುದಿಲ್ಲ</string>
+    <string name="cant_internet">ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ. ಅದನ್ನು ಬಳಸಲು ಈ ಆ್ಯಪ್‌ಗೆ ಅನುಮತಿ ಇಲ್ಲ, ಹಾಗಾಗಿ ಇದು ಏನನ್ನೂ ಕಳುಹಿಸಲು ಆಗುವುದಿಲ್ಲ.</string>
+    <string name="cant_contacts">ಕಾಂಟ್ಯಾಕ್ಟ್‌ಗಳು ಇಲ್ಲ. ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿರುವ ಜನರನ್ನು ಇದು ನೋಡಲು ಆಗುವುದಿಲ್ಲ.</string>
+    <string name="cant_location">ಲೊಕೇಶನ್ ಇಲ್ಲ. ನೀವು ಎಲ್ಲಿದ್ದೀರಿ ಎಂದು ಇದು ತಿಳಿಯಲು ಆಗುವುದಿಲ್ಲ.</string>
+    <string name="cant_account">ಖಾತೆ ಇಲ್ಲ. ಸೈನ್-ಅಪ್ ಇಲ್ಲ, ಹೆಸರು ಇಲ್ಲ, ಫೋನ್ ನಂಬರ್ ಇಲ್ಲ.</string>
+    <string name="cant_photos">ಫೋಟೋಗಳು ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತವೆ. ಅವುಗಳನ್ನು ಬ್ಯಾಕಪ್ ಮಾಡುವುದಿಲ್ಲ, ಎಲ್ಲಿಗೂ ಕಳುಹಿಸುವುದೂ ಇಲ್ಲ.</string>
+    <string name="how_open">ಇದನ್ನು ಹೇಗೆ ಲೆಕ್ಕ ಹಾಕಲಾಗಿದೆ?</string>
+    <string name="how_value">ನಿಮ್ಮ %1$s ಗ್ರಾಂ ಚಿನ್ನದ ಬೆಲೆ %3$d ಕ್ಯಾರೆಟ್ ಆದರೆ %2$s, ಅಥವಾ %5$d ಕ್ಯಾರೆಟ್ ಆದರೆ %4$s.</string>
+    <string name="how_rbi">ಇಷ್ಟು ಮೊತ್ತದ ಸಾಲಕ್ಕೆ, ಸಾಲ ಕೊಡುವವರು ಚಿನ್ನದ ಬೆಲೆಯ %1$s ವರೆಗೆ ಕೊಡಲು RBI ಅವಕಾಶ ನೀಡುತ್ತದೆ.</string>
+    <string name="how_diff">ಪ್ರತಿಯೊಂದರ %1$s ಅಂದರೆ %2$s ಅಥವಾ %3$s. ವ್ಯತ್ಯಾಸ %4$s.</string>
 </resources>

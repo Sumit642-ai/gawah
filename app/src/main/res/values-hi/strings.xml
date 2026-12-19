@@ -273,4 +273,15 @@
     <string name="w_receipt_d">इस बात का सबूत कि आपने सोना दिया। इसे संभालकर रखें: सोना वापस लेने के लिए यह चाहिए।</string>
     <string name="w_auction">नीलामी नोटिस</string>
     <string name="w_auction_d">अगर लोन नहीं चुकाया गया, तो लेंडर नोटिस भेजकर सोना बेच सकता है। अपना पता सही रखें और कोई भी नोटिस तुरंत पढ़ें।</string>
+    <string name="cant_do_open">यह ऐप क्या नहीं कर सकता</string>
+    <string name="cant_do_title">गवाह क्या नहीं कर सकता</string>
+    <string name="cant_internet">इंटरनेट नहीं। ऐप को इंटरनेट की अनुमति ही नहीं है, इसलिए यह कुछ भी भेज नहीं सकता।</string>
+    <string name="cant_contacts">कॉन्टैक्ट नहीं। यह आपके फ़ोन के लोगों को नहीं देख सकता।</string>
+    <string name="cant_location">लोकेशन नहीं। यह नहीं जान सकता कि आप कहाँ हैं।</string>
+    <string name="cant_account">कोई खाता नहीं। न साइन-अप, न नाम, न फ़ोन नंबर।</string>
+    <string name="cant_photos">फ़ोटो इसी फ़ोन में रहती हैं। उनका बैकअप नहीं होता और वे कहीं भेजी नहीं जातीं।</string>
+    <string name="how_open">यह कैसे निकाला?</string>
+    <string name="how_value">आपके %1$s ग्राम सोने की क़ीमत %3$d कैरेट पर %2$s है, और %5$d कैरेट पर %4$s।</string>
+    <string name="how_rbi">इतने लोन पर RBI के नियम से लेंडर सोने की क़ीमत का ज़्यादा से ज़्यादा %1$s दे सकता है।</string>
+    <string name="how_diff">दोनों का %1$s: %2$s और %3$s। फ़र्क़ %4$s है।</string>
 </resources>

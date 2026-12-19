@@ -258,4 +258,15 @@
     <string name="learned_forgot">विसरले. शिकलेले काहीही आता ठेवलेले नाही.</string>
     <string name="price_use_mine">%1$s वापरा, जे तुम्ही %2$s रोजी टाइप केले होते</string>
     <string name="confirm_price_yes">होय, ही किंमत वापरा</string>
+    <string name="cant_do_open">हे ॲप काय करू शकत नाही</string>
+    <string name="cant_do_title">Gawah काय करू शकत नाही</string>
+    <string name="cant_internet">इंटरनेट नाही. ॲपला इंटरनेट वापरण्याची परवानगी नाही, त्यामुळे ते काहीही पाठवू शकत नाही.</string>
+    <string name="cant_contacts">संपर्क नाहीत. तुमच्या फोनमधील लोक ते पाहू शकत नाही.</string>
+    <string name="cant_location">लोकेशन नाही. तुम्ही कुठे आहात हे त्याला कळू शकत नाही.</string>
+    <string name="cant_account">खाते नाही. नोंदणी नाही, नाव नाही, फोन नंबर नाही.</string>
+    <string name="cant_photos">फोटो याच फोनवर राहतात. त्यांचा बॅकअप घेतला जात नाही किंवा ते कुठेही पाठवले जात नाहीत.</string>
+    <string name="how_open">हा हिशोब कसा केला जातो?</string>
+    <string name="how_value">तुमच्या %1$s ग्रॅम सोन्याची किंमत %3$d कॅरेटप्रमाणे %2$s, किंवा %5$d कॅरेटप्रमाणे %4$s आहे.</string>
+    <string name="how_rbi">या रकमेच्या कर्जासाठी RBI कर्ज देणाऱ्याला सोन्याच्या किमतीच्या %1$s पर्यंत रक्कम देण्याची परवानगी देते.</string>
+    <string name="how_diff">प्रत्येकाचे %1$s म्हणजे %2$s किंवा %3$s. फरक %4$s आहे.</string>
 </resources>

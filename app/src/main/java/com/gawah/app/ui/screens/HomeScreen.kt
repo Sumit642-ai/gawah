@@ -40,6 +40,9 @@ import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
 import com.gawah.app.R
+import com.gawah.app.ui.parts.glass
+import androidx.compose.foundation.background
+import androidx.compose.runtime.setValue
 import com.gawah.app.ui.gallery.TwoPartTitle
 import com.gawah.app.ui.parts.FitColumn
 import com.gawah.app.ui.parts.GlassButton
@@ -63,8 +66,10 @@ fun HomeScreen(
     onSample: () -> Unit,
     onTitleTap: () -> Unit,
     onWords: () -> Unit = {},
+    privacyOpen: Boolean = false,
 ) {
     val reduce = LocalReduceMotion.current
+    var cantDo by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(privacyOpen) }
     Room(
         background = {
             Box(
@@ -141,7 +146,36 @@ fun HomeScreen(
                     stringResource(R.string.home_foot), style = Type.Small, textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
                 )
+                com.gawah.app.ui.parts.TextLink(
+                    stringResource(R.string.cant_do_open), onClick = { cantDo = true },
+                    modifier = Modifier.align(Alignment.CenterHorizontally),
+                )
             }
+        }
+    }
+    if (cantDo) CantDoDialog(onDismiss = { cantDo = false })
+}
+
+/** What the app cannot do, in plain words. Each line is true of the build: see AndroidManifest.xml. */
+@Composable
+private fun CantDoDialog(onDismiss: () -> Unit) {
+    androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
+        val shape = androidx.compose.foundation.shape.RoundedCornerShape(Dimens.CardCorner)
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .background(Palette.Night, shape)
+                .glass(shape)
+                .verticalScroll(androidx.compose.foundation.rememberScrollState())
+                .padding(Dimens.CardGap),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(stringResource(R.string.cant_do_title), style = Type.Label, modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp))
+            listOf(R.string.cant_internet, R.string.cant_contacts, R.string.cant_location, R.string.cant_account, R.string.cant_photos).forEach {
+                Text("•  " + stringResource(it), style = Type.Body, modifier = Modifier.padding(horizontal = 10.dp))
+            }
+            Spacer(Modifier.height(4.dp))
+            MainButton(stringResource(R.string.done), onClick = onDismiss, modifier = Modifier.fillMaxWidth())
         }
     }
 }
