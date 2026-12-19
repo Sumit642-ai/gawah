@@ -38,10 +38,10 @@ Run on 19 Dec 2026. Each agent got only the screenshots and one prompt, with no 
 - **Finished the task (Yes or With difficulty): 5 of 5.** All five said "With difficulty" and none said "Yes".
 - **Unique problems found, after merging duplicates: 32.** The full list is below. Points that turned out to come from the test, or that the agents got wrong, are listed separately and not counted.
 - **High-severity problems: 12.** Severity is the highest any persona gave it in their top 3. Problems nobody put in a top 3 are marked "not rated".
-- **Fixed after v1.2, in v1.3: 4.** These are F1–F4.
-- **Not fixed: 28.** These are N1–N28, each with the reason.
+- **Fixed in v1.3: 7** (F1–F7), 6 of them High.
+- **Not fixed: 25** (N1–N25), each with the reason. 6 of them are High.
 
-### Fixed in v1.3 (4)
+### Fixed in v1.3 (7)
 
 | # | Problem | Raised by | Severity | What changed |
 |---|---|---|---|---|
@@ -49,39 +49,39 @@ Run on 19 Dec 2026. Each agent got only the screenshots and one prompt, with no 
 | F2 | "Use ₹9,850 from 18 Dec" didn't say where that price came from (it looked as if the app went online) | Sunita, Ramesh, Priya, Anil | High | Now "Use ₹9,850, which you typed on 18 Dec" |
 | F3 | The strip of the real paper on each Confirm card was too small to compare, even at large font | Ramesh, Priya, Sunita | High | The strip now has the card's full width on its own line, about 2–3 times larger |
 | F4 | − and + looked like the only way to change a value; nobody saw that the number can be tapped to type | Ramesh, Priya, Sunita, Lakshmi | High | A "Type a number" link under the value opens the keyboard |
+| F5 | The result's ₹15,455 doesn't show how it was worked out; the price it uses is only in small print | Priya, Lakshmi, Anil | High | A "How is this worked out?" link under it shows the sum in 3 lines, using the person's own numbers: the gold's value at each carat, the RBI percentage, and the difference |
+| F6 | Privacy is one small grey line on Home; there is no list of what the app can and can't do | Anil, Priya | High | A "What this app can't do" link under that line lists: no internet, no contacts, no location, no account, and photos stay on this phone. Each line was checked against the app's permission settings (AndroidManifest.xml). |
+| F7 | Record (Tamil): the "Save on phone" button runs off the bottom of the screen | Lakshmi | Medium | The Save and Hallmark photo buttons now stay whole at the bottom and the content above them scrolls; checked in Tamil, Malayalam and Telugu at font 1.3 |
 
-### Not fixed (28)
+### Not fixed (25)
 
 | # | Problem | Raised by | Severity | Why not fixed |
 |---|---|---|---|---|
-| N1 | The result's ₹15,455 doesn't show how it was worked out; the price it uses is only in small print | Priya, Lakshmi, Anil | High | Needs a "how this was worked out" line on Result; not done before the deadline |
-| N2 | Record my gold has one set of wheels for several pieces (bangles and a mangalsutra) | Sunita | High | Needs a redesign of the Record screen; too big for this round |
-| N3 | Record: the weight wheel moves in 0.1 g steps (slow for 40 g), can't be typed, and its faded numbers are hard to see | Sunita, Ramesh, Lakshmi | High | Same Record redesign |
-| N4 | Record: two photo buttons ("Take photo" and "Hallmark photo") and a lock icon that nobody explains | Sunita, Ramesh, Lakshmi | High | Same Record redesign |
-| N5 | Record: people don't know what "stones" means for their piece, and the "Not sure" choice on the wheel reads like a value | Sunita, Ramesh, Lakshmi | High | Same Record redesign |
-| N6 | The confirm screens don't flag a mismatch she already knows (22 vs 20), so she feared tapping "Yes" | Lakshmi | High | By design: nothing is compared until the person has confirmed what the paper says (brief rule 3); the mismatch is shown on Result |
-| N7 | Privacy is one small grey line on Home; there is no list of what the app can and can't do, and nothing on Scan about whether the photo is kept or sent | Anil, Priya | High | Not done before the deadline; the facts are true (no internet permission, checked in CI) but the app doesn't show them |
-| N8 | Text continues below the screen with no hint (the sentence behind the Confirm card; Result's question and next steps, cut off in Tamil) | Lakshmi, Priya, Ramesh, Anil | High | Both scroll; no scroll hint added before the deadline |
-| N9 | Other languages can't be reached from Home: the switch is English/Hindi only, and a Tamil-only reader sees a button that says "English" | Priya, Ramesh, Lakshmi, Anil | Medium | The app follows the phone's language; a language list was not added in this round |
-| N10 | Confirm: faint hints ("Tap anything I read wrong"), underlined words that don't look tappable, and an Undo that looks switched off | Priya, Sunita, Ramesh, Anil | Medium | Undo is dimmed because there is nothing to undo yet; the contrast was not changed |
-| N11 | Confirm: no "2 of 5" count of what is left | Priya | Medium | Not done before the deadline |
-| N12 | The stock ring and hallmark photo on Home and Result looks like the person's own gold | Ramesh, Priya, Anil, Lakshmi | Medium | Artwork not changed this round |
-| N13 | Result shows only the entry that differs; the weight check is under "All 5 checks" | Ramesh | Medium | By design (the difference first), but a "weight matches" line was not added |
-| N14 | The tone of Result can feel accusing or alarming: the red "differs", the question wording, and "Say it aloud" at a counter | Sunita, Priya, Ramesh | Medium | Wording not changed this round; "Say it aloud" is optional |
-| N15 | "Loan limit" (the most you can borrow) isn't explained on Result | Sunita | Medium | Not done before the deadline |
-| N16 | Record (Tamil): the "Save on phone" button runs off the bottom of the screen | Lakshmi | Medium | Seen in the Tamil screenshot; not fixed before the deadline |
-| N17 | Home doesn't say whether to record your gold before checking the paper | Priya, Ramesh, Sunita, Anil | Low | Not done before the deadline |
-| N18 | "Start over" sits right beside the main button on Next | Priya, Ramesh, Anil | Low | Not changed this round |
-| N19 | The carat is changed with − / + instead of picking 18 / 20 / 22 / 24 | Anil | Low | The typing link (F4) helps; a picker was not added |
-| N20 | Home: "Keep a witness", "Words on the paper" and "Try a sample" aren't clear | Ramesh, Priya, Anil, Lakshmi | not rated | Wording not changed this round |
-| N21 | Confirm: "Can't read" and "Not on paper" are hard to tell apart | Ramesh, Sunita | not rated | Wording not changed this round |
-| N22 | The note that ₹ can be read as 7 or 1 makes people trust the other numbers less | Priya, Ramesh, Sunita, Anil | not rated | Kept on purpose: honest about the reader's known mistake |
-| N23 | Scan: "All five read": five what? | Priya, Sunita | not rated | Wording not changed this round |
-| N24 | Photographing the lender's paper at the counter feels like showing distrust | Sunita | not rated | Part of the product's use; it can be done at home before signing |
-| N25 | Next: "Still not settled" is a strange name for the next step | Ramesh, Sunita | not rated | Wording not changed this round |
-| N26 | No way to save or share the result with family | Priya, Lakshmi | not rated | Nothing leaves the phone by design; a share button the person taps was not added |
-| N27 | Big pictures and empty space where instructions could be (Home ring, the big "5" on Scan, Next) | Lakshmi, Anil, Sunita, Priya | not rated | Design not changed this round |
-| N28 | Home says "before you sign it", so someone who already signed isn't sure the app is for them | Sunita | not rated | Wording not changed this round |
+| N1 | Record my gold has one set of wheels for several pieces (bangles and a mangalsutra) | Sunita | High | Needs a redesign of the Record screen; too big for this round |
+| N2 | Record: the weight wheel moves in 0.1 g steps (slow for 40 g), can't be typed, and its faded numbers are hard to see | Sunita, Ramesh, Lakshmi | High | Same Record redesign |
+| N3 | Record: two photo buttons ("Take photo" and "Hallmark photo") and a lock icon that nobody explains | Sunita, Ramesh, Lakshmi | High | Same Record redesign |
+| N4 | Record: people don't know what "stones" means for their piece, and the "Not sure" choice on the wheel reads like a value | Sunita, Ramesh, Lakshmi | High | Same Record redesign |
+| N5 | The confirm screens don't flag a mismatch she already knows (22 vs 20), so she feared tapping "Yes" | Lakshmi | High | By design: nothing is compared until the person has confirmed what the paper says (brief rule 3); the mismatch is shown on Result |
+| N6 | Text continues below the screen with no hint (the sentence behind the Confirm card; Result's question and next steps, cut off in Tamil) | Lakshmi, Priya, Ramesh, Anil | High | Both scroll; no scroll hint added before the deadline |
+| N7 | The full language list is behind an unlabelled "अA" button on Home, so people thought only English and Hindi exist; a Tamil-only reader sees a button that says "English" | Priya, Ramesh, Lakshmi, Anil | Medium | The list exists ("अA"); the button was not given a label this round |
+| N8 | Confirm: faint hints ("Tap anything I read wrong"), underlined words that don't look tappable, and an Undo that looks switched off | Priya, Sunita, Ramesh, Anil | Medium | Undo is dimmed because there is nothing to undo yet; the contrast was not changed |
+| N9 | Confirm: no "2 of 5" count of what is left | Priya | Medium | Not done before the deadline |
+| N10 | The stock ring and hallmark photo on Home and Result looks like the person's own gold | Ramesh, Priya, Anil, Lakshmi | Medium | Artwork not changed this round |
+| N11 | Result shows only the entry that differs; the weight check is under "All 5 checks" | Ramesh | Medium | By design (the difference first), but a "weight matches" line was not added |
+| N12 | The tone of Result can feel accusing or alarming: the red "differs", the question wording, and "Say it aloud" at a counter | Sunita, Priya, Ramesh | Medium | Wording not changed this round; "Say it aloud" is optional |
+| N13 | "Loan limit" (the most you can borrow) isn't explained on Result | Sunita | Medium | Not done before the deadline |
+| N14 | Home doesn't say whether to record your gold before checking the paper | Priya, Ramesh, Sunita, Anil | Low | Not done before the deadline |
+| N15 | "Start over" sits right beside the main button on Next | Priya, Ramesh, Anil | Low | Not changed this round |
+| N16 | The carat is changed with − / + instead of picking 18 / 20 / 22 / 24 | Anil | Low | The typing link (F4) helps; a picker was not added |
+| N17 | Home: "Keep a witness", "Words on the paper" and "Try a sample" aren't clear | Ramesh, Priya, Anil, Lakshmi | not rated | Wording not changed this round |
+| N18 | Confirm: "Can't read" and "Not on paper" are hard to tell apart | Ramesh, Sunita | not rated | Wording not changed this round |
+| N19 | The note that ₹ can be read as 7 or 1 makes people trust the other numbers less | Priya, Ramesh, Sunita, Anil | not rated | Kept on purpose: honest about the reader's known mistake |
+| N20 | Scan: "All five read": five what? | Priya, Sunita | not rated | Wording not changed this round |
+| N21 | Photographing the lender's paper at the counter feels like showing distrust | Sunita | not rated | Part of the product's use; it can be done at home before signing |
+| N22 | Next: "Still not settled" is a strange name for the next step | Ramesh, Sunita | not rated | Wording not changed this round |
+| N23 | No way to save or share the result with family | Priya, Lakshmi | not rated | Nothing leaves the phone by design; a share button the person taps was not added |
+| N24 | Big pictures and empty space where instructions could be (Home ring, the big "5" on Scan, Next) | Lakshmi, Anil, Sunita, Priya | not rated | Design not changed this round |
+| N25 | Home says "before you sign it", so someone who already signed isn't sure the app is for them | Sunita | not rated | Wording not changed this round |
 
 ### Not counted: from the test itself, or wrong
 

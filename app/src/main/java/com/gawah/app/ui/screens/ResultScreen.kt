@@ -219,7 +219,7 @@ private fun BigRow(items: List<Big>) {
                     else -> 38.sp
                 }
                 Text(big.text, style = Type.BigNumber.copy(color = big.color, fontSize = size, lineHeight = size * 1.04f), maxLines = 1)
-                Text(big.label, style = Type.Label)
+                Text(big.label, style = Type.Label.copy(fontSize = 18.sp, lineHeight = 24.sp))
             }
         }
     }
@@ -311,8 +311,8 @@ private fun ResultCard(
                         Modifier.fillMaxWidth().heightIn(min = 44.dp).semantics(mergeDescendants = true) { contentDescription = "$name: $word" },
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text(name, style = Type.Label, modifier = Modifier.weight(1f))
-                        Text(word, style = Type.Label.copy(fontWeight = FontWeight.SemiBold, color = color))
+                        Text(name, style = Type.Label.copy(fontSize = 18.sp, lineHeight = 24.sp), modifier = Modifier.weight(1f))
+                        Text(word, style = Type.Label.copy(fontSize = 18.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, color = color))
                     }
                 }
             }

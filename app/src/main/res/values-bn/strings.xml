@@ -269,4 +269,5 @@
     <string name="how_value">আপনার %1$s গ্রাম সোনার মূল্য %3$d ক্যারেটে %2$s, অথবা %5$d ক্যারেটে %4$s।</string>
     <string name="how_rbi">এই পরিমাণের ঋণের জন্য RBI ঋণদাতাকে সোনার মূল্যের সর্বোচ্চ %1$s পর্যন্ত দিতে দেয়।</string>
     <string name="how_diff">প্রতিটির %1$s হলো %2$s বা %3$s। পার্থক্য %4$s।</string>
+    <string name="confirm_unread_type">এটি পড়া যায়নি। টাইপ করতে ট্যাপ করুন।</string>
 </resources>

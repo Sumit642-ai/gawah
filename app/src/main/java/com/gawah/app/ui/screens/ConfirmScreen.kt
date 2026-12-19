@@ -274,7 +274,7 @@ private fun BottomCard(
         ) {
             Row(Modifier.fillMaxWidth().heightIn(min = if (showStrip) 0.dp else 46.dp), verticalAlignment = Alignment.CenterVertically) {
                 val label = if (slot == Slot.Price) slotName(slot) else stringResource(R.string.on_paper, slotName(slot))
-                Text(label, style = Type.Label.copy(color = Color(0xFF1D241F), fontSize = 17.sp), modifier = Modifier.weight(1f))
+                Text(label, style = Type.Label.copy(color = Color(0xFF1D241F), fontSize = 18.sp, lineHeight = 24.sp), modifier = Modifier.weight(1f))
                 when {
                     // Kept narrow, so a long label in Tamil or Malayalam still has room beside it.
                     slot == Slot.Price -> Text(
@@ -336,10 +336,13 @@ private fun BottomCard(
             }
         }
         // Said in words too: people did not guess that the number itself can be tapped to type.
+        // A value that could not be read says so plainly: people took "not read" for a failed scan.
         if (slot != Slot.Photo && !typing) {
+            val unread = slot != Slot.Price && (state.entry == Entry.NotRead || state.entry == Entry.CantRead)
             Text(
-                stringResource(R.string.type_number),
-                style = Type.Small.copy(color = Palette.Gold, textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline),
+                stringResource(if (unread) R.string.confirm_unread_type else R.string.type_number),
+                style = (if (unread) Type.Label.copy(fontSize = 18.sp, lineHeight = 24.sp) else Type.Small)
+                    .copy(color = Palette.Gold, textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline),
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .align(Alignment.CenterHorizontally)

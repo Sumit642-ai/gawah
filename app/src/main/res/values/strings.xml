@@ -297,4 +297,5 @@
     <string name="how_value">Your %1$s g of gold is worth %2$s at %3$d carat, or %4$s at %5$d carat.</string>
     <string name="how_rbi">RBI lets a lender give up to %1$s of the gold’s value for a loan of this size.</string>
     <string name="how_diff">%1$s of each is %2$s or %3$s. The difference is %4$s.</string>
+    <string name="confirm_unread_type">Couldn’t read this. Tap to type it.</string>
 </resources>

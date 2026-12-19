@@ -269,4 +269,5 @@
     <string name="how_value">ನಿಮ್ಮ %1$s ಗ್ರಾಂ ಚಿನ್ನದ ಬೆಲೆ %3$d ಕ್ಯಾರೆಟ್ ಆದರೆ %2$s, ಅಥವಾ %5$d ಕ್ಯಾರೆಟ್ ಆದರೆ %4$s.</string>
     <string name="how_rbi">ಇಷ್ಟು ಮೊತ್ತದ ಸಾಲಕ್ಕೆ, ಸಾಲ ಕೊಡುವವರು ಚಿನ್ನದ ಬೆಲೆಯ %1$s ವರೆಗೆ ಕೊಡಲು RBI ಅವಕಾಶ ನೀಡುತ್ತದೆ.</string>
     <string name="how_diff">ಪ್ರತಿಯೊಂದರ %1$s ಅಂದರೆ %2$s ಅಥವಾ %3$s. ವ್ಯತ್ಯಾಸ %4$s.</string>
+    <string name="confirm_unread_type">ಇದನ್ನು ಓದಲು ಆಗಲಿಲ್ಲ. ಟೈಪ್ ಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
 </resources>

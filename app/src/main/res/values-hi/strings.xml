@@ -284,4 +284,5 @@
     <string name="how_value">आपके %1$s ग्राम सोने की क़ीमत %3$d कैरेट पर %2$s है, और %5$d कैरेट पर %4$s।</string>
     <string name="how_rbi">इतने लोन पर RBI के नियम से लेंडर सोने की क़ीमत का ज़्यादा से ज़्यादा %1$s दे सकता है।</string>
     <string name="how_diff">दोनों का %1$s: %2$s और %3$s। फ़र्क़ %4$s है।</string>
+    <string name="confirm_unread_type">यह पढ़ा नहीं जा सका। छूकर ख़ुद लिखिए।</string>
 </resources>

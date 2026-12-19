@@ -78,7 +78,7 @@ done
 
 # ---- 2. Big text: every screen at font scale 1.3 ----
 adb shell settings put system font_scale 1.3
-for screen in home record scan confirm confirm-price result next lock; do
+for screen in home record scan confirm confirm-price confirm-learned result result-how next lock; do
   open_screen $screen en; shot "en-$screen-font130"
 done
 # The longest words at large text: the save button on Record must be whole.

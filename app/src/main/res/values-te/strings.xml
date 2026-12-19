@@ -269,4 +269,5 @@
     <string name="how_value">మీ %1$s గ్రాముల బంగారం విలువ %3$d క్యారెట్ అయితే %2$s, లేదా %5$d క్యారెట్ అయితే %4$s.</string>
     <string name="how_rbi">ఇంత మొత్తం లోన్‌కు, అప్పు ఇచ్చేవారు బంగారం విలువలో %1$s వరకు ఇవ్వడానికి RBI అనుమతిస్తుంది.</string>
     <string name="how_diff">ఒక్కొక్క దానిలో %1$s అంటే %2$s లేదా %3$s. తేడా %4$s.</string>
+    <string name="confirm_unread_type">దీన్ని చదవలేకపోయాం. టైప్ చేయడానికి నొక్కండి.</string>
 </resources>
