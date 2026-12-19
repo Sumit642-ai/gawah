@@ -17,7 +17,8 @@ data class Rule(val kind: Kind, val field: Field, val key: String) {
         ExtraTrailing,
     }
 
-    val id: String get() = "${kind.name}|${field.name}|$key"
+    /** How the rule is stored: kind, entry and key, joined by "|". */
+    fun id(): String = kind.name + "|" + field.name + "|" + key
 
     companion object {
         fun fromId(id: String): Rule? {

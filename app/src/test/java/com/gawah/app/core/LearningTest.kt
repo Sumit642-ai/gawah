@@ -85,7 +85,7 @@ class LearningTest {
         for (p in taught) {
             val rules = CorrectionMemory.learn(p.reading, p.truth)
             for (r in rules) counts[r] = (counts[r] ?: 0) + 1
-            if (rules.isNotEmpty()) learnedFrom += "${p.file}: ${rules.joinToString { it.id }}"
+            if (rules.isNotEmpty()) learnedFrom += "${p.file}: ${rules.joinToString { it.id() }}"
         }
         val run2 = run(taught, counts)
         val run3 = run(unseen, counts)
@@ -95,7 +95,7 @@ class LearningTest {
             append("   Run 1, nothing learned:        $run1\n")
             append("   Run 2, same papers, learned:   $run2\n")
             append("   Run 3, 40 unseen papers:       $run3\n")
-            append("   Rules in use (seen on 2+ papers): ${counts.filterValues { it >= CorrectionMemory.MIN_SEEN }.map { "${it.key.id} x${it.value}" }}\n")
+            append("   Rules in use (seen on 2+ papers): ${counts.filterValues { it >= CorrectionMemory.MIN_SEEN }.map { "${it.key.id()} x${it.value}" }}\n")
             append("   Rules seen once (not used): ${counts.count { it.value < CorrectionMemory.MIN_SEEN }}\n")
             append("\n-- what each paper taught --\n")
             learnedFrom.forEach { append(it).append('\n') }

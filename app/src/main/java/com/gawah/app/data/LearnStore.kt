@@ -61,5 +61,5 @@ suspend fun LearnedDao.counts(): Map<Rule, Int> =
 
 /** One more paper showed each of these rules. */
 suspend fun LearnedDao.saw(rules: Set<Rule>, now: Long) {
-    for (r in rules) put(LearnedEntity(r.id, (one(r.id)?.seen ?: 0) + 1, now))
+    for (r in rules) put(LearnedEntity(r.id(), (one(r.id())?.seen ?: 0) + 1, now))
 }

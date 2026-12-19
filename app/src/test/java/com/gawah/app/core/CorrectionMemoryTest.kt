@@ -106,7 +106,7 @@ class CorrectionMemoryTest {
     @Test
     fun rulesSurviveBeingStored() {
         for (r in listOf(cashAdvanced, Rule(Rule.Kind.ExtraLeading, Field.Loan, "7"), Rule(Rule.Kind.ExtraTrailing, Field.Net, "8"))) {
-            assertEquals(r, Rule.fromId(r.id))
+            assertEquals(r, Rule.fromId(r.id()))
         }
         assertNull(Rule.fromId("nonsense"))
         assertNull(Rule.fromId("Alias|Nothing|x"))
