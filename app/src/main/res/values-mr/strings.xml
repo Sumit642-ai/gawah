@@ -249,7 +249,6 @@
     <string name="w_auction">लिलावाची नोटीस</string>
     <string name="w_auction_d">कर्ज फेडले नाही, तर कर्ज देणारे तुम्हाला नोटीस पाठवल्यानंतर सोने विकू शकतात. तुमचा पत्ता अद्ययावत ठेवा आणि कोणतीही नोटीस आली की ती लगेच वाचा.</string>
     <string name="price_help">भाव रोज बदलतो. आजच्या वर्तमानपत्रात पाहा, किंवा सोनाराला किंवा कर्ज देणाऱ्याला विचारा.</string>
-    <string name="price_use_last">%2$s चा %1$s वापरा</string>
     <string name="loan_check_hint">फोटोशी जुळवून पाहा: ₹ हे चिन्ह कधीकधी 7 किंवा 1 असे वाचले जाते.</string>
     <string name="learned_use">तुमच्या दुरुस्त्यांमधून शिकलेले: %1$s</string>
     <string name="learned_title">तुमच्या दुरुस्त्यांमधून शिकलेले</string>
@@ -257,4 +256,6 @@
     <string name="learned_none">गवाहने वाचलेले तुम्ही दुरुस्त केले की, ते या फोनवर लक्षात ठेवते आणि तुमच्या पुढच्या कागदपत्रांवर सुचवते. तरीही प्रत्येक नोंद तुम्हीच तपासता.</string>
     <string name="learned_forget">मी शिकवलेले विसरा</string>
     <string name="learned_forgot">विसरले. शिकलेले काहीही आता ठेवलेले नाही.</string>
+    <string name="price_use_mine">%1$s वापरा, जे तुम्ही %2$s रोजी टाइप केले होते</string>
+    <string name="confirm_price_yes">होय, ही किंमत वापरा</string>
 </resources>

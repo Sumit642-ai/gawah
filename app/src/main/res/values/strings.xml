@@ -177,7 +177,8 @@
     <string name="learned_forget">Forget what I taught</string>
     <string name="learned_forgot">Forgotten. Nothing learned is kept now.</string>
     <string name="price_help">The price changes every day. Look in today’s newspaper, or ask a jeweller or the lender.</string>
-    <string name="price_use_last">Use %1$s from %2$s</string>
+    <string name="price_use_mine">Use %1$s, which you typed on %2$s</string>
+    <string name="confirm_price_yes">Yes, use this price</string>
     <string name="loan_check_hint">Check it against the photo: the ₹ sign is sometimes read as a 7 or a 1.</string>
     <string name="mark_cant_read">Can’t read</string>
     <string name="mark_not_on_paper">Not on paper</string>

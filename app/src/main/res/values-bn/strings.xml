@@ -249,7 +249,6 @@
     <string name="w_auction">নিলামের নোটিস</string>
     <string name="w_auction_d">ঋণ শোধ না হলে ঋণদাতা আপনাকে নোটিস পাঠানোর পর সোনা বিক্রি করতে পারেন। আপনার ঠিকানা সবসময় আপডেট রাখুন এবং কোনো নোটিস পেলে সঙ্গে সঙ্গে পড়ুন।</string>
     <string name="price_help">দাম প্রতিদিন বদলায়। আজকের খবরের কাগজে দেখুন, অথবা কোনো স্বর্ণকার বা ঋণদাতাকে জিজ্ঞেস করুন।</string>
-    <string name="price_use_last">%2$s-এর %1$s ব্যবহার করুন</string>
     <string name="loan_check_hint">ছবির সঙ্গে মিলিয়ে দেখুন: ₹ চিহ্নটিকে কখনো কখনো 7 বা 1 হিসেবে পড়া হয়।</string>
     <string name="learned_use">আপনার সংশোধন থেকে শেখা: %1$s</string>
     <string name="learned_title">আপনার সংশোধন থেকে শেখা</string>
@@ -257,4 +256,6 @@
     <string name="learned_none">Gawah যা পড়েছে তা আপনি ঠিক করে দিলে, Gawah সেটা এই ফোনে মনে রাখে এবং আপনার পরের কাগজপত্রে সেটা প্রস্তাব করে। তারপরও প্রতিটি মান আপনি নিজেই যাচাই করেন।</string>
     <string name="learned_forget">আমি যা শিখিয়েছি তা ভুলে যান</string>
     <string name="learned_forgot">ভুলে যাওয়া হয়েছে। শেখা কিছুই এখন আর রাখা নেই।</string>
+    <string name="price_use_mine">%1$s ব্যবহার করুন, যা আপনি %2$s-এ টাইপ করেছিলেন</string>
+    <string name="confirm_price_yes">হ্যাঁ, এই দাম ব্যবহার করুন</string>
 </resources>

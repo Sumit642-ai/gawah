@@ -349,7 +349,7 @@ private fun BottomCard(
                     }.getOrDefault("")
                 }
                 GlassPill(
-                    stringResource(R.string.price_use_last, Format.rupees(olderPrice.rupees), day),
+                    stringResource(R.string.price_use_mine, Format.rupees(olderPrice.rupees), day),
                     onClick = { onSet(Entry.Value(olderPrice.rupees)) },
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -369,7 +369,7 @@ private fun BottomCard(
                 modifier = Modifier.padding(horizontal = 10.dp).semantics { liveRegion = LiveRegionMode.Polite },
             )
         }
-        MainButton(stringResource(R.string.confirm_yes), onClick = onConfirm, corner = Dimens.InnerCorner, modifier = Modifier.fillMaxWidth())
+        MainButton(stringResource(if (slot == Slot.Price) R.string.confirm_price_yes else R.string.confirm_yes), onClick = onConfirm, corner = Dimens.InnerCorner, modifier = Modifier.fillMaxWidth())
     }
 }
 
