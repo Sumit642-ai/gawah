@@ -14,6 +14,7 @@ note() { echo "$*" | tee -a "$R"; }
 adb install -r "$APK"
 adb shell settings put system font_scale 1.0
 adb shell settings put system accelerometer_rotation 0
+adb shell settings put secure anr_show_background 0
 # Turn the screen: "wm user-rotation" on newer Android, the old setting as a fallback.
 rotate() { adb shell wm user-rotation lock "$1" >/dev/null 2>&1 || adb shell settings put system user_rotation "$1"; }
 rotate 0
@@ -52,7 +53,12 @@ open_screen() { # screen lang
   adb shell am start -S -W -n $PKG/.MainActivity $extra --es gawah.lang "$2" >/dev/null
   wait_for "$1" "$2"
 }
-shot() { adb exec-out screencap -p > "shots/$1.png"; echo "saved shots/$1.png"; }
+# The emulator's own home app sometimes hangs and its "isn't responding" box covered every
+# screenshot: such boxes are turned off for apps in the background and closed before each shot.
+shot() {
+  adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1
+  adb exec-out screencap -p > "shots/$1.png"; echo "saved shots/$1.png"
+}
 crashes() { adb logcat -d -s AndroidRuntime:E | grep -c "FATAL EXCEPTION" || true; }
 
 # ---- 1. Every screen, English and Hindi ----
