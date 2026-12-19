@@ -90,11 +90,17 @@ app/src/main/res/values-*/strings.xml   The words of each language
 - App lock (off until you turn it on with the lock button at the top of the Record screen): Gawah opens only after the phone's own fingerprint, face, PIN, pattern or password. It uses Android's built-in prompt (`BiometricPrompt`, and the screen-lock page on Android 8), so Gawah never sees or stores a fingerprint or PIN, and there is no account or password to forget. It locks when Gawah is opened and after 30 seconds away. Turning it on needs one good unlock first; if the phone's screen lock is later removed, the app lock turns itself off so nobody is locked out of their own record. With the lock on, Android 13+ shows a blank card for Gawah in recent apps.
 - **Gold price.** The loan-limit check needs today's 22 carat price, typed by the person (the app has no internet). It is remembered with its date ([`SavedPrice.kt`](app/src/main/java/com/gawah/app/core/SavedPrice.kt)): filled in again for another paper the same day, and on a later day only offered as "Use ₹9,850 from 15 Dec", so an old price is never used without the person choosing it. A line says where to find it (a newspaper, a jeweller or the lender).
 - **The ₹ sign.** Under a loan amount read from the photo, a line asks the person to check it against the photo crop beside it, because the recogniser can read ₹ as a 7 or a 1.
+- **On-device learning from user corrections** ([`CorrectionMemory.kt`](app/src/main/java/com/gawah/app/core/CorrectionMemory.kt)). A separate layer after the reader; the frozen parser is not changed.
+  - When the person confirms a paper, the app compares what they confirmed with what was read. It notes words it did not know for an entry ("Cash Advanced" is the loan, "Gold Content" is the purity), or a digit that keeps being added (the ₹ sign read as a 7, the unit "g" read as an 8).
+  - A rule is used only after it was seen on **at least 2 papers**. It is then offered on the Confirm screen as "Learned from your corrections: ₹6,70,000". It is **never filled in**: an entry the reader left as not read stays not read until the person taps it, and every value is still confirmed by the person.
+  - How a suggestion is made: the learned words are replaced with words the reader knows (or the extra digit is taken off), and the same frozen parser reads the paper again.
+  - Kept only on the phone, in its own small Room database, so the gold record's database is untouched. **"Forget what I taught"** is on the Words screen. Papers read in Hindi or Marathi are not learned from yet.
+  - The hidden reading-test page and the CI reading tests do not use this layer, so their numbers above are the reader alone.
 - Voice: Android text-to-speech in the chosen language (hi-IN, ta-IN and so on). The bars move only while it is really speaking. If the phone has no voice for the language, one line says so, and tapping it opens the phone's voice settings.
 
 ## Test results
 
-**Unit tests:** 110, run by GitHub Actions on every push (`app/src/test`). They cover the five checks, each edge of the 85 / 80 / 75 % limits, missing and unreadable values, stones equal to gross, "Not sure", the brief's sample (limits ₹1,70,000 and ₹1,54,545, effect ₹15,455, only purity differs), the reader's label and value forms, tables, tilt, the reading-test scoring, every reader rule added after the big reading test below, the Hindi words and the Hindi-digit check, when the app lock closes, and when a typed gold price is filled in again.
+**Unit tests:** 123, run by GitHub Actions on every push (`app/src/test`). They cover the five checks, each edge of the 85 / 80 / 75 % limits, missing and unreadable values, stones equal to gross, "Not sure", the brief's sample (limits ₹1,70,000 and ₹1,54,545, effect ₹15,455, only purity differs), the reader's label and value forms, tables, tilt, the reading-test scoring, every reader rule added after the big reading test below, the Hindi words and the Hindi-digit check, when the app lock closes, when a typed gold price is filled in again, and what the app learns from corrections.
 
 ### Reading test 1: 20 papers
 
@@ -140,6 +146,23 @@ What changed in the reader ([`PaperParser.kt`](app/src/main/java/com/gawah/app/c
 | **41 to 80 (other designer, made after the freeze)** | 36 correct (15.0%) | not run | **173 correct, 3 wrong, 64 not read (72.1%)** |
 
 The fair number for a new Hindi or Marathi paper is the last row: **about 72% of entries read right, about 1 in 80 wrong** (3 of 240), against 15% with the English reader alone. Most misses are on papers in Devanagari digits, where the double-check above leaves weights and the loan for the person to enter. The three wrong reads on the hidden papers: a decimal point the recogniser missed ("77.6 ग्रा." read as 776), an extra digit in an amount with no space after रु, and the unit "g" read as an 8 next to the wrong label. As always, every entry is shown for the person to confirm. Final numbers are from the emulator run on commit `2e3ff8c` (no crashes); English results in that run were the same as before.
+
+### On-device learning from user corrections
+
+[`LearningTest.kt`](app/src/test/java/com/gawah/app/core/LearningTest.kt) runs in every CI build on the saved recogniser output of papers 181–240. It simulates a person who corrects every entry to the true value:
+- **Run 1:** 20 papers (181–200), nothing learned yet: the reader alone.
+- **Run 2:** the same 20 papers again, with what run 1 taught.
+- **Run 3:** 40 papers never seen while learning (201–240).
+
+5 entries per paper (photo not counted).
+
+| Run | Corrections by hand | Taken from learning (one tap) | Wrong suggestions |
+|---|---|---|---|
+| 1. 20 papers, nothing learned | 17 of 100 | 0 | 0 |
+| 2. Same 20 papers, after learning | **15 of 100** | 2 | 0 |
+| 3. 40 unseen papers, after learning | 26 of 200 | 2 | 0 |
+
+The gain is small and honest. Each of these test papers was designed separately, so the same unknown wording rarely appears twice in 20 papers. Only "Gold Content" (purity) was seen on two papers, so only that rule was used; 6 other rules were seen once and wait for a second sighting. A person who keeps getting papers from the same lender would see the same wording every time. No suggestion was wrong in either run. This is plain rule learning on the phone, not a trained AI model.
 
 ### The phone reader against cloud AI models
 

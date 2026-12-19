@@ -54,6 +54,8 @@ object CorrectionMemory {
         "eligible", "eligibility", "market", "value", "rate", "fee", "fees", "interest", "processing",
         "scheme", "tenure", "outstanding", "due", "charge", "charges", "per", "no", "number", "date",
         "dated", "receipt", "account", "acc", "ref", "id", "phone", "mobile", "branch", "code", "page",
+        // Words that are a value, not a label ("Stones: NIL").
+        "nil", "nill", "none", "zero", "yes", "attached",
     )
 
     /** Currency and unit words at the end of a label part ("Cash Advanced Rs"). */
