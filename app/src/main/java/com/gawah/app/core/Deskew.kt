@@ -76,4 +76,14 @@ object Deskew {
         val p = PaperParser.parse(level(lines, a, cx, cy))
         return p.copy(found = p.found.mapValues { (_, f) -> f.copy(box = back(f.box, a, cx, cy)) })
     }
+
+    /** The same as [parse], and also the level lines it read, for learning from corrections. */
+    fun reading(lines: List<RawText>, width: Int, height: Int): Reading {
+        val a = angle(lines)
+        val cx = width / 2.0
+        val cy = height / 2.0
+        val level = level(lines, a, cx, cy)
+        val p = PaperParser.parse(level)
+        return Reading(p.copy(found = p.found.mapValues { (_, f) -> f.copy(box = back(f.box, a, cx, cy)) }), level)
+    }
 }

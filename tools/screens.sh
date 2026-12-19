@@ -53,7 +53,7 @@ crashes() { adb logcat -d -s AndroidRuntime:E | grep -c "FATAL EXCEPTION" || tru
 
 # ---- 1. Every screen, English and Hindi ----
 for lang in en hi; do
-  for screen in home record scan confirm confirm-loan confirm-price result next parts lock words; do
+  for screen in home record scan confirm confirm-loan confirm-price confirm-learned result next parts lock words; do
     open_screen $screen $lang; shot "$lang-$screen"
   done
 done

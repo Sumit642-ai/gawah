@@ -51,6 +51,12 @@ jobs:
                 | head -3 | while IFS= read -r l; do echo "::notice title=Hindi reading test::$l"; done
               { echo; cat "$H"; } >> corpus.txt
             fi
+            L=app/build/reports/learning.txt
+            if [ -f "$L" ]; then
+              awk '/^==/{if(m)print m; m=$0; next} /^   /{m=m"%0A"$0} /^$/{if(m)print m; m=""} END{if(m)print m}' "$L" \
+                | head -1 | while IFS= read -r l; do echo "::notice title=Learning from corrections::$l"; done
+              { echo; cat "$L"; } >> corpus.txt
+            fi
           else
             echo "no corpus report" > corpus.txt
           fi

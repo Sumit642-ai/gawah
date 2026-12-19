@@ -170,6 +170,12 @@
     <string name="n_photo">Photo</string>
     <string name="price_label">Today’s 22 carat price</string>
     <string name="price_you_type">You type this</string>
+    <string name="learned_use">Learned from your corrections: %1$s</string>
+    <string name="learned_title">Learned from your corrections</string>
+    <string name="learned_count">Gawah remembers %1$d things you corrected and suggests them on your next papers. You still check every value. Kept only on this phone.</string>
+    <string name="learned_none">When you correct what Gawah read, it remembers it on this phone and suggests it on your next papers. You still check every value.</string>
+    <string name="learned_forget">Forget what I taught</string>
+    <string name="learned_forgot">Forgotten. Nothing learned is kept now.</string>
     <string name="price_help">The price changes every day. Look in today’s newspaper, or ask a jeweller or the lender.</string>
     <string name="price_use_last">Use %1$s from %2$s</string>
     <string name="loan_check_hint">Check it against the photo: the ₹ sign is sometimes read as a 7 or a 1.</string>

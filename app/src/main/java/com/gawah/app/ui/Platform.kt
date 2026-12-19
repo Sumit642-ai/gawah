@@ -58,12 +58,26 @@ object Ocr {
         if (com.gawah.app.BuildConfig.DEBUG) raw.forEach { l ->
             android.util.Log.d("Gawah", "line '${l.text}' ${l.corners.firstOrNull()}")
         }
-        val latin = Deskew.parse(raw, bitmap.width, bitmap.height)
+        val reading = Deskew.reading(raw, bitmap.width, bitmap.height)
+        Readings.keep(reading)
+        val latin = reading.parsed
         if (!TwoReaders.needsSecond(latin)) return latin
         // Few entries found: the paper may be in Hindi or Marathi. Read it again in Devanagari.
         val hindi = runCatching { read(bitmap, devanagari = true) }.getOrNull()
         return TwoReaders.pick(latin, hindi, bitmap.width, bitmap.height)
     }
+}
+
+/**
+ * The lines behind the last paper read, for learning from the person's corrections. Only for a
+ * paper read in English letters: a Hindi reading (a different result object) finds nothing here.
+ */
+object Readings {
+    @Volatile private var last: com.gawah.app.core.Reading? = null
+
+    fun keep(r: com.gawah.app.core.Reading) { last = r }
+
+    fun of(p: com.gawah.app.core.ParsedPaper?): com.gawah.app.core.Reading? = last?.takeIf { p != null && it.parsed === p }
 }
 
 /**

@@ -11,18 +11,24 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.gawah.app.core.Box
 import com.gawah.app.core.Checks
+import com.gawah.app.core.CorrectionMemory
 import com.gawah.app.core.Entry
 import com.gawah.app.core.Field
 import com.gawah.app.core.HomeRecord
 import com.gawah.app.core.Outcome
 import com.gawah.app.core.Paper
 import com.gawah.app.core.ParsedPaper
+import com.gawah.app.core.Reading
 import com.gawah.app.core.Sample
 import com.gawah.app.core.SavedPrice
 import com.gawah.app.core.WheelValues
 import com.gawah.app.data.Files
 import com.gawah.app.data.GawahDb
+import com.gawah.app.data.LearnDb
+import com.gawah.app.data.counts
+import com.gawah.app.data.saw
 import com.gawah.app.data.RecordEntity
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharingStarted
@@ -30,6 +36,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** The seven values on the Confirm screen, in sentence order. */
 enum class Slot { Carat, Gross, Stones, Net, Loan, Photo, Price }
@@ -50,6 +57,18 @@ data class RecordDraft(
 class GawahModel(app: Application) : AndroidViewModel(app) {
     private val dao = GawahDb.get(app).records()
     private val prefs = app.getSharedPreferences("settings", Context.MODE_PRIVATE)
+    private val learnDao = LearnDb.get(app).learned()
+
+    /** How many things learned from corrections are in use (seen on at least two papers). */
+    val learnedCount: StateFlow<Int> = learnDao.observeUsable(CorrectionMemory.MIN_SEEN)
+        .catch { emit(0) }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, 0)
+
+    /** "Forget what I taught": everything learned from corrections is deleted. */
+    fun forgetLearned() {
+        viewModelScope.launch { runCatching { learnDao.clear() } }
+        suggestions = emptyMap()
+    }
 
     /** The last gold price typed for a real paper, and its day. Kept on the phone only. */
     private var savedPrice: SavedPrice? = runCatching {
@@ -186,10 +205,25 @@ class GawahModel(app: Application) : AndroidViewModel(app) {
     var parsed by mutableStateOf<ParsedPaper?>(null)
         private set
 
+    /** The lines behind a real paper read in English letters, for learning from corrections. */
+    private var reading: Reading? = null
+    private var learnedFrom: Reading? = null
+
+    /** Values offered as "Learned from your corrections". Never filled in by themselves. */
+    var suggestions by mutableStateOf<Map<Slot, Long>>(emptyMap())
+        private set
+
+    /** Debug screenshots only: show a learned suggestion. */
+    fun debugSuggest(slot: Slot, value: Long) {
+        if (com.gawah.app.BuildConfig.DEBUG) suggestions = mapOf(slot to value)
+    }
+
     fun startCheck(sample: Boolean) {
         isSample = sample
         scanBitmap = null
         parsed = null
+        reading = null
+        suggestions = emptyMap()
         resetSlots(null)
     }
 
@@ -197,12 +231,25 @@ class GawahModel(app: Application) : AndroidViewModel(app) {
         scanBitmap = bitmap
         parsed = result
         resetSlots(result)
+        // Learned rules can suggest values, for the person to choose. The sample never learns.
+        val r = if (isSample) null else Readings.of(result)
+        reading = r
+        suggestions = emptyMap()
+        if (r != null) viewModelScope.launch {
+            val s = runCatching {
+                val counts = learnDao.counts()
+                withContext(Dispatchers.Default) { CorrectionMemory.suggest(r, counts) }
+            }.getOrDefault(emptyMap())
+            if (reading === r) suggestions = s.mapKeys { (f, _) -> Slot.valueOf(f.name) }
+        }
     }
 
     /** "Type it": nothing read, every entry waits for the user. */
     fun typeIt() {
         scanBitmap = null
         parsed = null
+        reading = null
+        suggestions = emptyMap()
         resetSlots(null)
     }
 
@@ -283,6 +330,17 @@ class GawahModel(app: Application) : AndroidViewModel(app) {
         outcomeRecord = r
         outcomePaper = p
         outcome = Checks.run(r, p)
+        learnFromCorrections()
+    }
+
+    /** What the person confirmed teaches the app, once per paper read. Only on this phone. */
+    private fun learnFromCorrections() {
+        val r = reading ?: return
+        if (isSample || learnedFrom === r) return
+        learnedFrom = r
+        val confirmed = Field.entries.associateWith { f -> (slots.getOrNull(Slot.valueOf(f.name).ordinal)?.entry as? Entry.Value)?.value }
+        val rules = runCatching { CorrectionMemory.learn(r, confirmed) }.getOrDefault(emptySet())
+        if (rules.isNotEmpty()) viewModelScope.launch { runCatching { learnDao.saw(rules, System.currentTimeMillis()) } }
     }
 
     // ---------------- Scanning helpers ----------------

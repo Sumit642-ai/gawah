@@ -101,6 +101,16 @@ fun GawahApp(
                     model.selected = Slot.Loan
                     nav.go(Routes.CONFIRM)
                 }
+                // The loan as if the reader missed it, with a value learned from corrections offered.
+                "confirm-learned" -> {
+                    model.startCheck(sample = true)
+                    val bmp = Images.fromAsset(context, sampleAsset(context))
+                    val read = bmp?.let { com.gawah.app.ui.screens.readPaper(it) }
+                    model.setScan(bmp, read?.let { it.copy(found = it.found - com.gawah.app.core.Field.Loan) })
+                    model.selected = Slot.Loan
+                    model.debugSuggest(Slot.Loan, 150_000)
+                    nav.go(Routes.CONFIRM)
+                }
                 "confirm-price" -> {
                     model.debugPriceFromYesterday(9_850)
                     model.startCheck(sample = false)
@@ -131,6 +141,8 @@ fun GawahApp(
                 onBack = { nav.popBackStack() },
                 speaking = speaker.state == Speaker.State.Speaking,
                 onSay = { if (it.isEmpty()) speaker.stop() else speaker.toggle(it, context) },
+                learnedCount = model.learnedCount.collectAsStateWithLifecycle().value,
+                onForget = model::forgetLearned,
             )
         }
         composable(Routes.RECORD) {
@@ -193,6 +205,7 @@ fun GawahApp(
                 onBack = { nav.popBackStack() },
                 onConfirm = { model.confirm(); nav.go(Routes.RESULT) },
                 olderPrice = if (model.isSample) null else model.olderPrice(),
+                suggestions = model.suggestions,
             )
         }
         composable(Routes.RESULT) {

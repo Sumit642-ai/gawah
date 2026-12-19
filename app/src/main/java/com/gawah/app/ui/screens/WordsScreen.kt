@@ -62,7 +62,10 @@ fun WordsScreen(
     onBack: () -> Unit,
     speaking: Boolean,
     onSay: (String) -> Unit,
+    learnedCount: Int = 0,
+    onForget: () -> Unit = {},
 ) {
+    var forgotten by rememberSaveable { mutableStateOf(false) }
     // Which word is being read, so only its button says "Stop".
     var saying by rememberSaveable { mutableStateOf<String?>(null) }
     // Forget the word when the voice has stopped. The voice starts a moment after a tap (and when
@@ -86,6 +89,29 @@ fun WordsScreen(
             Spacer(Modifier.height(8.dp))
             Text(stringResource(R.string.words_line), style = Type.Body, modifier = Modifier.padding(horizontal = 4.dp))
             Spacer(Modifier.height(18.dp))
+            // What Gawah learned from this person's corrections, kept on this phone only.
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .glass(RoundedCornerShape(Dimens.InnerCorner))
+                    .padding(horizontal = 20.dp, vertical = 16.dp),
+            ) {
+                Text(stringResource(R.string.learned_title), style = Type.Label, modifier = Modifier.semantics { heading() })
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    when {
+                        forgotten && learnedCount == 0 -> stringResource(R.string.learned_forgot)
+                        learnedCount > 0 -> stringResource(R.string.learned_count, learnedCount)
+                        else -> stringResource(R.string.learned_none)
+                    },
+                    style = Type.Body,
+                )
+                if (learnedCount > 0) {
+                    Spacer(Modifier.height(10.dp))
+                    GlassPill(stringResource(R.string.learned_forget), onClick = { onForget(); forgotten = true })
+                }
+            }
+            Spacer(Modifier.height(Dimens.CardGap))
             Column(verticalArrangement = Arrangement.spacedBy(Dimens.CardGap)) {
                 for (w in Words) {
                     val term = stringResource(w.term)

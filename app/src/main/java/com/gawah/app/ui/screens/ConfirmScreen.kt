@@ -137,6 +137,7 @@ fun ConfirmScreen(
     onBack: () -> Unit,
     onConfirm: () -> Unit,
     olderPrice: SavedPrice? = null,
+    suggestions: Map<Slot, Long> = emptyMap(),
 ) {
     var showPending by remember { mutableStateOf(false) }
     if (slots.size < Slot.entries.size) return
@@ -169,6 +170,7 @@ fun ConfirmScreen(
                 state = slots[selected.ordinal],
                 bitmap = bitmap,
                 olderPrice = olderPrice,
+                learned = suggestions[selected],
                 showPending = showPending,
                 onSet = { onSet(selected, it) },
                 onConfirm = {
@@ -243,6 +245,7 @@ private fun BottomCard(
     state: SlotState,
     bitmap: Bitmap?,
     olderPrice: SavedPrice?,
+    learned: Long?,
     showPending: Boolean,
     onSet: (Entry<Long>) -> Unit,
     onConfirm: () -> Unit,
@@ -322,6 +325,14 @@ private fun BottomCard(
             }
         }
 
+        // Learned from this person's earlier corrections: offered, never filled in.
+        if (learned != null && state.entry != Entry.Value(learned)) {
+            GlassPill(
+                stringResource(R.string.learned_use, slotText(slot, Entry.Value(learned))),
+                onClick = { onSet(Entry.Value(learned)) },
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
         // A loan read from the photo: the recogniser has no ₹ sign and may read it as a 7 or a 1.
         if (slot == Slot.Loan && state.box != null && state.entry is Entry.Value) {
             Text(stringResource(R.string.loan_check_hint), style = Type.Small, modifier = Modifier.padding(horizontal = 10.dp))
