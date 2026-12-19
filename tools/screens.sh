@@ -17,6 +17,8 @@ adb shell settings put system accelerometer_rotation 0
 # Turn the screen: "wm user-rotation" on newer Android, the old setting as a fallback.
 rotate() { adb shell wm user-rotation lock "$1" >/dev/null 2>&1 || adb shell settings put system user_rotation "$1"; }
 rotate 0
+# Warm up: on a just-booted emulator an early launch can open Home instead of the screen asked for.
+adb shell am start -S -W -n $PKG/.MainActivity >/dev/null; sleep 20
 
 # Screens that read the sample paper need time: the reader loads its model on each fresh start.
 # In Hindi and Marathi the sample is a Hindi paper: both readers load their models, so wait longer.
