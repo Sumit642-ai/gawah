@@ -153,8 +153,9 @@ jobs:
           cp gawah.apk "gawah-$TAG.apk"
           cp gawah-phone.apk "gawah-$TAG-phone.apk"
           {
-            echo "Gawah $TAG. Install: open this page on an Android phone (Android 8 or newer) and tap gawah-$TAG-phone.apk (smaller, for phones)."
-            echo "gawah-$TAG.apk is the same app with extra parts for PC emulators."
+            echo "**To install on a phone: gawah-$TAG-phone.apk.** Open this page on the Android phone (Android 8 or newer) and tap that file."
+            echo
+            echo "gawah-$TAG.apk is the same app with extra parts for PC emulators; a phone does not need it."
             echo
             echo "- Works offline. The app has no internet permission; nothing leaves the phone."
             echo "- Signed with the debug-only test key in this repo (see README). Not a store build."

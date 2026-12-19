@@ -1,5 +1,7 @@
 # Gawah
 
+**Demo video:** [DEMO VIDEO LINK] · **Pitch deck:** [DECK LINK] · **Install:** [`gawah-v1.3-phone.apk`](https://github.com/Sumit642-ai/gawah/releases/latest) from the latest release
+
 **Gawah** means "witness" in Hindi. It is an Android app for people who pledge gold for a loan. You record your gold at home, read the lender's paper with the camera, and the app compares the two. Each of five checks gives one of three answers: **Match**, **Different** or **Can't tell**. When something differs, the app gives you one clear question to ask the lender, and can say it aloud.
 
 It speaks eight languages: English, Hindi, Marathi, Bengali, Tamil, Telugu, Kannada and Malayalam. It reads lenders' papers written in English, Hindi or Marathi.
@@ -12,7 +14,7 @@ When gold is pledged, the lender writes down its purity (carat), its weights and
 
 ## Install
 
-Open the [latest release](https://github.com/Sumit642-ai/gawah/releases/latest) on an Android phone (Android 8 or newer) and tap the file ending in **`-phone.apk`** (about 33 MB). Android will ask to allow installs from the browser once. The other file (about 57 MB) is the same app with extra parts for PC emulators.
+Open the [latest release](https://github.com/Sumit642-ai/gawah/releases/latest) on an Android phone (Android 8 or newer) and tap the file ending in **`-phone.apk`** (for v1.3: `gawah-v1.3-phone.apk`, about 33 MB). Android will ask to allow installs from the browser once. The other file (about 57 MB) is the same app with extra parts for PC emulators.
 
 **Latest test build:** `https://github.com/Sumit642-ai/gawah/releases/download/dev-latest/gawah-phone.apk` (every push to `main` replaces it).
 
@@ -96,9 +98,35 @@ app/src/main/res/values-*/strings.xml   The words of each language
   - How a suggestion is made: the learned words are replaced with words the reader knows (or the extra digit is taken off), and the same frozen parser reads the paper again.
   - Kept only on the phone, in its own small Room database, so the gold record's database is untouched. **"Forget what I taught"** is on the Words screen. Papers read in Hindi or Marathi are not learned from yet.
   - The hidden reading-test page and the CI reading tests do not use this layer, so their numbers above are the reader alone.
+- **What this app can't do** (link on Home): no internet, no contacts, no location, no account, and photos stay on this phone. Each line is true of the build: the only permissions are the camera and the phone's own unlock ([`AndroidManifest.xml`](app/src/main/AndroidManifest.xml)), backups are off, and CI fails if a network permission appears.
+- **How is this worked out?** (link under the amount on Result): the sum in three lines, with the person's own numbers: the gold's value at each carat, the RBI percentage, and the difference.
+- **A value that could not be read** says "Couldn't read this. Tap to type it." and opens the number field, so it is not taken for a failed scan.
 - Voice: Android text-to-speech in the chosen language (hi-IN, ta-IN and so on). The bars move only while it is really speaking. If the phone has no voice for the language, one line says so, and tapping it opens the phone's voice settings.
 
 ## Test results
+
+### v1.3 at a glance
+
+| What | Result |
+|---|---|
+| Papers never seen while tuning the reader (English 121–240, Hindi and Marathi 41–80) | **12 wrong values of 960**; English 646 of 720 correct, Hindi and Marathi 173 of 240 correct. The rest are "not read": shown as not read for the person to type, never guessed. |
+| English papers used for tuning (1–120) | 701 correct, 1 wrong, 18 not read (of 720) |
+| The 20 sample papers | 119 of 120 correct, 0 wrong |
+| Learning from corrections, same 20 papers | Corrections by hand: 17 → 15 of 100, 2 taken from learning, 0 wrong suggestions |
+| Reading time per paper (CI emulator, not a phone) | English 4.3 s, Hindi 8.9 s (medians) |
+| Phone APK | 33.5 MB (`gawah-v1.3-phone.apk`) |
+| Crashes in the robustness tests | 0 (font 1.3, rotation, app stopped mid-way, camera refused, airplane mode, full phone) |
+| Unit tests | 123, all passing |
+
+The reading numbers were measured on commit `4dd325e`. v1.3 changes only screens and wording after that, so they are the same for v1.3.
+
+### People
+
+These are small, informal checks, not a study.
+
+- **Real-user test:** 5 people (family and friends, aged 21 to 55) tried the app. **5 of 5 finished**; 2 needed no help, 3 needed 1 or 2 hints. It took about 3 minutes. Two fixes came from it and are in v1.3: the "Couldn't read this. Tap to type it." line, and larger labels on the Confirm and Result screens.
+- **Survey:** 10 families who have taken a gold loan. **6 had not fully checked their paper**, and **9 would use the app**.
+- **Simulated users:** five AI agents playing users, run on three models ([`docs/persona-test.md`](docs/persona-test.md)). They are not real people: the agents were used only to find problems. They found 32 problems, 7 of which are fixed in v1.3.
 
 **Unit tests:** 123, run by GitHub Actions on every push (`app/src/test`). They cover the five checks, each edge of the 85 / 80 / 75 % limits, missing and unreadable values, stones equal to gross, "Not sure", the brief's sample (limits ₹1,70,000 and ₹1,54,545, effect ₹15,455, only purity differs), the reader's label and value forms, tables, tilt, the reading-test scoring, every reader rule added after the big reading test below, the Hindi words and the Hindi-digit check, when the app lock closes, when a typed gold price is filled in again, and what the app learns from corrections.
 
